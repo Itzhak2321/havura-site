@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800&display=swap" rel="stylesheet">
   <style>
     body { font-family: 'Heebo', sans-serif; background-color: #f8fafc; color: #0f172a; }
-    #map { height: 280px; width: 100%; border-radius: 1rem; z-index: 10; }
+    #map { height: 290px; width: 100%; border-radius: 1rem; z-index: 10; }
     .tab-active { background-color: #0f172a; color: #ffffff; }
     .tab-inactive { background-color: #ffffff; color: #475569; }
   </style>
@@ -23,12 +23,12 @@
       <div class="w-16 h-16 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-5 text-3xl">
         📍
       </div>
-      <h1 class="text-2xl font-extrabold mb-2">הבית של החבורה</h1>
-      <p class="text-slate-500 text-sm mb-8">איפה כולם גרים היום, מתי נפגשים בפעם הבאה, וזיכרונות מפעם.</p>
+      <h1 class="text-2xl font-extrabold mb-2">האתר של החבורה</h1>
+      <p class="text-slate-500 text-sm mb-8">מרכז המיקומים, האירועים והזיכרונות המשותפים שלנו.</p>
       
       <button id="google-login-btn" class="w-full flex items-center justify-center gap-3 bg-white hover:bg-slate-50 text-slate-800 font-semibold py-3.5 px-6 rounded-xl border border-slate-300 shadow-sm transition active:scale-95">
         <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" class="w-5 h-5" alt="Google">
-        <span>התחברות מהירה עם Google</span>
+        <span>כניסה עם חשבון Google</span>
       </button>
       <p id="login-error" class="text-red-500 text-xs mt-4 hidden"></p>
     </div>
@@ -43,18 +43,18 @@
         <img id="user-avatar" src="" class="w-10 h-10 rounded-full object-cover border border-slate-200" alt="">
         <div>
           <h2 id="user-name" class="font-bold text-sm leading-tight"></h2>
-          <span class="text-xs text-emerald-600 font-medium">● מחובר לחבורה</span>
+          <span class="text-xs text-emerald-600 font-medium">● מחובר</span>
         </div>
       </div>
       <div class="flex items-center gap-2">
-        <button onclick="openProfileModal()" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium px-3 py-2 rounded-xl transition">
-          עדכון פרטים
+        <button onclick="openProfileModal('me')" class="text-xs bg-slate-900 hover:bg-slate-800 text-white font-bold px-3.5 py-2 rounded-xl transition">
+          ✏️ הכתובת שלי
         </button>
         <button id="logout-btn" class="text-xs text-slate-400 hover:text-red-500 px-2 py-2">יציאה</button>
       </div>
     </header>
 
-    <!-- ניווט 3 לשוניות נקיות -->
+    <!-- ניווט 3 לשוניות -->
     <nav class="grid grid-cols-3 gap-2 bg-slate-200/60 p-1.5 rounded-2xl mb-6">
       <button onclick="switchTab('where')" id="btn-where" class="tab-active py-2.5 rounded-xl text-sm font-bold transition">
         איפה אנחנו
@@ -68,7 +68,7 @@
     </nav>
 
     <!-- לשונית 1: איפה אנחנו היום -->
-    <section id="tab-where" class="space-y-5">
+    <section id="tab-where" class="space-y-4">
       <div class="bg-white p-3 rounded-2xl border border-slate-200/80 shadow-xs">
         <div id="map"></div>
         <div class="flex items-center justify-between mt-3 px-1">
@@ -77,67 +77,84 @@
         </div>
       </div>
 
-      <!-- חיפוש מהיר -->
-      <input type="text" id="search-member" oninput="renderMembers()" placeholder="חיפוש חבר לפי שם או עיר..." 
-        class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-slate-400">
+      <div class="flex gap-2">
+        <input type="text" id="search-member" oninput="renderMembers()" placeholder="חיפוש לפי שם, עיר או שכונה..." 
+          class="flex-1 bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-slate-400">
+        <button onclick="openProfileModal('new')" class="bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 text-xs font-bold px-3.5 py-2.5 rounded-xl whitespace-nowrap transition">
+          + הוסף חבר
+        </button>
+      </div>
 
-      <!-- רשימת כרטיסי חברים -->
       <div id="members-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
     </section>
 
     <!-- לשונית 2: אירועים ומתי נפגשים -->
-    <section id="tab-events" class="hidden space-y-6">
+    <section id="tab-events" class="hidden space-y-5">
+      <div class="flex justify-between items-center">
+        <h3 class="font-extrabold text-base">האירוע הקרוב של החבורה</h3>
+        <button onclick="openEventModal()" class="bg-slate-900 text-white text-xs font-bold px-3.5 py-2 rounded-xl">
+          + צור / ערוך אירוע
+        </button>
+      </div>
+
       <!-- באנר האירוע הבא -->
-      <div class="bg-slate-900 text-white rounded-3xl p-6 relative overflow-hidden">
-        <div class="flex justify-between items-start mb-4">
+      <div class="bg-slate-900 text-white rounded-3xl p-6">
+        <div class="flex justify-between items-start gap-3 mb-4">
           <div>
-            <span class="text-xs bg-blue-500/20 text-blue-300 px-2.5 py-1 rounded-full font-medium">האירוע הקרוב</span>
-            <h3 id="next-event-title" class="text-xl font-extrabold mt-2">מפגש חורף של החבורה</h3>
-            <p id="next-event-sub" class="text-slate-400 text-xs mt-1">יום חמישי • 21:00 • ירושלים</p>
+            <span class="text-xs bg-blue-500/20 text-blue-300 px-2.5 py-1 rounded-full font-medium">האירוע הבא</span>
+            <h3 id="next-event-title" class="text-xl font-extrabold mt-2">עדיין לא נקבע אירוע</h3>
+            <p id="next-event-sub" class="text-slate-400 text-xs mt-1">לחץ על "+ צור / ערוך אירוע" למעלה כדי להגדיר</p>
           </div>
-          <button onclick="shareToGoogleChat('מפגש חורף של החבורה - מי שעוד לא סימן הגעה שייכנס לאתר!')" 
-            class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3.5 py-2 rounded-xl flex items-center gap-1.5 transition">
-            <span>שלח לצ'אט</span>
+          <button onclick="shareCurrentEventToChat()" 
+            class="shrink-0 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition">
+            שלח לצ'אט
           </button>
         </div>
 
         <!-- ספירה לאחור -->
         <div class="grid grid-cols-4 gap-2 text-center bg-white/5 rounded-2xl p-3 mb-4">
-          <div><div id="cd-days" class="text-xl font-black">--</div><div class="text-[11px] text-slate-400">ימים</div></div>
-          <div><div id="cd-hours" class="text-xl font-black">--</div><div class="text-[11px] text-slate-400">שעות</div></div>
-          <div><div id="cd-mins" class="text-xl font-black">--</div><div class="text-[11px] text-slate-400">דקות</div></div>
-          <div><div id="cd-secs" class="text-xl font-black text-blue-400">--</div><div class="text-[11px] text-slate-400">שניות</div></div>
+          <div><div id="cd-days" class="text-xl font-black">0</div><div class="text-[11px] text-slate-400">ימים</div></div>
+          <div><div id="cd-hours" class="text-xl font-black">0</div><div class="text-[11px] text-slate-400">שעות</div></div>
+          <div><div id="cd-mins" class="text-xl font-black">0</div><div class="text-[11px] text-slate-400">דקות</div></div>
+          <div><div id="cd-secs" class="text-xl font-black text-blue-400">0</div><div class="text-[11px] text-slate-400">שניות</div></div>
         </div>
 
         <div class="flex gap-2">
           <button onclick="toggleRsvp('yes')" id="rsvp-yes" class="flex-1 bg-white text-slate-900 font-bold text-xs py-2.5 rounded-xl transition">מגיע בעז"ה</button>
           <button onclick="toggleRsvp('maybe')" id="rsvp-maybe" class="flex-1 bg-white/10 hover:bg-white/20 text-white font-medium text-xs py-2.5 rounded-xl transition">אולי</button>
         </div>
-        <p id="rsvp-count" class="text-xs text-slate-400 mt-3 text-center"></p>
+        <p id="rsvp-count" class="text-xs text-slate-300 mt-3 text-center"></p>
       </div>
 
       <!-- מתי נפגשים? (הצבעת תאריכים) -->
-      <div class="bg-white rounded-2xl border border-slate-200/80 p-5">
-        <div class="flex items-center justify-between mb-4">
+      <div class="bg-white rounded-2xl border border-slate-200/80 p-5 space-y-4">
+        <div class="flex items-center justify-between">
           <div>
             <h4 class="font-bold text-base">מתי כולם פנויים למפגש הבא?</h4>
-            <p class="text-xs text-slate-500">סמן את התאריכים שנוחים לך</p>
+            <p class="text-xs text-slate-500">לחץ על תאריך כדי לסמן שאתה פנוי</p>
           </div>
           <button onclick="sharePollToChat()" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-3 py-2 rounded-xl">
-            העתק סיכום לצ'אט
+            סיכום לצ'אט
           </button>
         </div>
+
+        <!-- הוספת תאריך חדש לסקר -->
+        <div class="flex gap-2">
+          <input type="text" id="new-poll-date" placeholder="הוסף תאריך אופציונלי (למשל: חמישי 21:00)..." 
+            class="flex-1 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none">
+          <button onclick="addPollDate()" class="bg-slate-900 text-white text-xs font-bold px-3.5 py-2 rounded-xl">הוסף</button>
+        </div>
+
         <div id="dates-poll" class="space-y-2.5"></div>
       </div>
     </section>
 
     <!-- לשונית 3: זיכרונות והעלאת תמונות -->
     <section id="tab-memories" class="hidden space-y-5">
-      <!-- טופס העלאת תמונה מהיר -->
       <div class="bg-white rounded-2xl border border-slate-200/80 p-5">
-        <h4 class="font-bold text-sm mb-3">העלאת תמונה או זיכרון חדש</h4>
+        <h4 class="font-bold text-sm mb-3">העלאת תמונה או זיכרון</h4>
         <div class="space-y-3">
-          <input type="text" id="memory-caption" placeholder="מה רואים בתמונה? מאיזו שנה / תקופה?" 
+          <input type="text" id="memory-caption" placeholder="מה רואים בתמונה? מאיזו תקופה?" 
             class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-slate-400">
           
           <div class="flex items-center gap-3">
@@ -153,29 +170,29 @@
         </div>
       </div>
 
-      <!-- פיד תמונות -->
       <div id="memories-feed" class="space-y-4"></div>
     </section>
 
   </div>
 
-  <!-- חלון עדכון פרטים אישיים -->
+  <!-- חלון עריכת כתובת ופרטים (עבורי או עבור חבר חדש) -->
   <div id="profile-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 space-y-4">
-      <h3 class="font-extrabold text-lg">עדכון הפרטים שלי</h3>
-      <div>
-        <label class="text-xs font-bold text-slate-600 block mb-1">עיר מגורים היום</label>
-        <select id="edit-city" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm bg-white">
-          <option value="ירושלים">ירושלים</option>
-          <option value="אשדוד">אשדוד</option>
-          <option value="בני ברק">בני ברק</option>
-          <option value="בית שמש">בית שמש</option>
-          <option value="מודיעין עילית">מודיעין עילית</option>
-          <option value="תל אביב והמרכז">תל אביב והמרכז</option>
-          <option value="חיפה והצפון">חיפה והצפון</option>
-          <option value="באר שבע והדרום">באר שבע והדרום</option>
-        </select>
+      <h3 id="profile-modal-title" class="font-extrabold text-lg">עדכון הכתובת והפרטים שלי</h3>
+      <input type="hidden" id="edit-member-id">
+      
+      <div id="edit-name-wrapper">
+        <label class="text-xs font-bold text-slate-600 block mb-1">שם מלא</label>
+        <input type="text" id="edit-name" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm">
       </div>
+
+      <div>
+        <label class="text-xs font-bold text-slate-600 block mb-1">כתובת / שכונה ועיר (מוצג על המפה)</label>
+        <input type="text" id="edit-address" placeholder="למשל: הגבעה הצרפתית, ירושלים" 
+          class="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm">
+        <span class="text-[11px] text-slate-400">המפה תאתר אוטומטית את המיקום לפי הכתובת שתקליד</span>
+      </div>
+
       <div>
         <label class="text-xs font-bold text-slate-600 block mb-1">סטטוס משפחתי</label>
         <select id="edit-family" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm bg-white">
@@ -185,14 +202,39 @@
           <option value="רווק">רווק</option>
         </select>
       </div>
+
       <div>
-        <label class="text-xs font-bold text-slate-600 block mb-1">משפט קצר / מה עושה היום</label>
-        <input type="text" id="edit-bio" placeholder="למשל: גר בגבעה, עובד בהייטק / לומד..." 
+        <label class="text-xs font-bold text-slate-600 block mb-1">משפט קצר / עיסוק</label>
+        <input type="text" id="edit-bio" placeholder="למשל: עובד בירושלים, לומד ב..." 
           class="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm">
       </div>
+
       <div class="flex gap-2 pt-2">
-        <button onclick="saveProfile()" class="flex-1 bg-slate-900 text-white font-bold text-sm py-2.5 rounded-xl">שמור שינויים</button>
+        <button id="save-profile-btn" onclick="saveProfile()" class="flex-1 bg-slate-900 text-white font-bold text-sm py-2.5 rounded-xl">שמור</button>
         <button onclick="closeProfileModal()" class="px-4 bg-slate-100 text-slate-600 font-medium text-sm py-2.5 rounded-xl">ביטול</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- חלון יצירת / עריכת אירוע -->
+  <div id="event-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 space-y-4">
+      <h3 class="font-extrabold text-lg">הגדרת האירוע הבא</h3>
+      <div>
+        <label class="text-xs font-bold text-slate-600 block mb-1">שם האירוע</label>
+        <input type="text" id="ev-title" placeholder="למשל: על האש אצל דוד / מפגש חורף" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm">
+      </div>
+      <div>
+        <label class="text-xs font-bold text-slate-600 block mb-1">מיקום</label>
+        <input type="text" id="ev-location" placeholder="למשל: ירושלים / פארק הירקון" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm">
+      </div>
+      <div>
+        <label class="text-xs font-bold text-slate-600 block mb-1">תאריך ושעה</label>
+        <input type="datetime-local" id="ev-datetime" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm">
+      </div>
+      <div class="flex gap-2 pt-2">
+        <button onclick="saveEvent()" class="flex-1 bg-slate-900 text-white font-bold text-sm py-2.5 rounded-xl">שמור אירוע</button>
+        <button onclick="closeEventModal()" class="px-4 bg-slate-100 text-slate-600 font-medium text-sm py-2.5 rounded-xl">ביטול</button>
       </div>
     </div>
   </div>
@@ -201,8 +243,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, doc, setDoc, getDoc, collection, onSnapshot, addDoc, updateDoc, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-    import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+    import { getFirestore, doc, setDoc, getDoc, collection, onSnapshot, addDoc, updateDoc, deleteDoc, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCkD0q5Z0eFVl6M15PmA8HWfsd2zVZBWbQ",
@@ -214,30 +255,16 @@
       measurementId: "G-6WXLTBT479"
     };
 
-    // אופציונלי: רשימת מיילים מורשים (השאר ריק [] כדי לאפשר לכל מי שיש לו קישור להיכנס)
-    const ALLOWED_EMAILS = [];
-
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
-    const storage = getStorage(app);
     const provider = new GoogleAuthProvider();
 
     let currentUser = null;
     let allMembers = [];
     let selectedCityFilter = null;
     let map, markersLayer;
-
-    const CITY_COORDS = {
-      "ירושלים": [31.7683, 35.2137],
-      "אשדוד": [31.8044, 34.6553],
-      "בני ברק": [32.0807, 34.8338],
-      "בית שמש": [31.7470, 34.9881],
-      "מודיעין עילית": [31.9322, 35.0442],
-      "תל אביב והמרכז": [32.0853, 34.7818],
-      "חיפה והצפון": [32.7940, 34.9896],
-      "באר שבע והדרום": [31.2518, 34.7913]
-    };
+    let eventTargetTimestamp = null;
 
     // התחברות ויציאה
     document.getElementById('google-login-btn').onclick = async () => {
@@ -245,7 +272,7 @@
         await signInWithPopup(auth, provider);
       } catch (err) {
         const errEl = document.getElementById('login-error');
-        errEl.textContent = "שגיאה בהתחברות (" + err.code + "): ודא שהדומיין מאושר ב-Firebase Authentication.";
+        errEl.textContent = "שגיאה בהתחברות (" + err.code + ")";
         errEl.classList.remove('hidden');
       }
     };
@@ -254,11 +281,6 @@
 
     onAuthStateChanged(auth, async (user) => {
       if (user) {
-        if (ALLOWED_EMAILS.length > 0 && !ALLOWED_EMAILS.includes(user.email)) {
-          alert("המייל שלך לא מופיע ברשימת החבורה.");
-          await signOut(auth);
-          return;
-        }
         currentUser = user;
         document.getElementById('login-screen').classList.add('hidden');
         document.getElementById('app-screen').classList.remove('hidden');
@@ -279,13 +301,14 @@
       const snap = await getDoc(refDoc);
       if (!snap.exists()) {
         await setDoc(refDoc, {
-          uid: user.uid,
+          id: user.uid,
           name: user.displayName,
-          email: user.email,
-          photo: user.photoURL,
-          city: "ירושלים",
+          photo: user.photoURL || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(user.displayName),
+          address: "ירושלים",
+          lat: 31.7683,
+          lng: 35.2137,
           family: "נשוי",
-          bio: "הצטרף לאתר החבורה"
+          bio: ""
         });
       }
     }
@@ -293,21 +316,37 @@
     function listenToData() {
       // האזנה לחברים בזמן אמת
       onSnapshot(collection(db, "members"), (snapshot) => {
-        allMembers = snapshot.docs.map(d => d.data());
+        allMembers = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
         renderMembers();
         updateMapPins();
+      }, (err) => {
+        alert("שגיאת הרשאות ב-Firestore: ודא שיצרת Firestore Database והגדרת Rules פתוחים למשתמשים מחוברים.");
       });
 
-      // האזנה לאישורי הגעה לאירוע הקרוב
+      // האזנה לאירוע הקרוב
       onSnapshot(doc(db, "settings", "nextEvent"), async (snap) => {
         if (!snap.exists()) {
-          await setDoc(doc(db, "settings", "nextEvent"), { yes: [], maybe: [] });
+          const defaultDate = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
+          await setDoc(doc(db, "settings", "nextEvent"), {
+            title: "מפגש של החבורה",
+            location: "ירושלים",
+            timestamp: defaultDate.getTime(),
+            yes: [],
+            maybe: []
+          });
           return;
         }
         const data = snap.data();
+        window.currentEventData = data;
+        eventTargetTimestamp = data.timestamp;
+        
+        document.getElementById('next-event-title').textContent = data.title || "מפגש החבורה";
+        const dateStr = data.timestamp ? new Date(data.timestamp).toLocaleString('he-IL', { weekday: 'long', day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }) : "";
+        document.getElementById('next-event-sub').textContent = `${dateStr} • ${data.location || ''}`;
+
         const yesList = data.yes || [];
         const maybeList = data.maybe || [];
-        document.getElementById('rsvp-count').textContent = `מגיעים: ${yesList.length} • אולי: ${maybeList.length}`;
+        document.getElementById('rsvp-count').textContent = `מגיעים (${yesList.length}): ${yesList.join(', ') || 'עדיין אין'}`;
         
         const isYes = yesList.includes(currentUser.displayName);
         const isMaybe = maybeList.includes(currentUser.displayName);
@@ -317,15 +356,19 @@
         document.getElementById('rsvp-maybe').className = isMaybe
           ? "flex-1 bg-amber-500 text-white font-bold text-xs py-2.5 rounded-xl transition"
           : "flex-1 bg-white/10 hover:bg-white/20 text-white font-medium text-xs py-2.5 rounded-xl transition";
-        window.currentRsvp = { yes: yesList, maybe: maybeList };
       });
 
       // האזנה לזיכרונות ותמונות
       const qMem = query(collection(db, "memories"), orderBy("createdAt", "desc"));
       onSnapshot(qMem, (snapshot) => {
         const feed = document.getElementById('memories-feed');
+        if (snapshot.empty) {
+          feed.innerHTML = `<div class="text-center text-xs text-slate-400 py-8">עדיין לא הועלו תמונות. תהיה הראשון להעלות זיכרון!</div>`;
+          return;
+        }
         feed.innerHTML = snapshot.docs.map(d => {
           const item = d.data();
+          const isMine = item.authorUid === currentUser.uid;
           return `
             <div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs">
               <div class="p-3.5 flex items-center justify-between">
@@ -336,13 +379,16 @@
                     <div class="text-[11px] text-slate-400">${new Date(item.createdAt).toLocaleDateString('he-IL')}</div>
                   </div>
                 </div>
-                <button onclick="shareToGoogleChat('תראו את התמונה ש-${item.authorName} העלה לאתר החבורה: ${item.caption}')" 
-                  class="text-xs text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-2.5 py-1.5 rounded-lg font-medium">
-                  שתף לצ'אט
-                </button>
+                <div class="flex items-center gap-2">
+                  <button onclick="shareToGoogleChat('תראו את התמונה ש-${item.authorName} העלה לאתר החבורה: ${item.caption}')" 
+                    class="text-xs text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-2.5 py-1.5 rounded-lg font-medium">
+                    שתף לצ'אט
+                  </button>
+                  ${isMine ? `<button onclick="deleteMemory('${d.id}')" class="text-xs text-slate-400 hover:text-red-500 px-1.5">🗑️</button>` : ''}
+                </div>
               </div>
-              ${item.imageUrl ? `<img src="${item.imageUrl}" class="w-full max-h-96 object-cover bg-slate-100">` : ''}
-              <div class="p-4 text-sm text-slate-700">${item.caption}</div>
+              ${item.imageData ? `<img src="${item.imageData}" class="w-full max-h-96 object-cover bg-slate-100">` : ''}
+              ${item.caption ? `<div class="p-4 text-sm text-slate-700">${item.caption}</div>` : ''}
             </div>
           `;
         }).join('');
@@ -354,25 +400,26 @@
           await setDoc(doc(db, "settings", "poll"), {
             dates: [
               { id: "d1", label: "יום חמישי הקרוב (21:00)", voters: [] },
-              { id: "d2", label: "מוצ\"ש הקרוב (21:30)", voters: [] },
-              { id: "d3", label: "חמישי הבא (21:00)", voters: [] }
+              { id: "d2", label: "מוצ\"ש הקרוב (21:30)", voters: [] }
             ]
           });
           return;
         }
-        renderPoll(snap.data().dates);
+        renderPoll(snap.data().dates || []);
       });
     }
 
-    window.toggleRsvp = async (status) => {
-      if (!window.currentRsvp) return;
-      const name = currentUser.displayName;
-      let yes = window.currentRsvp.yes.filter(n => n !== name);
-      let maybe = window.currentRsvp.maybe.filter(n => n !== name);
-      if (status === 'yes' && !window.currentRsvp.yes.includes(name)) yes.push(name);
-      if (status === 'maybe' && !window.currentRsvp.maybe.includes(name)) maybe.push(name);
-      await setDoc(doc(db, "settings", "nextEvent"), { yes, maybe });
-    };
+    // איתור קואורדינטות מכתובת טקסטואלית (Nominatim OpenStreetMap)
+    async function geocodeAddress(address) {
+      try {
+        const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(address + ", ישראל")}&limit=1`);
+        const data = await res.json();
+        if (data && data.length > 0) {
+          return { lat: parseFloat(data[0].lat), lng: parseFloat(data[0].lon) };
+        }
+      } catch (e) { console.error(e); }
+      return { lat: 31.7683 + (Math.random() - 0.5) * 0.05, lng: 35.2137 + (Math.random() - 0.5) * 0.05 };
+    }
 
     // מפה
     function initMap() {
@@ -387,19 +434,16 @@
     function updateMapPins() {
       if (!markersLayer) return;
       markersLayer.clearLayers();
-      const counts = {};
-      allMembers.forEach(m => { counts[m.city] = (counts[m.city] || 0) + 1; });
 
-      Object.entries(counts).forEach(([city, count]) => {
-        const coords = CITY_COORDS[city];
-        if (!coords) return;
+      allMembers.forEach(m => {
+        if (!m.lat || !m.lng) return;
         const icon = L.divIcon({
           className: 'custom-pin',
-          html: `<div style="background:#0f172a;color:white;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:bold;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,0.3);border:2px solid white;">${city} (${count})</div>`
+          html: `<div style="background:#0f172a;color:white;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:bold;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,0.3);border:2px solid white;">${m.name.split(' ')[0]} • ${m.address}</div>`
         });
-        L.marker(coords, { icon }).addTo(markersLayer).on('click', () => {
-          selectedCityFilter = city;
-          document.getElementById('city-filter-label').textContent = `מציג חברים ב: ${city}`;
+        L.marker([m.lat, m.lng], { icon }).addTo(markersLayer).on('click', () => {
+          selectedCityFilter = m.address;
+          document.getElementById('city-filter-label').textContent = `מציג את: ${m.address}`;
           document.getElementById('reset-filter-btn').classList.remove('hidden');
           renderMembers();
         });
@@ -416,8 +460,10 @@
     window.renderMembers = () => {
       const q = document.getElementById('search-member').value.toLowerCase();
       const filtered = allMembers.filter(m => {
-        const matchCity = !selectedCityFilter || m.city === selectedCityFilter;
-        const matchText = m.name.toLowerCase().includes(q) || m.city.toLowerCase().includes(q) || (m.bio && m.bio.toLowerCase().includes(q));
+        const matchCity = !selectedCityFilter || m.address === selectedCityFilter;
+        const matchText = (m.name && m.name.toLowerCase().includes(q)) || 
+                          (m.address && m.address.toLowerCase().includes(q)) || 
+                          (m.bio && m.bio.toLowerCase().includes(q));
         return matchCity && matchText;
       });
 
@@ -427,41 +473,157 @@
             <img src="${m.photo}" class="w-11 h-11 rounded-full object-cover border border-slate-100">
             <div>
               <div class="font-bold text-sm">${m.name}</div>
-              <div class="text-xs text-blue-600 font-medium mt-0.5">📍 ${m.city} • ${m.family}</div>
-              <p class="text-xs text-slate-500 mt-1.5">${m.bio || ''}</p>
+              <div class="text-xs text-blue-600 font-medium mt-0.5">📍 ${m.address} • ${m.family}</div>
+              ${m.bio ? `<p class="text-xs text-slate-500 mt-1.5">${m.bio}</p>` : ''}
             </div>
           </div>
-          <button onclick="shareToGoogleChat('היי ${m.name}, ראיתי באתר החבורה שאתה ב${m.city}!')" 
-            title="שלח הודעה בגוגל צ'אט"
-            class="shrink-0 bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 text-slate-600 p-2 rounded-xl text-xs font-bold transition">
-            💬 צ'אט
-          </button>
+          <div class="flex flex-col gap-1.5 shrink-0">
+            <button onclick="shareToGoogleChat('היי ${m.name}, ראיתי באתר החבורה שאתה ב${m.address}!')" 
+              class="bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 text-slate-700 px-2.5 py-1.5 rounded-xl text-xs font-bold transition">
+              💬 צ'אט
+            </button>
+            <button onclick="openProfileModal('${m.id}')" 
+              class="text-[11px] text-slate-400 hover:text-slate-700 text-center">
+              ערוך
+            </button>
+          </div>
         </div>
       `).join('');
     };
 
-    // עדכון פרופיל
-    window.openProfileModal = () => {
-      const me = allMembers.find(m => m.uid === currentUser.uid);
-      if (me) {
-        document.getElementById('edit-city').value = me.city;
-        document.getElementById('edit-family').value = me.family;
-        document.getElementById('edit-bio').value = me.bio || '';
+    // מודל עריכת כתובת / הוספת חבר
+    window.openProfileModal = (targetId) => {
+      const modal = document.getElementById('profile-modal');
+      if (targetId === 'new') {
+        document.getElementById('profile-modal-title').textContent = "הוספת חבר חדש לרשימה";
+        document.getElementById('edit-member-id').value = "new";
+        document.getElementById('edit-name').value = "";
+        document.getElementById('edit-address').value = "";
+        document.getElementById('edit-family').value = "נשוי";
+        document.getElementById('edit-bio').value = "";
+      } else {
+        const uid = targetId === 'me' ? currentUser.uid : targetId;
+        const member = allMembers.find(m => m.id === uid);
+        document.getElementById('profile-modal-title').textContent = uid === currentUser.uid ? "עדכון הכתובת שלי" : `עריכת פרטים: ${member?.name}`;
+        document.getElementById('edit-member-id').value = uid;
+        document.getElementById('edit-name').value = member?.name || "";
+        document.getElementById('edit-address').value = member?.address || "";
+        document.getElementById('edit-family').value = member?.family || "נשוי";
+        document.getElementById('edit-bio').value = member?.bio || "";
       }
-      document.getElementById('profile-modal').classList.remove('hidden');
+      modal.classList.remove('hidden');
     };
     window.closeProfileModal = () => document.getElementById('profile-modal').classList.add('hidden');
 
     window.saveProfile = async () => {
-      await updateDoc(doc(db, "members", currentUser.uid), {
-        city: document.getElementById('edit-city').value,
-        family: document.getElementById('edit-family').value,
-        bio: document.getElementById('edit-bio').value
-      });
-      closeProfileModal();
+      const btn = document.getElementById('save-profile-btn');
+      const targetId = document.getElementById('edit-member-id').value;
+      const name = document.getElementById('edit-name').value.trim();
+      const address = document.getElementById('edit-address').value.trim();
+      const family = document.getElementById('edit-family').value;
+      const bio = document.getElementById('edit-bio').value.trim();
+
+      if (!name || !address) return alert("נא למלא שם וכתובת");
+
+      btn.disabled = true;
+      btn.textContent = "מאתר מיקום...";
+
+      try {
+        const coords = await geocodeAddress(address);
+        if (targetId === 'new') {
+          await addDoc(collection(db, "members"), {
+            name,
+            photo: 'https://ui-avatars.com/api/?background=0f172a&color=fff&name=' + encodeURIComponent(name),
+            address,
+            lat: coords.lat,
+            lng: coords.lng,
+            family,
+            bio
+          });
+        } else {
+          await updateDoc(doc(db, "members", targetId), {
+            name,
+            address,
+            lat: coords.lat,
+            lng: coords.lng,
+            family,
+            bio
+          });
+        }
+        closeProfileModal();
+      } catch (e) {
+        alert("שגיאה בשמירה: " + e.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "שמור";
+      }
     };
 
-    // העלאת תמונה וזיכרון
+    // מודל יצירת / עריכת אירוע
+    window.openEventModal = () => {
+      const ev = window.currentEventData || {};
+      document.getElementById('ev-title').value = ev.title || "";
+      document.getElementById('ev-location').value = ev.location || "";
+      if (ev.timestamp) {
+        const d = new Date(ev.timestamp - new Date().getTimezoneOffset() * 60000);
+        document.getElementById('ev-datetime').value = d.toISOString().slice(0, 16);
+      }
+      document.getElementById('event-modal').classList.remove('hidden');
+    };
+    window.closeEventModal = () => document.getElementById('event-modal').classList.add('hidden');
+
+    window.saveEvent = async () => {
+      const title = document.getElementById('ev-title').value.trim();
+      const location = document.getElementById('ev-location').value.trim();
+      const dtVal = document.getElementById('ev-datetime').value;
+      if (!title || !dtVal) return alert("נא למלא שם אירוע ותאריך");
+
+      const timestamp = new Date(dtVal).getTime();
+      await setDoc(doc(db, "settings", "nextEvent"), {
+        title,
+        location,
+        timestamp,
+        yes: window.currentEventData?.yes || [],
+        maybe: window.currentEventData?.maybe || []
+      });
+      closeEventModal();
+    };
+
+    window.toggleRsvp = async (status) => {
+      if (!window.currentEventData) return;
+      const name = currentUser.displayName;
+      let yes = (window.currentEventData.yes || []).filter(n => n !== name);
+      let maybe = (window.currentEventData.maybe || []).filter(n => n !== name);
+      if (status === 'yes' && !(window.currentEventData.yes || []).includes(name)) yes.push(name);
+      if (status === 'maybe' && !(window.currentEventData.maybe || []).includes(name)) maybe.push(name);
+      await updateDoc(doc(db, "settings", "nextEvent"), { yes, maybe });
+    };
+
+    // כיווץ והעלאת תמונה ישירות ל-Firestore (עובד תמיד ללא Storage!)
+    function compressImageToBase64(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const maxDim = 900;
+            let w = img.width, h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+              else { w = Math.round((w * maxDim) / h); h = maxDim; }
+            }
+            canvas.width = w;
+            canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', 0.75));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
     window.previewImage = (e) => {
       const file = e.target.files[0];
       if (!file) return;
@@ -483,14 +645,12 @@
 
       const btn = document.getElementById('upload-memory-btn');
       btn.disabled = true;
-      btn.textContent = "מעלה...";
+      btn.textContent = "מפרסם...";
 
       try {
-        let imageUrl = "";
+        let imageData = "";
         if (file) {
-          const storageRef = ref(storage, `memories/${Date.now()}_${file.name}`);
-          await uploadBytes(storageRef, file);
-          imageUrl = await getDownloadURL(storageRef);
+          imageData = await compressImageToBase64(file);
         }
 
         await addDoc(collection(db, "memories"), {
@@ -498,7 +658,7 @@
           authorName: currentUser.displayName,
           authorPhoto: currentUser.photoURL,
           caption,
-          imageUrl,
+          imageData,
           createdAt: Date.now()
         });
 
@@ -507,10 +667,16 @@
         document.getElementById('image-preview').classList.add('hidden');
         document.getElementById('file-label').textContent = "📷 בחר תמונה מהגלריה";
       } catch (e) {
-        alert("שגיאה בהעלאה: " + e.message);
+        alert("שגיאה בפרסום: " + e.message);
       } finally {
         btn.disabled = false;
         btn.textContent = "פרסם";
+      }
+    };
+
+    window.deleteMemory = async (id) => {
+      if (confirm("למחוק את הזיכרון הזה?")) {
+        await deleteDoc(doc(db, "memories", id));
       }
     };
 
@@ -534,6 +700,15 @@
       }).join('');
     }
 
+    window.addPollDate = async () => {
+      const inp = document.getElementById('new-poll-date');
+      const label = inp.value.trim();
+      if (!label) return;
+      const dates = [...(window.currentPollDates || []), { id: "d_" + Date.now(), label, voters: [currentUser.displayName] }];
+      await setDoc(doc(db, "settings", "poll"), { dates });
+      inp.value = "";
+    };
+
     window.toggleDateVote = async (idx) => {
       const dates = [...window.currentPollDates];
       const voters = dates[idx].voters;
@@ -546,12 +721,17 @@
       await setDoc(doc(db, "settings", "poll"), { dates });
     };
 
-    // שיתוף ישיר לגוגל צ'אט
+    // שיתוף לגוגל צ'אט
     window.shareToGoogleChat = (text) => {
       const fullText = `${text}\n🔗 ${window.location.href}`;
       navigator.clipboard.writeText(fullText);
-      alert("הטקסט הועתק! מעביר אותך לגוגל צ'אט להדבקה בקבוצה.");
+      alert("הטקסט הועתק! מעביר אותך לגוגל צ'אט להדבקה.");
       window.open("https://chat.google.com/", "_blank");
+    };
+
+    window.shareCurrentEventToChat = () => {
+      const ev = window.currentEventData || {};
+      shareToGoogleChat(`📅 *${ev.title || 'מפגש החבורה'}* (${ev.location || ''}) - כנסו לאתר לסמן הגעה!`);
     };
 
     window.sharePollToChat = () => {
@@ -569,11 +749,14 @@
       if (tab === 'where' && map) setTimeout(() => map.invalidateSize(), 150);
     };
 
-    // טיימר ספירה לאחור לדוגמה (לעוד 5 ימים)
-    const targetDate = new Date(Date.now() + 5 * 24 * 60 * 60 * 1000);
+    // טיימר ספירה לאחור חי לפי האירוע השמור
     setInterval(() => {
-      const diff = targetDate - new Date();
-      if (diff <= 0) return;
+      if (!eventTargetTimestamp) return;
+      const diff = eventTargetTimestamp - Date.now();
+      if (diff <= 0) {
+        ['cd-days', 'cd-hours', 'cd-mins', 'cd-secs'].forEach(id => document.getElementById(id).textContent = "0");
+        return;
+      }
       document.getElementById('cd-days').textContent = Math.floor(diff / (1000 * 60 * 60 * 24));
       document.getElementById('cd-hours').textContent = Math.floor((diff / (1000 * 60 * 60)) % 24);
       document.getElementById('cd-mins').textContent = Math.floor((diff / 1000 / 60) % 60);
