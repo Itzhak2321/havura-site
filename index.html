@@ -87,7 +87,6 @@
 
     <!-- ==================== לשונית זיכרונות ==================== -->
     <section id="tab-memories" class="space-y-5">
-      <!-- פילטר תקופות -->
       <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
         <button onclick="setEraFilter('all')" data-era="all" class="era-chip bg-amber-500/15 text-amber-300 border border-amber-500/30 text-xs font-semibold px-3.5 py-1.5 rounded-full whitespace-nowrap transition">
           הכל
@@ -103,16 +102,19 @@
         </button>
       </div>
 
-      <!-- פיד זיכרונות -->
       <div id="memories-feed" class="space-y-6"></div>
     </section>
 
     <!-- ==================== לשונית אירועים ==================== -->
     <section id="tab-events" class="hidden space-y-5">
-      <!-- כרטיס ראשי לאירוע הקרוב ביותר -->
-      <div id="hero-event-container"></div>
+      <div class="flex items-center justify-between px-1">
+        <span class="text-xs text-zinc-400">לוח המפגשים והשמחות</span>
+        <button onclick="openEventModal()" class="gold-gradient text-zinc-950 text-xs font-extrabold px-3.5 py-2 rounded-xl shadow-md shadow-amber-500/15">
+          + אירוע חדש
+        </button>
+      </div>
 
-      <!-- רשימת שאר האירועים -->
+      <div id="hero-event-container"></div>
       <div id="events-list" class="space-y-3.5"></div>
     </section>
 
@@ -131,7 +133,6 @@
         <button onclick="closeModals()" class="text-zinc-500 hover:text-white text-xl leading-none">✕</button>
       </div>
 
-      <!-- בחירת תמונה -->
       <label class="block cursor-pointer group">
         <div id="upload-box" class="border border-dashed border-white/15 group-hover:border-amber-500/50 rounded-2xl p-6 text-center bg-white/[0.02] transition">
           <div class="text-2xl mb-1.5">📸</div>
@@ -142,7 +143,6 @@
         <input type="file" id="memory-file" accept="image/*" class="hidden" onchange="previewImage(event)">
       </label>
 
-      <!-- בחירת תקופה -->
       <div>
         <label class="text-[11px] font-semibold text-zinc-400 block mb-1.5">תקופה / קטגוריה</label>
         <select id="memory-era" class="w-full bg-zinc-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500">
@@ -152,7 +152,6 @@
         </select>
       </div>
 
-      <!-- סיפור / כיתוב -->
       <div>
         <label class="text-[11px] font-semibold text-zinc-400 block mb-1.5">הסיפור מאחורי הרגע</label>
         <textarea id="memory-caption" rows="2" placeholder="מתי זה צולם? איזו פאדיחה הייתה שם?" 
@@ -191,14 +190,19 @@
 
       <div class="grid grid-cols-2 gap-3">
         <div>
-          <label class="text-[11px] font-semibold text-zinc-400 block mb-1">תאריך ושעה</label>
-          <input type="datetime-local" id="ev-datetime" class="w-full bg-zinc-900 border border-white/10 rounded-xl px-3 py-2.5 text-xs text-white">
+          <label class="text-[11px] font-semibold text-zinc-400 block mb-1">תאריך</label>
+          <input type="date" id="ev-date" class="w-full bg-zinc-900 border border-white/10 rounded-xl px-3 py-2.5 text-xs text-white">
         </div>
         <div>
-          <label class="text-[11px] font-semibold text-zinc-400 block mb-1">מיקום / אולם</label>
-          <input type="text" id="ev-location" placeholder="למשל: אולמי נסיה" 
-            class="w-full bg-zinc-900 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white placeholder-zinc-600">
+          <label class="text-[11px] font-semibold text-zinc-400 block mb-1">שעה</label>
+          <input type="time" id="ev-time" value="21:00" class="w-full bg-zinc-900 border border-white/10 rounded-xl px-3 py-2.5 text-xs text-white">
         </div>
+      </div>
+
+      <div>
+        <label class="text-[11px] font-semibold text-zinc-400 block mb-1">מיקום / אולם</label>
+        <input type="text" id="ev-location" placeholder="למשל: אולמי נסיה / ירושלים" 
+          class="w-full bg-zinc-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-zinc-600">
       </div>
 
       <button id="save-event-btn" onclick="createEvent()" class="w-full gold-gradient text-zinc-950 font-extrabold text-sm py-3.5 rounded-xl shadow-lg shadow-amber-500/20 transition">
@@ -217,7 +221,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, doc, collection, onSnapshot, addDoc, updateDoc, deleteDoc, query, orderBy, arrayUnion, arrayRemove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, doc, collection, onSnapshot, addDoc, updateDoc, deleteDoc, arrayUnion, arrayRemove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCkD0q5Z0eFVl6M15PmA8HWfsd2zVZBWbQ",
@@ -240,7 +244,6 @@
     let allMemories = [];
     let allEvents = [];
 
-    // התחברות ויציאה
     document.getElementById('google-login-btn').onclick = async () => {
       try {
         await signInWithPopup(auth, provider);
@@ -269,17 +272,20 @@
     });
 
     function listenToData() {
-      // האזנה לזיכרונות
-      const qMem = query(collection(db, "memories"), orderBy("createdAt", "desc"));
-      onSnapshot(qMem, (snap) => {
-        allMemories = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      // האזנה לזיכרונות (מיון בצד הלקוח למניעת שגיאות אינדקס)
+      onSnapshot(collection(db, "memories"), (snap) => {
+        allMemories = snap.docs
+          .map(d => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
         renderMemories();
       });
 
-      // האזנה לאירועים
-      const qEv = query(collection(db, "events"), orderBy("timestamp", "asc"));
-      onSnapshot(qEv, (snap) => {
-        allEvents = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      // האזנה לאירועים (מיון בצד הלקוח למניעת שגיאות אינדקס)
+      onSnapshot(collection(db, "events"), (snap) => {
+        allEvents = snap.docs
+          .map(d => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
+        
         const badge = document.getElementById('events-badge');
         if (allEvents.length > 0) {
           badge.textContent = allEvents.length;
@@ -288,6 +294,8 @@
           badge.classList.add('hidden');
         }
         renderEvents();
+      }, (err) => {
+        console.error("Events listener error:", err);
       });
     }
 
@@ -327,7 +335,6 @@
 
         return `
           <article class="glass-card rounded-[1.75rem] overflow-hidden animate-fade-up">
-            <!-- כותרת פוסט -->
             <div class="p-4 flex items-center justify-between">
               <div class="flex items-center gap-3">
                 <img src="${item.authorPhoto}" class="w-9 h-9 rounded-full object-cover ring-1 ring-white/10">
@@ -342,14 +349,12 @@
               ${isMine ? `<button onclick="deleteMemory('${item.id}')" class="text-zinc-600 hover:text-red-400 text-xs px-2 py-1 transition">מחק</button>` : ''}
             </div>
 
-            <!-- תמונה -->
             ${item.imageData ? `
               <div onclick="openLightbox('${item.id}')" class="cursor-zoom-in bg-zinc-950 relative">
                 <img src="${item.imageData}" class="w-full max-h-[26rem] object-cover" loading="lazy">
               </div>
             ` : ''}
 
-            <!-- טקסט ופעולות -->
             <div class="p-4 space-y-3">
               ${item.caption ? `<p class="text-sm text-zinc-200 leading-relaxed">${item.caption}</p>` : ''}
               
@@ -399,11 +404,12 @@
       const listContainer = document.getElementById('events-list');
 
       if (allEvents.length === 0) {
+        window.heroEventTimestamp = null;
         heroContainer.innerHTML = `
           <div class="glass-card rounded-3xl p-10 text-center">
             <div class="text-3xl mb-3 opacity-80">📅</div>
             <p class="text-sm font-semibold text-zinc-300">אין אירועים קרובים בלוח</p>
-            <p class="text-xs text-zinc-500 mt-1">לחץ על + למטה כדי להוסיף חתונה, שבת חתן או מפגש</p>
+            <p class="text-xs text-zinc-500 mt-1">לחץ על "+ אירוע חדש" למעלה כדי להוסיף חתונה, שבת חתן או מפגש</p>
           </div>`;
         listContainer.innerHTML = '';
         return;
@@ -436,7 +442,6 @@
           <h2 class="text-2xl font-black tracking-tight mb-1">${heroEvent.title}</h2>
           <p class="text-xs text-zinc-400 mb-5">🗓️ ${dateStr} • 📍 ${heroEvent.location}</p>
 
-          <!-- ספירה לאחור -->
           <div class="grid grid-cols-4 gap-2 bg-black/40 border border-white/5 rounded-2xl p-3.5 text-center mb-5">
             <div><div id="cd-days" class="text-xl font-black text-white">--</div><div class="text-[10px] text-zinc-500">ימים</div></div>
             <div><div id="cd-hours" class="text-xl font-black text-white">--</div><div class="text-[10px] text-zinc-500">שעות</div></div>
@@ -449,7 +454,7 @@
               class="flex-1 py-3 rounded-xl text-xs font-extrabold transition ${isHeroYes ? 'bg-emerald-500 text-zinc-950' : 'gold-gradient text-zinc-950'}">
               ${isHeroYes ? '✓ אישרת הגעה' : 'אשר הגעה לאירוע'}
             </button>
-            ${heroEvent.creatorUid === currentUser.uid ? `<button onclick="deleteEvent('${heroEvent.id}')" class="px-3.5 py-3 rounded-xl bg-white/5 text-zinc-500 hover:text-red-400 text-xs">מחק</button>` : ''}
+            <button onclick="deleteEvent('${heroEvent.id}')" class="px-3.5 py-3 rounded-xl bg-white/5 text-zinc-500 hover:text-red-400 text-xs">מחק</button>
           </div>
           <p class="text-[11px] text-zinc-400 mt-3">
             <span class="text-zinc-200 font-semibold">${heroYes.length} מגיעים:</span> ${heroYes.length > 0 ? heroYes.join(', ') : 'תהיה הראשון לאשר'}
@@ -473,7 +478,7 @@
                 class="px-3.5 py-2 rounded-xl text-xs font-bold transition ${isYes ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'bg-white/10 text-white hover:bg-white/15'}">
                 ${isYes ? '✓ מגיע' : 'מגיע'}
               </button>
-              ${ev.creatorUid === currentUser.uid ? `<button onclick="deleteEvent('${ev.id}')" class="text-zinc-600 hover:text-red-400 text-xs px-1">✕</button>` : ''}
+              <button onclick="deleteEvent('${ev.id}')" class="text-zinc-600 hover:text-red-400 text-xs px-1">✕</button>
             </div>
           </div>
         `;
@@ -508,11 +513,20 @@
         : "py-2.5 rounded-xl text-sm font-bold text-zinc-400 hover:text-white transition";
     };
 
+    window.openEventModal = () => {
+      const dateInput = document.getElementById('ev-date');
+      if (!dateInput.value) {
+        const tomorrow = new Date(Date.now() + 86400000);
+        dateInput.value = tomorrow.toISOString().split('T')[0];
+      }
+      document.getElementById('event-modal').classList.remove('hidden');
+    };
+
     window.openActionModal = () => {
       if (currentTab === 'memories') {
         document.getElementById('memory-modal').classList.remove('hidden');
       } else {
-        document.getElementById('event-modal').classList.remove('hidden');
+        openEventModal();
       }
     };
 
@@ -600,9 +614,14 @@
       const type = document.getElementById('ev-type').value;
       const title = document.getElementById('ev-title').value.trim();
       const location = document.getElementById('ev-location').value.trim();
-      const dtVal = document.getElementById('ev-datetime').value;
+      const dateStr = document.getElementById('ev-date').value;
+      const timeStr = document.getElementById('ev-time').value || "21:00";
 
-      if (!title || !dtVal) return alert("נא למלא כותרת ותאריך");
+      if (!title) return alert("נא להזין כותרת לאירוע");
+      if (!dateStr) return alert("נא לבחור תאריך");
+
+      const parsedDate = new Date(`${dateStr}T${timeStr}`);
+      const timestamp = isNaN(parsedDate.getTime()) ? Date.now() + 86400000 : parsedDate.getTime();
 
       const btn = document.getElementById('save-event-btn');
       btn.disabled = true;
@@ -614,14 +633,14 @@
           type,
           title,
           location: location || "ייקבע בהמשך",
-          timestamp: new Date(dtVal).getTime(),
+          timestamp,
           yes: [currentUser.displayName]
         });
         document.getElementById('ev-title').value = "";
         document.getElementById('ev-location').value = "";
         closeModals();
       } catch (e) {
-        alert("שגיאה בשמירה: " + e.message);
+        alert("שגיאה בשמירת האירוע: " + e.message);
       } finally {
         btn.disabled = false;
         btn.textContent = "הוסף ללוח האירועים";
@@ -634,7 +653,6 @@
       window.open("https://chat.google.com/", "_blank");
     };
 
-    // טיימר חי לאירוע הקרוב
     setInterval(() => {
       if (!window.heroEventTimestamp) return;
       const diff = window.heroEventTimestamp - Date.now();
