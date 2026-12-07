@@ -25,11 +25,8 @@
       overflow-x: hidden;
     }
 
-    .font-editorial {
-      font-family: 'Frank Ruhl Libre', serif;
-    }
+    .font-editorial { font-family: 'Frank Ruhl Libre', serif; }
 
-    /* טקסטורת רעש עדינה לעומק פרימיום */
     .noise-overlay {
       position: fixed;
       inset: 0;
@@ -39,9 +36,8 @@
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
     }
 
-    /* זכוכית יוקרתית עם השתקפות עליונה */
     .glass-nav {
-      background: rgba(14, 14, 18, 0.78);
+      background: rgba(14, 14, 18, 0.8);
       backdrop-filter: blur(24px) saturate(160%);
       -webkit-backdrop-filter: blur(24px) saturate(160%);
       border: 1px solid rgba(255, 255, 255, 0.08);
@@ -51,9 +47,7 @@
     .luxury-card {
       background: linear-gradient(165deg, rgba(26, 26, 32, 0.88) 0%, rgba(13, 13, 17, 0.96) 100%);
       border: 1px solid rgba(255, 255, 255, 0.075);
-      box-shadow:
-        0 24px 48px -18px rgba(0, 0, 0, 0.85),
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+      box-shadow: 0 24px 48px -18px rgba(0, 0, 0, 0.85), inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
     }
 
@@ -61,10 +55,7 @@
       .luxury-card:hover {
         transform: translateY(-3px);
         border-color: rgba(245, 158, 11, 0.25);
-        box-shadow:
-          0 30px 60px -18px rgba(0, 0, 0, 0.9),
-          0 0 28px -8px rgba(245, 158, 11, 0.12),
-          inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+        box-shadow: 0 30px 60px -18px rgba(0, 0, 0, 0.9), 0 0 28px -8px rgba(245, 158, 11, 0.12), inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
       }
     }
 
@@ -73,10 +64,7 @@
         radial-gradient(circle at top left, rgba(245, 158, 11, 0.14), transparent 55%),
         linear-gradient(165deg, rgba(28, 26, 24, 0.95) 0%, rgba(12, 12, 15, 0.98) 100%);
       border: 1px solid rgba(245, 158, 11, 0.28);
-      box-shadow:
-        0 25px 50px -15px rgba(0, 0, 0, 0.9),
-        0 0 35px -10px rgba(245, 158, 11, 0.16),
-        inset 0 1px 0 0 rgba(252, 211, 77, 0.22);
+      box-shadow: 0 25px 50px -15px rgba(0, 0, 0, 0.9), 0 0 35px -10px rgba(245, 158, 11, 0.16), inset 0 1px 0 0 rgba(252, 211, 77, 0.22);
     }
 
     .gold-btn {
@@ -84,13 +72,8 @@
       box-shadow: 0 8px 20px -6px rgba(245, 158, 11, 0.45), inset 0 1px 0 0 rgba(255, 255, 255, 0.35);
       transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .gold-btn:hover {
-      filter: brightness(1.07);
-      box-shadow: 0 12px 24px -6px rgba(245, 158, 11, 0.55), inset 0 1px 0 0 rgba(255, 255, 255, 0.45);
-    }
-    .gold-btn:active {
-      transform: scale(0.97);
-    }
+    .gold-btn:hover { filter: brightness(1.07); }
+    .gold-btn:active { transform: scale(0.97); }
 
     .gold-text-shimmer {
       background: linear-gradient(to left, #fde68a, #f59e0b, #fcd34d);
@@ -98,41 +81,28 @@
       -webkit-text-fill-color: transparent;
     }
 
-    .tabular-nums {
-      font-variant-numeric: tabular-nums;
-    }
-
+    .tabular-nums { font-variant-numeric: tabular-nums; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-    /* גלילה מעוצבת */
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.12); border-radius: 99px; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(245, 158, 11, 0.4); }
 
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(14px) scale(0.985); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
-    .animate-fade-up { animation: fadeUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-
-    @keyframes pulseSlow {
-      0%, 100% { opacity: 0.45; transform: scale(1); }
-      50% { opacity: 0.7; transform: scale(1.05); }
-    }
-    .ambient-glow { animation: pulseSlow 8s ease-in-out infinite; }
+    .animate-fade-up { animation: fadeUp 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
   </style>
 </head>
 <body class="min-h-screen pb-28 lg:pb-14 selection:bg-amber-500/30 selection:text-amber-200 relative">
 
   <div class="noise-overlay"></div>
 
-  <!-- הילות תאורה ברקע -->
   <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
-    <div class="ambient-glow absolute -top-32 right-[-10%] w-[32rem] h-[32rem] rounded-full bg-amber-500/[0.07] blur-[120px]"></div>
-    <div class="ambient-glow absolute top-[40%] left-[-12%] w-[28rem] h-[28rem] rounded-full bg-indigo-500/[0.05] blur-[130px]" style="animation-delay: 3s;"></div>
+    <div class="absolute -top-32 right-[-10%] w-[32rem] h-[32rem] rounded-full bg-amber-500/[0.07] blur-[120px]"></div>
+    <div class="absolute top-[40%] left-[-12%] w-[28rem] h-[28rem] rounded-full bg-indigo-500/[0.05] blur-[130px]"></div>
   </div>
+
+  <!-- Toast הודעה צפה נקייה במקום alert -->
+  <div id="toast-banner" class="hidden fixed bottom-24 lg:bottom-8 left-1/2 -translate-x-1/2 z-50 bg-zinc-900/95 border border-amber-400/40 text-amber-100 text-xs font-bold px-4 py-2.5 rounded-full shadow-2xl backdrop-blur-md animate-fade-up"></div>
 
   <!-- ==================== מסך כניסה ==================== -->
   <div id="login-screen" class="min-h-screen flex items-center justify-center p-6 relative z-10">
@@ -140,13 +110,11 @@
       <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-400/20 to-amber-600/5 border border-amber-400/30 flex items-center justify-center mx-auto mb-6 shadow-inner">
         <span class="text-2xl gold-text-shimmer font-black">✦</span>
       </div>
-      
       <div class="text-[11px] uppercase tracking-[0.25em] text-amber-400/80 font-bold mb-1.5">PRIVATE ARCHIVE</div>
       <h1 class="font-editorial text-4xl font-black tracking-tight text-white mb-3">החבורה</h1>
       <p class="text-zinc-400 text-sm leading-relaxed mb-9 font-light">
         הבית הדיגיטלי שלנו. רגעים בלתי נשכחים, תמונות מפעם, ותיאום השמחות שבדרך.
       </p>
-      
       <button type="button" id="google-login-btn" class="w-full flex items-center justify-center gap-3 bg-white hover:bg-zinc-100 text-zinc-950 font-bold text-sm py-4 px-6 rounded-2xl shadow-xl shadow-black/40 transition active:scale-[0.98]">
         <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" class="w-5 h-5" alt="Google">
         <span>כניסה לחברי הקבוצה</span>
@@ -159,7 +127,7 @@
   <div id="app-screen" class="hidden max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 lg:pt-8 relative z-10">
     
     <!-- באנר התראה חיה כשיש אירוע ב-48 השעות הקרובות -->
-    <div id="urgent-event-banner" class="hidden mb-6 bg-gradient-to-l from-amber-500/20 via-amber-500/10 to-zinc-900/90 border border-amber-400/40 rounded-2xl p-3.5 flex items-center justify-between gap-3 shadow-lg shadow-amber-500/5 animate-fade-up">
+    <div id="urgent-event-banner" class="hidden mb-6 bg-gradient-to-l from-amber-500/20 via-amber-500/10 to-zinc-900/90 border border-amber-400/40 rounded-2xl p-3.5 flex items-center justify-between gap-3 shadow-lg animate-fade-up">
       <div class="flex items-center gap-3 min-w-0">
         <span class="w-8 h-8 rounded-xl bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-sm shrink-0">🔔</span>
         <p id="urgent-event-text" class="text-xs sm:text-sm font-bold text-amber-100 truncate"></p>
@@ -169,7 +137,7 @@
       </button>
     </div>
 
-    <!-- הדר עליון יוקרתי -->
+    <!-- הדר עליון -->
     <header class="glass-nav rounded-[1.5rem] px-4 sm:px-6 py-3.5 mb-7 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3.5">
         <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400/20 to-amber-600/5 border border-amber-400/30 flex items-center justify-center shadow-inner">
@@ -183,13 +151,13 @@
 
       <!-- כפתורי פעולה מהירים למחשב -->
       <div class="hidden lg:flex items-center gap-2">
-        <button type="button" id="notif-btn-desktop" class="bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-zinc-200 text-xs font-semibold px-3.5 py-2.5 rounded-xl transition flex items-center gap-1.5">
+        <button type="button" id="notif-btn-desktop" class="hidden bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-zinc-200 text-xs font-semibold px-3.5 py-2.5 rounded-xl transition flex items-center gap-1.5">
           <span>🔔</span>
-          <span>התראות</span>
+          <span>הפעל התראות</span>
         </button>
         <button type="button" id="random-mem-desktop" class="bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-zinc-200 text-xs font-semibold px-3.5 py-2.5 rounded-xl transition flex items-center gap-1.5">
           <span>🎲</span>
-          <span>זיכרון אקראי</span>
+          <span>אקראי</span>
         </button>
         <button type="button" id="desktop-new-mem" class="bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition">
           + הוסף זיכרון
@@ -199,9 +167,9 @@
         </button>
       </div>
 
-      <!-- פרופיל וניהול -->
+      <!-- פרופיל וניהול (ניהול מופיע אך ורק למנהלים) -->
       <div class="flex items-center gap-2 sm:gap-3">
-        <button type="button" id="notif-btn-mobile" class="lg:hidden bg-white/[0.05] border border-white/10 text-zinc-300 w-9 h-9 rounded-xl flex items-center justify-center text-xs" title="הפעל התראות">
+        <button type="button" id="notif-btn-mobile" class="hidden lg:hidden bg-white/[0.05] border border-white/10 text-zinc-300 w-9 h-9 rounded-xl flex items-center justify-center text-xs" title="הפעל התראות">
           🔔
         </button>
         <button type="button" id="admin-btn" class="hidden bg-amber-500/10 hover:bg-amber-500/20 border border-amber-400/30 text-amber-200 px-3 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1">
@@ -231,14 +199,13 @@
 
       <!-- ==================== עמודת זיכרונות ==================== -->
       <section id="tab-memories" class="lg:col-span-8 space-y-5">
-        <!-- סרגל סינון וחיפוש -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div id="era-filters" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
           <div class="flex gap-2">
             <div class="relative flex-1 sm:w-52">
               <span class="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-500 text-xs pointer-events-none">🔍</span>
               <input type="text" id="search-memories" placeholder="חיפוש בסיפורים או שמות..." 
-                class="w-full bg-white/[0.04] border border-white/10 rounded-xl pr-8 pl-3 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-amber-400/60 focus:bg-white/[0.06] transition">
+                class="w-full bg-white/[0.04] border border-white/10 rounded-xl pr-8 pl-3 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-amber-400/60 transition">
             </div>
             <button type="button" id="random-mem-mobile" class="lg:hidden shrink-0 bg-white/[0.05] border border-white/10 text-zinc-200 text-xs px-3.5 py-2 rounded-xl active:scale-95 transition" title="זיכרון אקראי">
               🎲
@@ -246,7 +213,6 @@
           </div>
         </div>
 
-        <!-- פיד הזיכרונות -->
         <div id="memories-feed" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
       </section>
 
@@ -259,10 +225,7 @@
           </button>
         </div>
 
-        <!-- כרטיס אירוע מרכזי -->
         <div id="hero-event-container"></div>
-
-        <!-- רשימת אירועים נוספים -->
         <div id="events-list" class="space-y-3"></div>
 
         <!-- וידג'ט ימי הולדת וימי נישואין -->
@@ -420,76 +383,104 @@
     </div>
   </div>
 
-  <!-- ==================== מודל ניהול + ימי הולדת ==================== -->
-  <div id="admin-modal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-end sm:items-center justify-center p-4">
-    <div class="luxury-card w-full max-w-lg rounded-[2rem] p-6 space-y-5 max-h-[88vh] overflow-y-auto animate-fade-up">
+  <!-- ==================== מודל הוספת יום הולדת (לכולם) ==================== -->
+  <div id="bday-modal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-end sm:items-center justify-center p-4">
+    <div class="luxury-card w-full max-w-md rounded-[2rem] p-6 space-y-4 animate-fade-up">
       <div class="flex items-center justify-between border-b border-white/[0.07] pb-3">
         <div>
-          <h3 class="font-editorial font-black text-xl gold-text-shimmer">ניהול והגדרות</h3>
-          <p class="text-[11px] text-zinc-400">ימי הולדת, הרשאות גישה וקטגוריות</p>
+          <h3 class="font-editorial font-black text-xl text-white">🎂 הוספת תאריך שמחה</h3>
+          <p class="text-[11px] text-zinc-400">יופיע אוטומטית בלוח החבורה</p>
         </div>
         <button type="button" class="close-modal-btn w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white flex items-center justify-center transition">✕</button>
       </div>
 
-      <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-4 space-y-3">
-        <div class="text-sm font-bold text-zinc-100">🎂 הוספת יום הולדת / יום נישואין</div>
-        <div class="grid grid-cols-2 gap-2">
-          <select id="bday-type" class="bg-zinc-950 border border-white/10 rounded-xl px-3 py-2 text-xs text-white">
-            <option value="🎂 יום הולדת">🎂 יום הולדת</option>
-            <option value="💍 יום נישואין">💍 יום נישואין</option>
-          </select>
-          <input type="text" id="bday-name" placeholder="שם החבר / הזוג" 
-            class="bg-zinc-950 border border-white/10 rounded-xl px-3 py-2 text-xs text-white">
+      <div class="grid grid-cols-2 gap-2">
+        <select id="bday-type" class="bg-zinc-950 border border-white/10 rounded-xl px-3 py-2.5 text-xs text-white">
+          <option value="🎂 יום הולדת">🎂 יום הולדת</option>
+          <option value="💍 יום נישואין">💍 יום נישואין</option>
+        </select>
+        <input type="text" id="bday-name" placeholder="שם החבר / הזוג" 
+          class="bg-zinc-950 border border-white/10 rounded-xl px-3 py-2.5 text-xs text-white">
+      </div>
+      <div class="flex gap-2">
+        <select id="bday-day" class="flex-1 bg-zinc-950 border border-white/10 rounded-xl px-3 py-2.5 text-xs text-white"></select>
+        <select id="bday-month" class="flex-1 bg-zinc-950 border border-white/10 rounded-xl px-3 py-2.5 text-xs text-white">
+          <option value="1">ינואר (1)</option>
+          <option value="2">פברואר (2)</option>
+          <option value="3">מרץ (3)</option>
+          <option value="4">אפריל (4)</option>
+          <option value="5">מאי (5)</option>
+          <option value="6">יוני (6)</option>
+          <option value="7">יולי (7)</option>
+          <option value="8">אוגוסט (8)</option>
+          <option value="9">ספטמבר (9)</option>
+          <option value="10">אוקטובר (10)</option>
+          <option value="11">נובמבר (11)</option>
+          <option value="12">דצמבר (12)</option>
+        </select>
+      </div>
+      <button type="button" id="add-bday-btn" class="w-full gold-btn text-zinc-950 text-xs font-extrabold py-3.5 rounded-xl">
+        שמור בלוח השמחות
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== מודל ניהול (למנהלים בלבד) ==================== -->
+  <div id="admin-modal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-end sm:items-center justify-center p-4">
+    <div class="luxury-card w-full max-w-lg rounded-[2rem] p-6 space-y-5 max-h-[88vh] overflow-y-auto animate-fade-up">
+      <div class="flex items-center justify-between border-b border-white/[0.07] pb-3">
+        <div>
+          <h3 class="font-editorial font-black text-xl gold-text-shimmer">ניהול האתר</h3>
+          <p class="text-[11px] text-zinc-400">הרשאות גישה, קטגוריות ומד אחסון</p>
         </div>
-        <div class="flex gap-2">
-          <select id="bday-day" class="flex-1 bg-zinc-950 border border-white/10 rounded-xl px-3 py-2 text-xs text-white"></select>
-          <select id="bday-month" class="flex-1 bg-zinc-950 border border-white/10 rounded-xl px-3 py-2 text-xs text-white">
-            <option value="1">ינואר (1)</option>
-            <option value="2">פברואר (2)</option>
-            <option value="3">מרץ (3)</option>
-            <option value="4">אפריל (4)</option>
-            <option value="5">מאי (5)</option>
-            <option value="6">יוני (6)</option>
-            <option value="7">יולי (7)</option>
-            <option value="8">אוגוסט (8)</option>
-            <option value="9">ספטמבר (9)</option>
-            <option value="10">אוקטובר (10)</option>
-            <option value="11">נובמבר (11)</option>
-            <option value="12">דצמבר (12)</option>
-          </select>
-          <button type="button" id="add-bday-btn" class="gold-btn text-zinc-950 text-xs font-extrabold px-4 py-2 rounded-xl">הוסף</button>
-        </div>
-        <div id="admin-bdays-list" class="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto"></div>
+        <button type="button" class="close-modal-btn w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white flex items-center justify-center transition">✕</button>
       </div>
 
-      <div id="admin-only-controls" class="space-y-4">
-        <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-4 space-y-3">
-          <div class="flex items-center justify-between">
-            <div>
-              <div class="text-sm font-bold text-zinc-100">הגבלת כניסה לרשימת מיילים</div>
-              <div class="text-[11px] text-zinc-400">כאשר פעיל, רק מיילים ברשימה יוכלו להיכנס</div>
-            </div>
-            <input type="checkbox" id="admin-restrict-toggle" class="w-5 h-5 accent-amber-500 cursor-pointer">
-          </div>
+      <!-- מד אחסון חינמי -->
+      <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-4 space-y-2">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-bold text-zinc-200">נפח אחסון בשימוש (מתוך 1GB חינמי):</span>
+          <span id="admin-storage-text" class="font-extrabold text-amber-300 tabular-nums">0 MB</span>
+        </div>
+        <div class="w-full h-2 bg-zinc-950 rounded-full overflow-hidden">
+          <div id="admin-storage-bar" class="h-full gold-btn rounded-full transition-all duration-500" style="width: 1%"></div>
+        </div>
+      </div>
 
-          <div class="flex gap-2">
-            <input type="email" id="admin-new-email" placeholder="הוסף מייל של חבר (example@gmail.com)..." 
-              class="flex-1 bg-zinc-950 border border-white/10 rounded-xl px-3 py-2 text-xs text-white">
-            <button type="button" id="admin-add-email-btn" class="bg-white text-zinc-950 text-xs font-bold px-3.5 py-2 rounded-xl">הוסף</button>
+      <!-- הגבלת מיילים -->
+      <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="text-sm font-bold text-zinc-100">הגבלת כניסה לרשימת מיילים</div>
+            <div class="text-[11px] text-zinc-400">כאשר פעיל, רק מיילים ברשימה יוכלו להיכנס</div>
           </div>
-
-          <div id="admin-emails-list" class="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto"></div>
+          <input type="checkbox" id="admin-restrict-toggle" class="w-5 h-5 accent-amber-500 cursor-pointer">
         </div>
 
-        <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-4 space-y-3">
-          <div class="text-sm font-bold text-zinc-100">תקופות וקטגוריות בזיכרונות</div>
-          <div class="flex gap-2">
-            <input type="text" id="admin-new-era" placeholder="שם קטגוריה חדשה..." 
-              class="flex-1 bg-zinc-950 border border-white/10 rounded-xl px-3 py-2 text-xs text-white">
-            <button type="button" id="admin-add-era-btn" class="bg-white text-zinc-950 text-xs font-bold px-3.5 py-2 rounded-xl">הוסף</button>
-          </div>
-          <div id="admin-eras-list" class="flex flex-wrap gap-1.5"></div>
+        <div class="flex gap-2">
+          <input type="email" id="admin-new-email" placeholder="הוסף מייל של חבר (example@gmail.com)..." 
+            class="flex-1 bg-zinc-950 border border-white/10 rounded-xl px-3 py-2 text-xs text-white">
+          <button type="button" id="admin-add-email-btn" class="bg-white text-zinc-950 text-xs font-bold px-3.5 py-2 rounded-xl">הוסף</button>
         </div>
+
+        <div id="admin-emails-list" class="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto"></div>
+      </div>
+
+      <!-- קטגוריות -->
+      <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-4 space-y-3">
+        <div class="text-sm font-bold text-zinc-100">תקופות וקטגוריות בזיכרונות</div>
+        <div class="flex gap-2">
+          <input type="text" id="admin-new-era" placeholder="שם קטגוריה חדשה..." 
+            class="flex-1 bg-zinc-950 border border-white/10 rounded-xl px-3 py-2 text-xs text-white">
+          <button type="button" id="admin-add-era-btn" class="bg-white text-zinc-950 text-xs font-bold px-3.5 py-2 rounded-xl">הוסף</button>
+        </div>
+        <div id="admin-eras-list" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <!-- ניהול רשימת ימי הולדת -->
+      <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-4 space-y-2">
+        <div class="text-xs font-bold text-zinc-300">מחיקת תאריכי שמחות שהוזנו:</div>
+        <div id="admin-bdays-list" class="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto"></div>
       </div>
     </div>
   </div>
@@ -548,6 +539,15 @@
     let activeLightboxItem = null;
     let notifiedEventIds = new Set();
 
+    // הודעת Toast אלגנטית במקום alert
+    function showToast(msg) {
+      const el = document.getElementById('toast-banner');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
+    }
+
     function downloadMemoryImage(item) {
       if (!item || !item.imageData) return;
       const link = document.createElement('a');
@@ -557,6 +557,7 @@
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
+      showToast("⬇️ התמונה נשמרה למכשיר");
     }
 
     const daySelect = document.getElementById('bday-day');
@@ -585,6 +586,12 @@
 
     document.getElementById('logout-btn').addEventListener('click', () => signOut(auth));
 
+    function updateNotificationButtonsVisibility() {
+      const supported = ("Notification" in window) && Notification.permission !== "granted";
+      document.getElementById('notif-btn-desktop').classList.toggle('hidden', !supported);
+      document.getElementById('notif-btn-mobile').classList.toggle('hidden', !supported);
+    }
+
     onAuthStateChanged(auth, async (user) => {
       if (user) {
         const configRef = doc(db, "settings", "siteConfig");
@@ -610,8 +617,9 @@
         document.getElementById('login-screen').classList.add('hidden');
         document.getElementById('app-screen').classList.remove('hidden');
         document.getElementById('fab-btn').classList.remove('hidden');
-        document.getElementById('admin-btn').classList.remove('hidden');
+        document.getElementById('admin-btn').classList.toggle('hidden', !isAdmin);
         document.getElementById('user-avatar').src = user.photoURL || 'https://ui-avatars.com/api/?background=27272a&color=fff&name=' + encodeURIComponent(user.displayName);
+        updateNotificationButtonsVisibility();
         
         listenToData();
       } else {
@@ -626,10 +634,10 @@
         if (snap.exists()) {
           siteConfig = { ...siteConfig, ...snap.data() };
           isAdmin = (siteConfig.admins || []).includes(currentUser.email);
-          document.getElementById('admin-only-controls').classList.toggle('hidden', !isAdmin);
+          document.getElementById('admin-btn').classList.toggle('hidden', !isAdmin);
           renderEraControls();
           renderCelebrations();
-          renderAdminPanel();
+          if (isAdmin) renderAdminPanel();
           renderMemories();
         }
       });
@@ -639,11 +647,14 @@
           .map(d => ({ id: d.id, ...d.data() }))
           .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
         renderMemories();
+        if (isAdmin) renderAdminPanel();
       });
 
       onSnapshot(collection(db, "events"), (snap) => {
+        const cutoff = Date.now() - 24 * 60 * 60 * 1000;
         allEvents = snap.docs
           .map(d => ({ id: d.id, ...d.data() }))
+          .filter(e => (e.timestamp || 0) >= cutoff)
           .sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
         
         const badge = document.getElementById('events-badge');
@@ -664,9 +675,7 @@
       const now = new Date();
       const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
       let target = new Date(now.getFullYear(), month - 1, day);
-      if (target < today) {
-        target = new Date(now.getFullYear() + 1, month - 1, day);
-      }
+      if (target < today) target = new Date(now.getFullYear() + 1, month - 1, day);
       return Math.round((target - today) / (1000 * 60 * 60 * 24));
     }
 
@@ -684,9 +693,7 @@
       const upcoming = items.slice(0, 5);
       listEl.innerHTML = upcoming.map(c => {
         const badgeText = c.daysLeft === 0 ? "היום! 🎉" : c.daysLeft === 1 ? "מחר!" : `בעוד ${c.daysLeft} ימים`;
-        const badgeClass = c.daysLeft === 0 
-          ? "bg-amber-400 text-zinc-950 font-extrabold shadow-sm" 
-          : "bg-white/[0.06] text-zinc-300";
+        const badgeClass = c.daysLeft === 0 ? "bg-amber-400 text-zinc-950 font-extrabold shadow-sm" : "bg-white/[0.06] text-zinc-300";
         return `
           <div class="flex items-center justify-between gap-2 bg-white/[0.025] hover:bg-white/[0.05] rounded-2xl p-3 border border-white/[0.06] transition">
             <div class="min-w-0">
@@ -696,9 +703,9 @@
                 <span class="px-2 py-0.5 rounded-md text-[10px] ${badgeClass}">${badgeText}</span>
               </div>
             </div>
-            <button type="button" data-share="🎉 מזל טוב ענק ל-${c.name} לרגל ${c.type.replace(/^[^\s]+\s/, '')}!" 
-              class="share-chat-btn shrink-0 text-[11px] bg-white/[0.06] hover:bg-amber-500/20 hover:text-amber-300 text-zinc-200 px-3 py-1.5 rounded-xl font-semibold transition">
-              ברך ↗
+            <button type="button" data-copy="🎉 מזל טוב ענק ל-${c.name} לרגל ${c.type.replace(/^[^\s]+\s/, '')}!" 
+              class="copy-share-btn shrink-0 text-[11px] bg-white/[0.06] hover:bg-amber-500/20 hover:text-amber-300 text-zinc-200 px-3 py-1.5 rounded-xl font-semibold transition">
+              העתק ברכה
             </button>
           </div>
         `;
@@ -708,8 +715,7 @@
     }
 
     document.getElementById('open-add-bday-btn').addEventListener('click', () => {
-      renderAdminPanel();
-      document.getElementById('admin-modal').classList.remove('hidden');
+      document.getElementById('bday-modal').classList.remove('hidden');
     });
 
     document.getElementById('add-bday-btn').addEventListener('click', async () => {
@@ -717,12 +723,14 @@
       const name = document.getElementById('bday-name').value.trim();
       const day = parseInt(document.getElementById('bday-day').value, 10);
       const month = parseInt(document.getElementById('bday-month').value, 10);
-      if (!name) return alert("נא להזין שם");
+      if (!name) return showToast("נא להזין שם");
 
       await updateDoc(doc(db, "settings", "siteConfig"), {
         celebrations: arrayUnion({ id: "c_" + Date.now(), type, name, day, month })
       });
       document.getElementById('bday-name').value = "";
+      closeModals();
+      showToast("🎂 התאריך נוסף ללוח השמחות!");
     });
 
     // ==================== מערכת טרמפים לאירוע ====================
@@ -794,6 +802,7 @@
             ? pass.filter(p => p !== currentUser.displayName)
             : [...pass, currentUser.displayName];
           await updateDoc(doc(db, "events", ev.id), { rides: updatedRides });
+          showToast(joined ? "המקום בוטל" : "✓ נרשמת לטרמפ!");
         };
       });
 
@@ -811,7 +820,7 @@
       const origin = document.getElementById('ride-origin').value.trim();
       const time = document.getElementById('ride-time').value.trim();
       const seats = parseInt(document.getElementById('ride-seats').value, 10);
-      if (!origin) return alert("נא לכתוב מאיזו עיר/אזור אתה יוצא");
+      if (!origin) return showToast("נא לכתוב מאיפה אתה יוצא");
 
       await updateDoc(doc(db, "events", activeRidesEventId), {
         rides: arrayUnion({
@@ -825,19 +834,21 @@
       });
       document.getElementById('ride-origin').value = "";
       document.getElementById('ride-time').value = "";
+      showToast("🚘 הרכב נוסף לרשימת הטרמפים!");
     });
 
     // ==================== מערכת התראות אירועים ====================
     async function requestNotifications() {
-      if (!("Notification" in window)) return alert("הדפדפן שלך לא תומך בהתראות קופצות.");
+      if (!("Notification" in window)) return;
       const perm = await Notification.requestPermission();
+      updateNotificationButtonsVisibility();
       if (perm === "granted") {
         new Notification("החבורה — ההתראות פעילות! 🔔", {
           body: "תקבל תזכורת אוטומטית כשמתקרב אירוע או מפגש של החבורה."
         });
         checkEventAlerts();
       } else {
-        alert("יש לאשר התראות בהגדרות הדפדפן כדי לקבל תזכורות.");
+        showToast("יש לאשר התראות בהגדרות הדפדפן");
       }
     }
 
@@ -881,6 +892,13 @@
       const toggle = document.getElementById('admin-restrict-toggle');
       if (!toggle) return;
       toggle.checked = !!siteConfig.restrictAccess;
+
+      // חישוב נפח אחסון בשימוש
+      const totalBytes = allMemories.reduce((sum, m) => sum + (m.imageData ? m.imageData.length : 0) + (m.caption ? m.caption.length : 0), 0);
+      const usedMB = (totalBytes / (1024 * 1024)).toFixed(2);
+      const pct = Math.min(100, Math.max(1, Math.round((totalBytes / (1024 * 1024 * 1024)) * 100)));
+      document.getElementById('admin-storage-text').textContent = `${usedMB} MB (${pct}%)`;
+      document.getElementById('admin-storage-bar').style.width = `${pct}%`;
 
       const bdays = siteConfig.celebrations || [];
       document.getElementById('admin-bdays-list').innerHTML = bdays.map((b, idx) => `
@@ -929,6 +947,7 @@
 
     document.getElementById('admin-restrict-toggle').addEventListener('change', async (e) => {
       await updateDoc(doc(db, "settings", "siteConfig"), { restrictAccess: e.target.checked });
+      showToast(e.target.checked ? "🔒 הגישה ננעלה לרשימת המיילים" : "🔓 הגישה נפתחה לכולם");
     });
 
     document.getElementById('admin-add-email-btn').addEventListener('click', async () => {
@@ -1004,6 +1023,7 @@
       document.getElementById('event-modal').classList.add('hidden');
       document.getElementById('admin-modal').classList.add('hidden');
       document.getElementById('rides-modal').classList.add('hidden');
+      document.getElementById('bday-modal').classList.add('hidden');
     }
 
     document.getElementById('btn-memories').addEventListener('click', () => switchTab('memories'));
@@ -1036,9 +1056,7 @@
     });
 
     document.getElementById('lightbox').addEventListener('click', (e) => {
-      if (e.target.id === 'lightbox') {
-        document.getElementById('lightbox').classList.add('hidden');
-      }
+      if (e.target.id === 'lightbox') document.getElementById('lightbox').classList.add('hidden');
     });
 
     document.getElementById('lightbox-download-btn').addEventListener('click', (e) => {
@@ -1049,12 +1067,12 @@
     document.getElementById('search-memories').addEventListener('input', renderMemories);
 
     function showRandomMemory() {
-      if (allMemories.length === 0) return alert("עדיין אין זיכרונות בארכיון");
+      if (allMemories.length === 0) return showToast("עדיין אין זיכרונות בארכיון");
       const rand = allMemories[Math.floor(Math.random() * allMemories.length)];
       if (rand.imageData) {
         openLightboxWithItem(rand);
       } else {
-        alert(`🎲 זיכרון מאת ${rand.authorName}:\n"${rand.caption}"`);
+        showToast(`🎲 ${rand.authorName}: "${rand.caption}"`);
       }
     }
     document.getElementById('random-mem-desktop').addEventListener('click', showRandomMemory);
@@ -1097,6 +1115,7 @@
         document.getElementById('ev-title').value = "";
         document.getElementById('ev-location').value = "";
         closeModals();
+        showToast("📅 האירוע נוסף ללוח!");
       } catch (e) {
         msgEl.textContent = "שגיאה בשמירה: " + e.message;
         msgEl.classList.remove('hidden');
@@ -1120,7 +1139,7 @@
       return `https://calendar.google.com/calendar/render?${params.toString()}`;
     }
 
-    // ==================== רינדור אירועים (עיצוב VIP) ====================
+    // ==================== רינדור אירועים ====================
     function renderEvents() {
       const heroContainer = document.getElementById('hero-event-container');
       const listContainer = document.getElementById('events-list');
@@ -1160,9 +1179,9 @@
                 class="text-xs text-zinc-200 hover:text-white bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 px-2.5 py-1.5 rounded-xl font-semibold transition">
                 🗓️ יומן
               </a>
-              <button type="button" data-share="📅 *${heroEvent.title}* (${heroEvent.location}) - כנסו לאתר החבורה לאשר הגעה ולתאם טרמפים!" 
-                class="share-chat-btn text-xs text-zinc-200 hover:text-white bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 px-2.5 py-1.5 rounded-xl font-semibold transition">
-                צ'אט ↗
+              <button type="button" data-copy="📅 *${heroEvent.title}* (${heroEvent.location}) - כנסו לאתר החבורה לאשר הגעה ולתאם טרמפים!" 
+                class="copy-share-btn text-xs text-zinc-200 hover:text-white bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 px-2.5 py-1.5 rounded-xl font-semibold transition">
+                העתק קישור
               </button>
             </div>
           </div>
@@ -1229,7 +1248,7 @@
       bindDynamicEvents();
     }
 
-    // ==================== רינדור זיכרונות (Editorial Cards) ====================
+    // ==================== רינדור זיכרונות ====================
     function renderMemories() {
       const feed = document.getElementById('memories-feed');
       const searchQ = document.getElementById('search-memories').value.trim().toLowerCase();
@@ -1261,7 +1280,6 @@
         return `
           <article class="luxury-card rounded-[1.85rem] overflow-hidden flex flex-col justify-between animate-fade-up">
             <div>
-              <!-- כותרת פוסט -->
               <div class="p-4 flex items-center justify-between">
                 <div class="flex items-center gap-3">
                   <img src="${item.authorPhoto}" class="w-9 h-9 rounded-full object-cover ring-2 ring-white/10">
@@ -1276,7 +1294,6 @@
                 ${canDeletePost ? `<button type="button" data-id="${item.id}" class="del-mem-btn text-zinc-600 hover:text-rose-400 text-xs px-2 py-1 rounded-lg hover:bg-white/5 transition">מחק</button>` : ''}
               </div>
 
-              <!-- תמונה עם אפקט זום עדין -->
               ${item.imageData ? `
                 <div data-id="${item.id}" class="lightbox-trigger cursor-zoom-in bg-zinc-950 relative overflow-hidden group">
                   <img src="${item.imageData}" class="w-full h-64 object-cover transition duration-500 group-hover:scale-[1.03]" loading="lazy">
@@ -1286,12 +1303,10 @@
                 </div>
               ` : ''}
 
-              <!-- סיפור / כיתוב -->
               ${item.caption ? `<p class="px-4 pt-4 text-sm text-zinc-100 leading-relaxed font-normal">${item.caption}</p>` : ''}
             </div>
 
             <div class="p-4 space-y-3">
-              <!-- תגובות -->
               ${comments.length > 0 ? `
                 <div class="bg-black/35 border border-white/[0.05] rounded-2xl p-3 space-y-1.5 max-h-32 overflow-y-auto">
                   ${comments.map((c, idx) => {
@@ -1309,16 +1324,14 @@
                 </div>
               ` : ''}
 
-              <!-- הוספת תגובה -->
               <div class="flex gap-1.5">
-                <input type="text" id="comment-input-${item.id}" placeholder="כתוב תגובה..." 
-                  class="flex-1 bg-white/[0.04] border border-white/10 rounded-xl px-3 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-amber-400/60 transition">
+                <input type="text" id="comment-input-${item.id}" data-id="${item.id}" placeholder="כתוב תגובה..." 
+                  class="comment-text-input flex-1 bg-white/[0.04] border border-white/10 rounded-xl px-3 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-amber-400/60 transition">
                 <button type="button" data-id="${item.id}" class="send-comment-btn bg-white/[0.08] hover:bg-white/[0.15] text-white text-xs font-bold px-3.5 py-2 rounded-xl transition">
                   שלח
                 </button>
               </div>
 
-              <!-- שורת פעולות תחתונה -->
               <div class="flex items-center justify-between pt-2.5 border-t border-white/[0.06]">
                 <button type="button" data-id="${item.id}" data-liked="${likedByMe}" 
                   class="like-btn flex items-center gap-1.5 text-xs font-extrabold px-3.5 py-1.5 rounded-xl transition ${likedByMe ? 'bg-rose-500/15 text-rose-400 border border-rose-500/25' : 'bg-white/[0.04] text-zinc-400 hover:text-white border border-transparent'}">
@@ -1334,10 +1347,9 @@
                       <span>הורד</span>
                     </button>
                   ` : ''}
-                  <button type="button" data-share="תראו את הזיכרון ש-${item.authorName} העלה לאתר החבורה: ${item.caption || ''}" 
-                    class="share-chat-btn text-xs font-semibold text-zinc-400 hover:text-amber-300 flex items-center gap-1 px-2.5 py-1.5 rounded-xl hover:bg-white/[0.06] transition">
-                    <span>צ'אט</span>
-                    <span>↗</span>
+                  <button type="button" data-copy="תראו את הזיכרון ש-${item.authorName} העלה לאתר החבורה: ${item.caption || ''}" 
+                    class="copy-share-btn text-xs font-semibold text-zinc-400 hover:text-amber-300 flex items-center gap-1 px-2.5 py-1.5 rounded-xl hover:bg-white/[0.06] transition">
+                    <span>העתק קישור</span>
                   </button>
                 </div>
               </div>
@@ -1347,6 +1359,22 @@
       }).join('');
 
       bindDynamicEvents();
+    }
+
+    async function submitComment(memId) {
+      const inp = document.getElementById(`comment-input-${memId}`);
+      if (!inp) return;
+      const text = inp.value.trim();
+      if (!text) return;
+      inp.value = "";
+      await updateDoc(doc(db, "memories", memId), {
+        comments: arrayUnion({
+          uid: currentUser.uid,
+          author: currentUser.displayName.split(' ')[0],
+          text,
+          at: Date.now()
+        })
+      });
     }
 
     function bindDynamicEvents() {
@@ -1367,6 +1395,7 @@
           await updateDoc(doc(db, "events", btn.dataset.id), {
             yes: isYes ? arrayRemove(currentUser.displayName) : arrayUnion(currentUser.displayName)
           });
+          showToast(isYes ? "האישור בוטל" : "✓ אישרת הגעה לאירוע!");
         };
       });
 
@@ -1386,20 +1415,15 @@
       });
 
       document.querySelectorAll('.send-comment-btn').forEach(btn => {
-        btn.onclick = async () => {
-          const id = btn.dataset.id;
-          const inp = document.getElementById(`comment-input-${id}`);
-          const text = inp.value.trim();
-          if (!text) return;
-          inp.value = "";
-          await updateDoc(doc(db, "memories", id), {
-            comments: arrayUnion({
-              uid: currentUser.uid,
-              author: currentUser.displayName.split(' ')[0],
-              text,
-              at: Date.now()
-            })
-          });
+        btn.onclick = () => submitComment(btn.dataset.id);
+      });
+
+      document.querySelectorAll('.comment-text-input').forEach(inp => {
+        inp.onkeydown = (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            submitComment(inp.dataset.id);
+          }
         };
       });
 
@@ -1427,11 +1451,10 @@
         };
       });
 
-      document.querySelectorAll('.share-chat-btn').forEach(btn => {
+      document.querySelectorAll('.copy-share-btn').forEach(btn => {
         btn.onclick = () => {
-          navigator.clipboard.writeText(`${btn.dataset.share}\n🔗 ${window.location.href}`);
-          alert("הועתק! מעביר אותך לגוגל צ'אט להדבקה.");
-          window.open("https://chat.google.com/", "_blank");
+          navigator.clipboard.writeText(`${btn.dataset.copy}\n🔗 ${window.location.href}`);
+          showToast("✓ ההודעה והקישור הועתקו — מוכן להדבקה בצ'אט!");
         };
       });
     }
@@ -1502,7 +1525,7 @@
       const era = document.getElementById('memory-era').value;
 
       if (!caption && selectedFilesList.length === 0) {
-        return alert("בחר תמונה, הדבק צילום מסך או כתוב סיפור קצר");
+        return showToast("בחר תמונה, הדבק צילום מסך או כתוב סיפור קצר");
       }
 
       const btn = document.getElementById('upload-memory-btn');
@@ -1544,6 +1567,7 @@
         document.getElementById('memory-file').value = "";
         selectedFilesList = [];
         closeModals();
+        showToast("✦ הזיכרון פורסם בארכיון!");
       } catch (e) {
         alert("שגיאה בהעלאה: " + e.message);
       } finally {
