@@ -82,7 +82,7 @@
         <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 font-black">✦</div>
         <div>
           <h1 class="text-xl lg:text-2xl font-black tracking-tight leading-none">החבורה</h1>
-          <span class="text-[11px] text-zinc-500">זיכרונות, אירועים ומפגשים</span>
+          <span class="text-[11px] text-zinc-500">זיכרונות, אירועים ושמחות</span>
         </div>
       </div>
 
@@ -143,8 +143,8 @@
         <div id="memories-feed" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
       </section>
 
-      <!-- ==================== עמודת אירועים ==================== -->
-      <section id="tab-events" class="hidden lg:block lg:col-span-4 space-y-4 lg:sticky lg:top-6">
+      <!-- ==================== עמודת אירועים ושמחות (דביק בצד במחשב) ==================== -->
+      <section id="tab-events" class="hidden lg:block lg:col-span-4 space-y-5 lg:sticky lg:top-6">
         <div class="flex items-center justify-between px-1">
           <span class="text-xs font-bold text-zinc-300">אירועים קרובים</span>
           <button type="button" id="top-new-event-btn" class="lg:hidden gold-gradient text-zinc-950 text-xs font-extrabold px-4 py-2 rounded-xl">
@@ -154,6 +154,20 @@
 
         <div id="hero-event-container"></div>
         <div id="events-list" class="space-y-3"></div>
+
+        <!-- וידג'ט ימי הולדת וימי נישואין -->
+        <div id="celebrations-widget" class="glass-card rounded-3xl p-5 space-y-3 border border-white/5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-extrabold text-zinc-200 flex items-center gap-1.5">
+              <span>🎂</span>
+              <span>ימי הולדת וימי נישואין</span>
+            </h3>
+            <button type="button" id="open-add-bday-btn" class="text-[11px] text-amber-400 hover:text-amber-300 font-bold">
+              + הוסף
+            </button>
+          </div>
+          <div id="celebrations-list" class="space-y-2"></div>
+        </div>
       </section>
 
     </div>
@@ -164,7 +178,7 @@
     +
   </button>
 
-  <!-- מודל העלאת זיכרון חדש (תומך בהעלאת מספר תמונות והדבקה Ctrl+V) -->
+  <!-- מודל העלאת זיכרון חדש -->
   <div id="memory-modal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-4">
     <div class="glass-card w-full max-w-md rounded-3xl p-6 space-y-4 animate-fade-up">
       <div class="flex items-center justify-between">
@@ -251,51 +265,119 @@
     </div>
   </div>
 
-  <!-- מודל ניהול (Admin Panel) -->
-  <div id="admin-modal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-4">
-    <div class="glass-card w-full max-w-lg rounded-3xl p-6 space-y-5 max-h-[88vh] overflow-y-auto animate-fade-up">
+  <!-- מודל טרמפים לאירוע (Rides Modal) -->
+  <div id="rides-modal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-4">
+    <div class="glass-card w-full max-w-md rounded-3xl p-6 space-y-4 max-h-[88vh] overflow-y-auto animate-fade-up">
       <div class="flex items-center justify-between border-b border-white/10 pb-3">
         <div>
-          <h3 class="font-extrabold text-lg text-amber-300">⚙️ ניהול האתר</h3>
-          <p class="text-[11px] text-zinc-400">שליטה בהרשאות כניסה, קטגוריות ותוכן</p>
+          <h3 class="font-extrabold text-lg">🚗 טרמפים לאירוע</h3>
+          <p id="rides-event-subtitle" class="text-xs text-amber-400 font-medium"></p>
         </div>
         <button type="button" class="close-modal-btn text-zinc-500 hover:text-white text-xl leading-none p-1">✕</button>
       </div>
 
-      <!-- מצב גישה לאתר -->
-      <div class="bg-zinc-900/80 border border-white/10 rounded-2xl p-4 space-y-3">
-        <div class="flex items-center justify-between">
-          <div>
-            <div class="text-sm font-bold">הגבלת כניסה לרשימת מיילים</div>
-            <div class="text-[11px] text-zinc-400">כאשר פעיל, רק מיילים ברשימה יוכלו להיכנס</div>
+      <!-- טופס הצעת טרמפ -->
+      <div class="bg-zinc-900/90 border border-white/10 rounded-2xl p-3.5 space-y-2.5">
+        <div class="text-xs font-bold text-zinc-200">מגיע עם רכב? הצע טרמפ לחבר'ה:</div>
+        <div class="grid grid-cols-3 gap-2">
+          <input type="text" id="ride-origin" placeholder="מאיפה? (למשל ירושלים)" 
+            class="col-span-2 bg-zinc-950 border border-white/10 rounded-xl px-3 py-2 text-xs text-white placeholder-zinc-500">
+          <input type="text" id="ride-time" placeholder="שעה (19:30)" 
+            class="bg-zinc-950 border border-white/10 rounded-xl px-3 py-2 text-xs text-white placeholder-zinc-500">
+        </div>
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 text-xs text-zinc-400">
+            <span>מקומות פנויים:</span>
+            <select id="ride-seats" class="bg-zinc-950 border border-white/10 rounded-lg px-2 py-1 text-white">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3" selected>3</option>
+              <option value="4">4</option>
+            </select>
           </div>
-          <input type="checkbox" id="admin-restrict-toggle" class="w-5 h-5 accent-amber-500 cursor-pointer">
+          <button type="button" id="add-ride-btn" class="gold-gradient text-zinc-950 text-xs font-extrabold px-4 py-2 rounded-xl">
+            + פרסם רכב
+          </button>
         </div>
-
-        <div class="flex gap-2">
-          <input type="email" id="admin-new-email" placeholder="הוסף מייל של חבר (example@gmail.com)..." 
-            class="flex-1 bg-zinc-950 border border-white/10 rounded-xl px-3 py-2 text-xs text-white">
-          <button type="button" id="admin-add-email-btn" class="bg-white text-zinc-950 text-xs font-bold px-3.5 py-2 rounded-xl">הוסף</button>
-        </div>
-
-        <div id="admin-emails-list" class="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto"></div>
       </div>
 
-      <!-- ניהול קטגוריות / תקופות -->
+      <!-- רשימת רכבים זמינים -->
+      <div id="rides-list" class="space-y-2.5"></div>
+    </div>
+  </div>
+
+  <!-- מודל ניהול + הוספת ימי הולדת/נישואין -->
+  <div id="admin-modal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-4">
+    <div class="glass-card w-full max-w-lg rounded-3xl p-6 space-y-5 max-h-[88vh] overflow-y-auto animate-fade-up">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <div>
+          <h3 class="font-extrabold text-lg text-amber-300">⚙️ ניהול והגדרות</h3>
+          <p class="text-[11px] text-zinc-400">הרשאות, ימי הולדת, קטגוריות ותוכן</p>
+        </div>
+        <button type="button" class="close-modal-btn text-zinc-500 hover:text-white text-xl leading-none p-1">✕</button>
+      </div>
+
+      <!-- הוספת יום הולדת / יום נישואין (פתוח לכולם להוסיף) -->
       <div class="bg-zinc-900/80 border border-white/10 rounded-2xl p-4 space-y-3">
-        <div class="text-sm font-bold">תקופות וקטגוריות בזיכרונות</div>
-        <div class="flex gap-2">
-          <input type="text" id="admin-new-era" placeholder="שם קטגוריה חדשה (למשל: שבתות חתן)..." 
-            class="flex-1 bg-zinc-950 border border-white/10 rounded-xl px-3 py-2 text-xs text-white">
-          <button type="button" id="admin-add-era-btn" class="bg-white text-zinc-950 text-xs font-bold px-3.5 py-2 rounded-xl">הוסף</button>
+        <div class="text-sm font-bold">🎂 הוספת יום הולדת / יום נישואין</div>
+        <div class="grid grid-cols-2 gap-2">
+          <select id="bday-type" class="bg-zinc-950 border border-white/10 rounded-xl px-3 py-2 text-xs text-white">
+            <option value="🎂 יום הולדת">🎂 יום הולדת</option>
+            <option value="💍 יום נישואין">💍 יום נישואין</option>
+          </select>
+          <input type="text" id="bday-name" placeholder="שם החבר / הזוג" 
+            class="bg-zinc-950 border border-white/10 rounded-xl px-3 py-2 text-xs text-white">
         </div>
-        <div id="admin-eras-list" class="flex flex-wrap gap-1.5"></div>
+        <div class="flex gap-2">
+          <select id="bday-day" class="flex-1 bg-zinc-950 border border-white/10 rounded-xl px-3 py-2 text-xs text-white"></select>
+          <select id="bday-month" class="flex-1 bg-zinc-950 border border-white/10 rounded-xl px-3 py-2 text-xs text-white">
+            <option value="1">ינואר (1)</option>
+            <option value="2">פברואר (2)</option>
+            <option value="3">מרץ (3)</option>
+            <option value="4">אפריל (4)</option>
+            <option value="5">מאי (5)</option>
+            <option value="6">יוני (6)</option>
+            <option value="7">יולי (7)</option>
+            <option value="8">אוגוסט (8)</option>
+            <option value="9">ספטמבר (9)</option>
+            <option value="10">אוקטובר (10)</option>
+            <option value="11">נובמבר (11)</option>
+            <option value="12">דצמבר (12)</option>
+          </select>
+          <button type="button" id="add-bday-btn" class="gold-gradient text-zinc-950 text-xs font-extrabold px-4 py-2 rounded-xl">הוסף</button>
+        </div>
+        <div id="admin-bdays-list" class="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto"></div>
       </div>
 
-      <!-- סטטיסטיקת אחסון -->
-      <div class="bg-zinc-900/80 border border-white/10 rounded-2xl p-4 flex items-center justify-between text-xs">
-        <span class="text-zinc-400">סה"כ פריטים בארכיון:</span>
-        <span id="admin-stats" class="font-bold text-amber-300"></span>
+      <!-- הגדרות מנהל בלבד -->
+      <div id="admin-only-controls" class="space-y-4">
+        <div class="bg-zinc-900/80 border border-white/10 rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="text-sm font-bold">הגבלת כניסה לרשימת מיילים</div>
+              <div class="text-[11px] text-zinc-400">כאשר פעיל, רק מיילים ברשימה יוכלו להיכנס</div>
+            </div>
+            <input type="checkbox" id="admin-restrict-toggle" class="w-5 h-5 accent-amber-500 cursor-pointer">
+          </div>
+
+          <div class="flex gap-2">
+            <input type="email" id="admin-new-email" placeholder="הוסף מייל של חבר (example@gmail.com)..." 
+              class="flex-1 bg-zinc-950 border border-white/10 rounded-xl px-3 py-2 text-xs text-white">
+            <button type="button" id="admin-add-email-btn" class="bg-white text-zinc-950 text-xs font-bold px-3.5 py-2 rounded-xl">הוסף</button>
+          </div>
+
+          <div id="admin-emails-list" class="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto"></div>
+        </div>
+
+        <div class="bg-zinc-900/80 border border-white/10 rounded-2xl p-4 space-y-3">
+          <div class="text-sm font-bold">תקופות וקטגוריות בזיכרונות</div>
+          <div class="flex gap-2">
+            <input type="text" id="admin-new-era" placeholder="שם קטגוריה חדשה..." 
+              class="flex-1 bg-zinc-950 border border-white/10 rounded-xl px-3 py-2 text-xs text-white">
+            <button type="button" id="admin-add-era-btn" class="bg-white text-zinc-950 text-xs font-bold px-3.5 py-2 rounded-xl">הוסף</button>
+          </div>
+          <div id="admin-eras-list" class="flex flex-wrap gap-1.5"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -333,7 +415,8 @@
       restrictAccess: false,
       allowedEmails: [],
       admins: [],
-      eras: ["התקופה הישנה", "חתונות ושמחות", "טיולים ולילות"]
+      eras: ["התקופה הישנה", "חתונות ושמחות", "טיולים ולילות"],
+      celebrations: []
     };
 
     let currentTab = 'memories';
@@ -342,14 +425,24 @@
     let allEvents = [];
     let heroEventTimestamp = null;
     let selectedFilesList = [];
+    let activeRidesEventId = null;
     let notifiedEventIds = new Set();
+
+    // מילוי ימים 1-31 לבחירת יום הולדת
+    const daySelect = document.getElementById('bday-day');
+    for (let d = 1; d <= 31; d++) {
+      const opt = document.createElement('option');
+      opt.value = d;
+      opt.textContent = `${d} בחודש`;
+      daySelect.appendChild(opt);
+    }
 
     function getFormattedDateOffset(daysOffset) {
       const d = new Date(Date.now() + daysOffset * 86400000);
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
-    // ==================== התחברות והגדרות ניהול ====================
+    // ==================== התחברות והגדרות ====================
     document.getElementById('google-login-btn').addEventListener('click', async () => {
       try {
         await signInWithPopup(auth, provider);
@@ -368,7 +461,6 @@
         const configSnap = await getDoc(configRef);
         
         if (!configSnap.exists()) {
-          // המשתמש הראשון שנכנס מוגדר אוטומטית כמנהל
           siteConfig.admins = [user.email];
           siteConfig.allowedEmails = [user.email];
           await setDoc(configRef, siteConfig);
@@ -388,7 +480,7 @@
         document.getElementById('login-screen').classList.add('hidden');
         document.getElementById('app-screen').classList.remove('hidden');
         document.getElementById('fab-btn').classList.remove('hidden');
-        if (isAdmin) document.getElementById('admin-btn').classList.remove('hidden');
+        document.getElementById('admin-btn').classList.remove('hidden');
         document.getElementById('user-avatar').src = user.photoURL || 'https://ui-avatars.com/api/?background=27272a&color=fff&name=' + encodeURIComponent(user.displayName);
         
         listenToData();
@@ -400,28 +492,25 @@
     });
 
     function listenToData() {
-      // האזנה להגדרות ניהול וקטגוריות
       onSnapshot(doc(db, "settings", "siteConfig"), (snap) => {
         if (snap.exists()) {
           siteConfig = { ...siteConfig, ...snap.data() };
           isAdmin = (siteConfig.admins || []).includes(currentUser.email);
-          document.getElementById('admin-btn').classList.toggle('hidden', !isAdmin);
+          document.getElementById('admin-only-controls').classList.toggle('hidden', !isAdmin);
           renderEraControls();
+          renderCelebrations();
           renderAdminPanel();
           renderMemories();
         }
       });
 
-      // האזנה לזיכרונות
       onSnapshot(collection(db, "memories"), (snap) => {
         allMemories = snap.docs
           .map(d => ({ id: d.id, ...d.data() }))
           .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
         renderMemories();
-        renderAdminPanel();
       });
 
-      // האזנה לאירועים + הפעלת התראות
       onSnapshot(collection(db, "events"), (snap) => {
         allEvents = snap.docs
           .map(d => ({ id: d.id, ...d.data() }))
@@ -435,16 +524,179 @@
           badge.classList.add('hidden');
         }
         renderEvents();
+        if (activeRidesEventId) renderRidesModal();
         checkEventAlerts();
       });
     }
 
-    // ==================== מערכת התראות אירועים ====================
-    async function requestNotifications() {
-      if (!("Notification" in window)) {
-        alert("הדפדפן שלך לא תומך בהתראות קופצות.");
+    // ==================== ימי הולדת וימי נישואין ====================
+    function getDaysUntilCelebration(day, month) {
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      let target = new Date(now.getFullYear(), month - 1, day);
+      if (target < today) {
+        target = new Date(now.getFullYear() + 1, month - 1, day);
+      }
+      return Math.round((target - today) / (1000 * 60 * 60 * 24));
+    }
+
+    function renderCelebrations() {
+      const listEl = document.getElementById('celebrations-list');
+      const items = (siteConfig.celebrations || [])
+        .map((c, idx) => ({ ...c, idx, daysLeft: getDaysUntilCelebration(c.day, c.month) }))
+        .sort((a, b) => a.daysLeft - b.daysLeft);
+
+      if (items.length === 0) {
+        listEl.innerHTML = `<p class="text-xs text-zinc-500">עדיין לא הוזנו תאריכים. לחץ על "+ הוסף" למעלה.</p>`;
         return;
       }
+
+      const upcoming = items.slice(0, 5);
+      listEl.innerHTML = upcoming.map(c => {
+        const badgeText = c.daysLeft === 0 ? "היום! 🎉" : c.daysLeft === 1 ? "מחר!" : `בעוד ${c.daysLeft} ימים`;
+        const badgeClass = c.daysLeft === 0 
+          ? "bg-amber-500 text-zinc-950 font-extrabold" 
+          : "bg-white/5 text-zinc-400";
+        return `
+          <div class="flex items-center justify-between gap-2 bg-black/30 rounded-xl p-2.5 border border-white/5">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-zinc-200 truncate">${c.type} — ${c.name}</div>
+              <div class="text-[10px] text-zinc-500">${c.day}/${c.month} • <span class="px-1.5 py-0.5 rounded ${badgeClass}">${badgeText}</span></div>
+            </div>
+            <button type="button" data-share="🎉 מזל טוב ענק ל-${c.name} לרגל ${c.type.replace(/^[^\s]+\s/, '')}!" 
+              class="share-chat-btn shrink-0 text-[11px] bg-white/5 hover:bg-amber-500/20 hover:text-amber-300 text-zinc-300 px-2.5 py-1.5 rounded-lg font-medium transition">
+              ברך ↗
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      bindDynamicEvents();
+    }
+
+    document.getElementById('open-add-bday-btn').addEventListener('click', () => {
+      renderAdminPanel();
+      document.getElementById('admin-modal').classList.remove('hidden');
+    });
+
+    document.getElementById('add-bday-btn').addEventListener('click', async () => {
+      const type = document.getElementById('bday-type').value;
+      const name = document.getElementById('bday-name').value.trim();
+      const day = parseInt(document.getElementById('bday-day').value, 10);
+      const month = parseInt(document.getElementById('bday-month').value, 10);
+      if (!name) return alert("נא להזין שם");
+
+      await updateDoc(doc(db, "settings", "siteConfig"), {
+        celebrations: arrayUnion({ id: "c_" + Date.now(), type, name, day, month })
+      });
+      document.getElementById('bday-name').value = "";
+    });
+
+    // ==================== מערכת טרמפים לאירוע ====================
+    function openRidesModal(eventId) {
+      activeRidesEventId = eventId;
+      renderRidesModal();
+      document.getElementById('rides-modal').classList.remove('hidden');
+    }
+
+    function renderRidesModal() {
+      const ev = allEvents.find(e => e.id === activeRidesEventId);
+      if (!ev) return;
+      document.getElementById('rides-event-subtitle').textContent = `${ev.title} • ${ev.location}`;
+
+      const rides = ev.rides || [];
+      const listEl = document.getElementById('rides-list');
+
+      if (rides.length === 0) {
+        listEl.innerHTML = `<div class="text-center text-xs text-zinc-500 py-6">עדיין לא פורסמו רכבים לאירוע הזה. תהיה הראשון להציע טרמפ!</div>`;
+        return;
+      }
+
+      listEl.innerHTML = rides.map((r, idx) => {
+        const passengers = r.passengers || [];
+        const seatsLeft = Math.max(0, r.seats - passengers.length);
+        const amIPassenger = passengers.includes(currentUser.displayName);
+        const amIDriver = r.driverUid === currentUser.uid;
+
+        return `
+          <div class="bg-zinc-900/90 border border-white/10 rounded-2xl p-3.5 space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="text-xs font-extrabold text-zinc-100">🚘 הרכב של ${r.driverName}</div>
+                <div class="text-[11px] text-amber-400">יוצא מ: ${r.origin} ${r.time ? `• שעה ${r.time}` : ''}</div>
+              </div>
+              <span class="text-[11px] font-bold px-2 py-1 rounded-lg ${seatsLeft > 0 ? 'bg-emerald-500/15 text-emerald-300' : 'bg-zinc-800 text-zinc-500'}">
+                ${seatsLeft > 0 ? `${seatsLeft} מקומות פנויים` : 'הרכב מלא'}
+              </span>
+            </div>
+
+            <div class="text-[11px] text-zinc-400">
+              נוסעים ברכב: <span class="text-zinc-200">${passengers.length > 0 ? passengers.join(', ') : 'עדיין אין'}</span>
+            </div>
+
+            <div class="flex items-center justify-between pt-1">
+              ${!amIDriver ? `
+                <button type="button" data-idx="${idx}" data-joined="${amIPassenger}" 
+                  ${(!amIPassenger && seatsLeft === 0) ? 'disabled' : ''}
+                  class="join-ride-btn text-xs font-bold px-3.5 py-1.5 rounded-xl transition ${amIPassenger ? 'bg-rose-500/20 text-rose-300' : seatsLeft > 0 ? 'bg-white text-zinc-950' : 'bg-zinc-800 text-zinc-600 cursor-not-allowed'}">
+                  ${amIPassenger ? 'בטל מקום' : seatsLeft > 0 ? '+ תפוס מקום' : 'מלא'}
+                </button>
+              ` : `<span class="text-[10px] text-zinc-500">אתה הנהג</span>`}
+
+              ${(amIDriver || isAdmin) ? `
+                <button type="button" data-idx="${idx}" class="del-ride-btn text-[11px] text-zinc-500 hover:text-rose-400">מחק רכב</button>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.join-ride-btn').forEach(btn => {
+        btn.onclick = async () => {
+          const idx = parseInt(btn.dataset.idx, 10);
+          const joined = btn.dataset.joined === 'true';
+          const updatedRides = [...(ev.rides || [])];
+          const pass = updatedRides[idx].passengers || [];
+          updatedRides[idx].passengers = joined
+            ? pass.filter(p => p !== currentUser.displayName)
+            : [...pass, currentUser.displayName];
+          await updateDoc(doc(db, "events", ev.id), { rides: updatedRides });
+        };
+      });
+
+      document.querySelectorAll('.del-ride-btn').forEach(btn => {
+        btn.onclick = async () => {
+          const idx = parseInt(btn.dataset.idx, 10);
+          const updatedRides = (ev.rides || []).filter((_, i) => i !== idx);
+          await updateDoc(doc(db, "events", ev.id), { rides: updatedRides });
+        };
+      });
+    }
+
+    document.getElementById('add-ride-btn').addEventListener('click', async () => {
+      if (!activeRidesEventId) return;
+      const origin = document.getElementById('ride-origin').value.trim();
+      const time = document.getElementById('ride-time').value.trim();
+      const seats = parseInt(document.getElementById('ride-seats').value, 10);
+      if (!origin) return alert("נא לכתוב מאיזו עיר/אזור אתה יוצא");
+
+      await updateDoc(doc(db, "events", activeRidesEventId), {
+        rides: arrayUnion({
+          driverUid: currentUser.uid,
+          driverName: currentUser.displayName,
+          origin,
+          time,
+          seats,
+          passengers: []
+        })
+      });
+      document.getElementById('ride-origin').value = "";
+      document.getElementById('ride-time').value = "";
+    });
+
+    // ==================== מערכת התראות אירועים ====================
+    async function requestNotifications() {
+      if (!("Notification" in window)) return alert("הדפדפן שלך לא תומך בהתראות קופצות.");
       const perm = await Notification.requestPermission();
       if (perm === "granted") {
         new Notification("החבורה — ההתראות פעילות! 🔔", {
@@ -486,7 +738,7 @@
       document.getElementById('tab-events').scrollIntoView({ behavior: 'smooth' });
     });
 
-    // ==================== ניהול (Admin) ====================
+    // ==================== פאנל ניהול ====================
     document.getElementById('admin-btn').addEventListener('click', () => {
       renderAdminPanel();
       document.getElementById('admin-modal').classList.remove('hidden');
@@ -496,6 +748,14 @@
       const toggle = document.getElementById('admin-restrict-toggle');
       if (!toggle) return;
       toggle.checked = !!siteConfig.restrictAccess;
+
+      const bdays = siteConfig.celebrations || [];
+      document.getElementById('admin-bdays-list').innerHTML = bdays.map((b, idx) => `
+        <span class="inline-flex items-center gap-1.5 bg-zinc-950 border border-white/10 text-zinc-300 text-[11px] px-2.5 py-1 rounded-lg">
+          ${b.name} (${b.day}/${b.month})
+          <button type="button" data-idx="${idx}" class="remove-bday-btn text-rose-400 font-bold">✕</button>
+        </span>
+      `).join('');
 
       const emails = siteConfig.allowedEmails || [];
       document.getElementById('admin-emails-list').innerHTML = emails.map(em => `
@@ -513,7 +773,13 @@
         </span>
       `).join('');
 
-      document.getElementById('admin-stats').textContent = `${allMemories.length} זיכרונות • ${allEvents.length} אירועים`;
+      document.querySelectorAll('.remove-bday-btn').forEach(btn => {
+        btn.onclick = async () => {
+          const idx = parseInt(btn.dataset.idx, 10);
+          const updated = (siteConfig.celebrations || []).filter((_, i) => i !== idx);
+          await updateDoc(doc(db, "settings", "siteConfig"), { celebrations: updated });
+        };
+      });
 
       document.querySelectorAll('.remove-email-btn').forEach(btn => {
         btn.onclick = async () => {
@@ -600,9 +866,11 @@
     }
 
     function closeModals() {
+      activeRidesEventId = null;
       document.getElementById('memory-modal').classList.add('hidden');
       document.getElementById('event-modal').classList.add('hidden');
       document.getElementById('admin-modal').classList.add('hidden');
+      document.getElementById('rides-modal').classList.add('hidden');
     }
 
     document.getElementById('btn-memories').addEventListener('click', () => switchTab('memories'));
@@ -673,7 +941,8 @@
           title,
           location: location || "ייקבע בהמשך",
           timestamp,
-          yes: [currentUser.displayName || "חבר"]
+          yes: [currentUser.displayName || "חבר"],
+          rides: []
         });
         document.getElementById('ev-title').value = "";
         document.getElementById('ev-location').value = "";
@@ -701,7 +970,7 @@
       return `https://calendar.google.com/calendar/render?${params.toString()}`;
     }
 
-    // ==================== רינדור אירועים ====================
+    // ==================== רינדור אירועים (כולל כפתור טרמפים) ====================
     function renderEvents() {
       const heroContainer = document.getElementById('hero-event-container');
       const listContainer = document.getElementById('events-list');
@@ -725,6 +994,7 @@
 
       heroEventTimestamp = heroEvent.timestamp;
       const heroYes = heroEvent.yes || [];
+      const heroRidesCount = (heroEvent.rides || []).length;
       const isHeroYes = heroYes.includes(currentUser.displayName);
       const canDeleteHero = isAdmin || heroEvent.creatorUid === currentUser.uid;
       const dateStr = new Date(heroEvent.timestamp).toLocaleString('he-IL', {
@@ -740,7 +1010,7 @@
                 class="text-xs text-zinc-300 hover:text-white bg-white/5 hover:bg-white/10 px-2.5 py-1.5 rounded-xl font-medium transition">
                 🗓️ יומן
               </a>
-              <button type="button" data-share="📅 *${heroEvent.title}* (${heroEvent.location}) - כנסו לאתר החבורה לאשר הגעה!" 
+              <button type="button" data-share="📅 *${heroEvent.title}* (${heroEvent.location}) - כנסו לאתר החבורה לאשר הגעה ולתאם טרמפים!" 
                 class="share-chat-btn text-xs text-zinc-300 hover:text-white bg-white/5 hover:bg-white/10 px-2.5 py-1.5 rounded-xl font-medium transition">
                 צ'אט ↗
               </button>
@@ -762,7 +1032,11 @@
               class="rsvp-btn flex-1 py-2.5 rounded-xl text-xs font-extrabold transition ${isHeroYes ? 'bg-emerald-500 text-zinc-950' : 'gold-gradient text-zinc-950'}">
               ${isHeroYes ? '✓ אישרת הגעה' : 'אשר הגעה'}
             </button>
-            ${canDeleteHero ? `<button type="button" data-id="${heroEvent.id}" class="del-event-btn px-3 py-2.5 rounded-xl bg-white/5 text-zinc-500 hover:text-red-400 text-xs">מחק</button>` : ''}
+            <button type="button" data-id="${heroEvent.id}" 
+              class="open-rides-btn px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-bold transition">
+              🚗 טרמפים ${heroRidesCount > 0 ? `(${heroRidesCount})` : ''}
+            </button>
+            ${canDeleteHero ? `<button type="button" data-id="${heroEvent.id}" class="del-event-btn px-2.5 py-2.5 rounded-xl bg-white/5 text-zinc-500 hover:text-red-400 text-xs">✕</button>` : ''}
           </div>
           <p class="text-[11px] text-zinc-400 mt-3 leading-relaxed">
             <span class="text-zinc-200 font-semibold">${heroYes.length} מגיעים:</span> ${heroYes.length > 0 ? heroYes.join(', ') : 'תהיה הראשון לאשר'}
@@ -772,6 +1046,7 @@
 
       listContainer.innerHTML = otherEvents.map(ev => {
         const yes = ev.yes || [];
+        const ridesCnt = (ev.rides || []).length;
         const isYes = yes.includes(currentUser.displayName);
         const canDel = isAdmin || ev.creatorUid === currentUser.uid;
         const dStr = new Date(ev.timestamp).toLocaleString('he-IL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
@@ -783,7 +1058,9 @@
               <div class="text-[11px] text-zinc-500 mt-0.5 truncate">📍 ${ev.location} • ${yes.length} מגיעים</div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <a href="${buildGoogleCalendarUrl(ev)}" target="_blank" class="p-2 rounded-xl bg-white/5 text-zinc-400 hover:text-white text-xs" title="הוסף ליומן">🗓️</a>
+              <button type="button" data-id="${ev.id}" class="open-rides-btn px-2.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-200 text-xs font-bold" title="טרמפים">
+                🚗 ${ridesCnt > 0 ? ridesCnt : ''}
+              </button>
               <button type="button" data-id="${ev.id}" data-yes="${isYes}" 
                 class="rsvp-btn px-3 py-2 rounded-xl text-xs font-bold transition ${isYes ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'bg-white/10 text-white hover:bg-white/15'}">
                 ${isYes ? '✓' : 'מגיע'}
@@ -797,7 +1074,7 @@
       bindDynamicEvents();
     }
 
-    // ==================== רינדור זיכרונות + מחיקת תגובות ====================
+    // ==================== רינדור זיכרונות ====================
     function renderMemories() {
       const feed = document.getElementById('memories-feed');
       const searchQ = document.getElementById('search-memories').value.trim().toLowerCase();
@@ -853,7 +1130,6 @@
             </div>
 
             <div class="p-4 space-y-3">
-              <!-- תגובות עם אפשרות מחיקה -->
               ${comments.length > 0 ? `
                 <div class="bg-black/30 rounded-xl p-2.5 space-y-1.5 max-h-32 overflow-y-auto">
                   ${comments.map((c, idx) => {
@@ -871,7 +1147,6 @@
                 </div>
               ` : ''}
 
-              <!-- הוספת תגובה -->
               <div class="flex gap-1.5">
                 <input type="text" id="comment-input-${item.id}" placeholder="הוסף תגובה..." 
                   class="flex-1 bg-zinc-900/90 border border-white/10 rounded-xl px-3 py-1.5 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-amber-500">
@@ -880,7 +1155,6 @@
                 </button>
               </div>
 
-              <!-- שורת פעולות -->
               <div class="flex items-center justify-between pt-2 border-t border-white/5">
                 <button type="button" data-id="${item.id}" data-liked="${likedByMe}" 
                   class="like-btn flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-xl transition ${likedByMe ? 'bg-rose-500/15 text-rose-400' : 'bg-white/5 text-zinc-400 hover:text-white'}">
@@ -903,6 +1177,10 @@
     }
 
     function bindDynamicEvents() {
+      document.querySelectorAll('.open-rides-btn').forEach(btn => {
+        btn.onclick = () => openRidesModal(btn.dataset.id);
+      });
+
       document.querySelectorAll('.rsvp-btn').forEach(btn => {
         btn.onclick = async () => {
           const isYes = btn.dataset.yes === 'true';
@@ -981,7 +1259,7 @@
       });
     }
 
-    // ==================== העלאת תמונות (בודדת / מרובה / Ctrl+V) ====================
+    // ==================== העלאת תמונות ====================
     function showFilesPreview(files) {
       selectedFilesList = Array.from(files);
       if (selectedFilesList.length === 0) return;
