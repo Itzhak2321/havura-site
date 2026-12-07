@@ -30,18 +30,18 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(12px); }
+      from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .animate-fade-up { animation: fadeUp 0.3s ease-out forwards; }
+    .animate-fade-up { animation: fadeUp 0.25s ease-out forwards; }
   </style>
 </head>
-<body class="min-h-screen pb-28 selection:bg-amber-500/30 selection:text-amber-200">
+<body class="min-h-screen pb-24 lg:pb-12 selection:bg-amber-500/30 selection:text-amber-200">
 
   <!-- מסך כניסה -->
   <div id="login-screen" class="min-h-screen flex items-center justify-center p-6 relative overflow-hidden">
-    <div class="absolute w-72 h-72 bg-amber-500/10 rounded-full blur-3xl -top-10 -right-10 pointer-events-none"></div>
-    <div class="absolute w-72 h-72 bg-indigo-500/10 rounded-full blur-3xl bottom-0 -left-10 pointer-events-none"></div>
+    <div class="absolute w-96 h-96 bg-amber-500/10 rounded-full blur-3xl -top-10 -right-10 pointer-events-none"></div>
+    <div class="absolute w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl bottom-0 -left-10 pointer-events-none"></div>
 
     <div class="glass-card max-w-sm w-full rounded-[2rem] p-9 text-center relative z-10">
       <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-amber-500/20 to-amber-300/5 border border-amber-500/20 flex items-center justify-center mx-auto mb-6 text-2xl">
@@ -60,23 +60,41 @@
     </div>
   </div>
 
-  <!-- האפליקציה הראשית -->
-  <div id="app-screen" class="hidden max-w-xl mx-auto px-4 pt-5">
+  <!-- האפליקציה הראשית (רספונסיבית למחשב ולמובייל) -->
+  <div id="app-screen" class="hidden max-w-6xl mx-auto px-4 lg:px-8 pt-5 lg:pt-8">
     
-    <!-- הדר מינימליסטי -->
-    <header class="flex items-center justify-between mb-6 px-1">
-      <div>
-        <span class="text-[11px] uppercase tracking-widest text-amber-400/90 font-semibold">ארכיון פרטי</span>
-        <h1 class="text-2xl font-black tracking-tight">החבורה</h1>
-      </div>
+    <!-- הדר עליון -->
+    <header class="flex items-center justify-between mb-6 lg:mb-8 pb-4 border-b border-white/5">
       <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 font-black">✦</div>
+        <div>
+          <h1 class="text-xl lg:text-2xl font-black tracking-tight leading-none">החבורה</h1>
+          <span class="text-[11px] text-zinc-500">זיכרונות, אירועים ומפגשים</span>
+        </div>
+      </div>
+
+      <!-- כפתורי פעולה מהירים למחשב -->
+      <div class="hidden lg:flex items-center gap-2.5">
+        <button type="button" id="random-mem-desktop" class="bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-zinc-200 text-xs font-bold px-4 py-2.5 rounded-xl transition">
+          🎲 זיכרון אקראי
+        </button>
+        <button type="button" id="desktop-new-mem" class="bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-zinc-200 text-xs font-bold px-4 py-2.5 rounded-xl transition">
+          + העלה זיכרון
+        </button>
+        <button type="button" id="desktop-new-ev" class="gold-gradient text-zinc-950 text-xs font-extrabold px-4 py-2.5 rounded-xl shadow-md shadow-amber-500/15 hover:brightness-110 transition">
+          + אירוע חדש
+        </button>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <span id="user-name-label" class="hidden sm:inline text-xs font-semibold text-zinc-300"></span>
         <img id="user-avatar" src="" class="w-9 h-9 rounded-full object-cover ring-2 ring-white/10" alt="">
         <button type="button" id="logout-btn" class="text-xs text-zinc-500 hover:text-zinc-300 transition">יציאה</button>
       </div>
     </header>
 
-    <!-- בורר 2 לשוניות פרימיום -->
-    <nav class="glass p-1.5 rounded-2xl grid grid-cols-2 gap-1.5 mb-6 sticky top-3 z-30">
+    <!-- ניווט מובייל בלבד -->
+    <nav class="lg:hidden glass p-1.5 rounded-2xl grid grid-cols-2 gap-1.5 mb-6 sticky top-3 z-30">
       <button type="button" id="btn-memories" class="py-2.5 rounded-xl text-sm font-bold bg-white text-zinc-950 shadow-sm transition">
         זיכרונות
       </button>
@@ -85,47 +103,56 @@
       </button>
     </nav>
 
-    <!-- ==================== לשונית זיכרונות ==================== -->
-    <section id="tab-memories" class="space-y-5">
-      <div id="era-filters" class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
-        <button type="button" data-era="all" class="era-chip bg-amber-500/15 text-amber-300 border border-amber-500/30 text-xs font-semibold px-3.5 py-1.5 rounded-full whitespace-nowrap transition">
-          הכל
-        </button>
-        <button type="button" data-era="התקופה הישנה" class="era-chip bg-zinc-900 text-zinc-400 border border-white/5 text-xs font-medium px-3.5 py-1.5 rounded-full whitespace-nowrap transition">
-          ימי הרווקות
-        </button>
-        <button type="button" data-era="חתונות ושמחות" class="era-chip bg-zinc-900 text-zinc-400 border border-white/5 text-xs font-medium px-3.5 py-1.5 rounded-full whitespace-nowrap transition">
-          חתונות ושמחות
-        </button>
-        <button type="button" data-era="טיולים ולילות" class="era-chip bg-zinc-900 text-zinc-400 border border-white/5 text-xs font-medium px-3.5 py-1.5 rounded-full whitespace-nowrap transition">
-          טיולים ולילות
-        </button>
-      </div>
+    <!-- גריד ראשי: במחשב 2 עמודות (ימין: זיכרונות, שמאל: אירועים דביק), במובייל לשוניות -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
-      <div id="memories-feed" class="space-y-6"></div>
-    </section>
+      <!-- ==================== עמודת זיכרונות (8 מתוך 12 במחשב) ==================== -->
+      <section id="tab-memories" class="lg:col-span-8 space-y-5">
+        <div class="flex items-center justify-between gap-2">
+          <div id="era-filters" class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+            <button type="button" data-era="all" class="era-chip bg-amber-500/15 text-amber-300 border border-amber-500/30 text-xs font-semibold px-3.5 py-1.5 rounded-full whitespace-nowrap transition">
+              הכל
+            </button>
+            <button type="button" data-era="התקופה הישנה" class="era-chip bg-zinc-900 text-zinc-400 border border-white/5 text-xs font-medium px-3.5 py-1.5 rounded-full whitespace-nowrap transition">
+              ימי הרווקות
+            </button>
+            <button type="button" data-era="חתונות ושמחות" class="era-chip bg-zinc-900 text-zinc-400 border border-white/5 text-xs font-medium px-3.5 py-1.5 rounded-full whitespace-nowrap transition">
+              חתונות ושמחות
+            </button>
+            <button type="button" data-era="טיולים ולילות" class="era-chip bg-zinc-900 text-zinc-400 border border-white/5 text-xs font-medium px-3.5 py-1.5 rounded-full whitespace-nowrap transition">
+              טיולים ולילות
+            </button>
+          </div>
+          <button type="button" id="random-mem-mobile" class="lg:hidden shrink-0 bg-zinc-900 border border-white/10 text-zinc-300 text-xs px-3 py-1.5 rounded-full">
+            🎲 אקראי
+          </button>
+        </div>
 
-    <!-- ==================== לשונית אירועים ==================== -->
-    <section id="tab-events" class="hidden space-y-5">
-      <div class="flex items-center justify-between px-1">
-        <span class="text-xs text-zinc-400">לוח המפגשים והשמחות</span>
-        <button type="button" id="top-new-event-btn" class="gold-gradient text-zinc-950 text-xs font-extrabold px-4 py-2.5 rounded-xl shadow-md shadow-amber-500/15 active:scale-95 transition">
-          + אירוע חדש
-        </button>
-      </div>
+        <div id="memories-feed" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+      </section>
 
-      <div id="hero-event-container"></div>
-      <div id="events-list" class="space-y-3.5"></div>
-    </section>
+      <!-- ==================== עמודת אירועים (4 מתוך 12 במחשב - דביק בצד) ==================== -->
+      <section id="tab-events" class="hidden lg:block lg:col-span-4 space-y-4 lg:sticky lg:top-6">
+        <div class="flex items-center justify-between px-1">
+          <span class="text-xs font-bold text-zinc-300">אירועים קרובים</span>
+          <button type="button" id="top-new-event-btn" class="lg:hidden gold-gradient text-zinc-950 text-xs font-extrabold px-4 py-2 rounded-xl">
+            + אירוע חדש
+          </button>
+        </div>
 
+        <div id="hero-event-container"></div>
+        <div id="events-list" class="space-y-3"></div>
+      </section>
+
+    </div>
   </div>
 
-  <!-- כפתור פעולה צף (+) -->
-  <button type="button" id="fab-btn" class="hidden fixed bottom-6 left-6 z-40 w-14 h-14 rounded-2xl gold-gradient text-zinc-950 shadow-xl shadow-amber-500/25 flex items-center justify-center text-2xl font-black transition transform active:scale-90 hover:brightness-110">
+  <!-- כפתור פעולה צף למובייל בלבד -->
+  <button type="button" id="fab-btn" class="hidden lg:hidden fixed bottom-6 left-6 z-40 w-14 h-14 rounded-2xl gold-gradient text-zinc-950 shadow-xl shadow-amber-500/25 flex items-center justify-center text-2xl font-black transition transform active:scale-90">
     +
   </button>
 
-  <!-- מודל העלאת זיכרון חדש -->
+  <!-- מודל העלאת זיכרון חדש (תומך בגרירה והדבקה Ctrl+V) -->
   <div id="memory-modal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-4">
     <div class="glass-card w-full max-w-md rounded-3xl p-6 space-y-4 animate-fade-up">
       <div class="flex items-center justify-between">
@@ -133,11 +160,11 @@
         <button type="button" class="close-modal-btn text-zinc-500 hover:text-white text-xl leading-none p-1">✕</button>
       </div>
 
-      <label class="block cursor-pointer group">
+      <label id="drop-zone" class="block cursor-pointer group">
         <div id="upload-box" class="border border-dashed border-white/15 group-hover:border-amber-500/50 rounded-2xl p-6 text-center bg-white/[0.02] transition">
           <div class="text-2xl mb-1.5">📸</div>
-          <div id="file-label" class="text-xs font-semibold text-zinc-300">בחר תמונה מהגלריה</div>
-          <div class="text-[11px] text-zinc-500 mt-1">התמונה תעבור אופטימיזציה אוטומטית</div>
+          <div id="file-label" class="text-xs font-semibold text-zinc-300">בחר תמונה, גרור לכאן או הדבק (Ctrl+V)</div>
+          <div class="text-[11px] text-zinc-500 mt-1">מעולה גם לצילומי מסך מהצ'אט הישן</div>
         </div>
         <img id="image-preview" class="hidden w-full max-h-60 object-cover rounded-2xl border border-white/10" alt="">
         <input type="file" id="memory-file" accept="image/*" class="hidden">
@@ -238,6 +265,10 @@
       measurementId: "G-6WXLTBT479"
     };
 
+    // הגבלת גישה (אופציונלי): הוסף כאן כתובות ג'ימייל של החבורה כדי לנעול את האתר רק עבורם
+    // אם הרשימה ריקה [], כל מי שיש לו קישור יכול להיכנס
+    const ALLOWED_EMAILS = [];
+
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
@@ -249,14 +280,11 @@
     let allMemories = [];
     let allEvents = [];
     let heroEventTimestamp = null;
+    let pastedFile = null;
 
-    // פונקציית עזר לפורמט תאריך YYYY-MM-DD
     function getFormattedDateOffset(daysOffset) {
       const d = new Date(Date.now() + daysOffset * 86400000);
-      const yyyy = d.getFullYear();
-      const mm = String(d.getMonth() + 1).padStart(2, '0');
-      const dd = String(d.getDate()).padStart(2, '0');
-      return `${yyyy}-${mm}-${dd}`;
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
     // התחברות ויציאה
@@ -272,12 +300,18 @@
 
     document.getElementById('logout-btn').addEventListener('click', () => signOut(auth));
 
-    onAuthStateChanged(auth, (user) => {
+    onAuthStateChanged(auth, async (user) => {
       if (user) {
+        if (ALLOWED_EMAILS.length > 0 && !ALLOWED_EMAILS.includes(user.email)) {
+          alert("הגישה לאתר מוגבלת לחברי הקבוצה בלבד.");
+          await signOut(auth);
+          return;
+        }
         currentUser = user;
         document.getElementById('login-screen').classList.add('hidden');
         document.getElementById('app-screen').classList.remove('hidden');
         document.getElementById('fab-btn').classList.remove('hidden');
+        document.getElementById('user-name-label').textContent = user.displayName;
         document.getElementById('user-avatar').src = user.photoURL || 'https://ui-avatars.com/api/?background=27272a&color=fff&name=' + encodeURIComponent(user.displayName);
         listenToData();
       } else {
@@ -326,12 +360,15 @@
         : "py-2.5 rounded-xl text-sm font-bold text-zinc-400 hover:text-white transition";
     }
 
+    function openMemoryModal() {
+      pastedFile = null;
+      document.getElementById('memory-modal').classList.remove('hidden');
+    }
+
     function openEventModal() {
       document.getElementById('event-modal-msg').classList.add('hidden');
       const dateInput = document.getElementById('ev-date');
-      if (!dateInput.value) {
-        dateInput.value = getFormattedDateOffset(1);
-      }
+      if (!dateInput.value) dateInput.value = getFormattedDateOffset(1);
       document.getElementById('event-modal').classList.remove('hidden');
     }
 
@@ -343,27 +380,58 @@
     document.getElementById('btn-memories').addEventListener('click', () => switchTab('memories'));
     document.getElementById('btn-events').addEventListener('click', () => switchTab('events'));
     document.getElementById('top-new-event-btn').addEventListener('click', openEventModal);
+    document.getElementById('desktop-new-mem').addEventListener('click', openMemoryModal);
+    document.getElementById('desktop-new-ev').addEventListener('click', openEventModal);
     document.getElementById('fab-btn').addEventListener('click', () => {
-      if (currentTab === 'memories') {
-        document.getElementById('memory-modal').classList.remove('hidden');
-      } else {
-        openEventModal();
-      }
+      currentTab === 'memories' ? openMemoryModal() : openEventModal();
     });
 
-    document.querySelectorAll('.close-modal-btn').forEach(btn => {
-      btn.addEventListener('click', closeModals);
-    });
+    document.querySelectorAll('.close-modal-btn').forEach(btn => btn.addEventListener('click', closeModals));
 
     document.querySelectorAll('.quick-date-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        const days = parseInt(btn.dataset.days, 10);
-        document.getElementById('ev-date').value = getFormattedDateOffset(days);
+        document.getElementById('ev-date').value = getFormattedDateOffset(parseInt(btn.dataset.days, 10));
       });
     });
 
     document.getElementById('lightbox').addEventListener('click', function() {
       this.classList.add('hidden');
+    });
+
+    // זיכרון אקראי
+    function showRandomMemory() {
+      if (allMemories.length === 0) return alert("עדיין אין זיכרונות בארכיון");
+      const rand = allMemories[Math.floor(Math.random() * allMemories.length)];
+      if (rand.imageData) {
+        document.getElementById('lightbox-img').src = rand.imageData;
+        document.getElementById('lightbox-caption').textContent = `${rand.authorName}: ${rand.caption || ''}`;
+        document.getElementById('lightbox').classList.remove('hidden');
+      } else {
+        alert(`🎲 זיכרון מאת ${rand.authorName}:\n"${rand.caption}"`);
+      }
+    }
+    document.getElementById('random-mem-desktop').addEventListener('click', showRandomMemory);
+    document.getElementById('random-mem-mobile').addEventListener('click', showRandomMemory);
+
+    // תמיכה בהדבקת תמונה מהמקלדת (Ctrl+V) במחשב
+    window.addEventListener('paste', (e) => {
+      if (document.getElementById('memory-modal').classList.contains('hidden')) return;
+      const items = e.clipboardData?.items;
+      if (!items) return;
+      for (const item of items) {
+        if (item.type.startsWith('image/')) {
+          pastedFile = item.getAsFile();
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            document.getElementById('upload-box').classList.add('hidden');
+            const img = document.getElementById('image-preview');
+            img.src = ev.target.result;
+            img.classList.remove('hidden');
+          };
+          reader.readAsDataURL(pastedFile);
+          break;
+        }
+      }
     });
 
     // ==================== שמירת אירוע חדש ====================
@@ -378,7 +446,7 @@
       const timeStr = document.getElementById('ev-time').value || "21:00";
 
       if (!title) {
-        msgEl.textContent = "נא לכתוב כותרת לאירוע (למשל: מפגש חורף)";
+        msgEl.textContent = "נא לכתוב כותרת לאירוע";
         msgEl.classList.remove('hidden');
         return;
       }
@@ -411,6 +479,21 @@
       }
     });
 
+    // יצירת קישור ל-Google Calendar
+    function buildGoogleCalendarUrl(ev) {
+      const start = new Date(ev.timestamp);
+      const end = new Date(ev.timestamp + 2 * 60 * 60 * 1000);
+      const fmt = (d) => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+      const params = new URLSearchParams({
+        action: 'TEMPLATE',
+        text: ev.title,
+        dates: `${fmt(start)}/${fmt(end)}`,
+        location: ev.location || '',
+        details: `אירוע של החבורה (${ev.type || ''})`
+      });
+      return `https://calendar.google.com/calendar/render?${params.toString()}`;
+    }
+
     // ==================== רינדור אירועים ====================
     function renderEvents() {
       const heroContainer = document.getElementById('hero-event-container');
@@ -419,10 +502,10 @@
       if (allEvents.length === 0) {
         heroEventTimestamp = null;
         heroContainer.innerHTML = `
-          <div class="glass-card rounded-3xl p-10 text-center">
-            <div class="text-3xl mb-3 opacity-80">📅</div>
+          <div class="glass-card rounded-3xl p-8 text-center">
+            <div class="text-2xl mb-2 opacity-80">📅</div>
             <p class="text-sm font-semibold text-zinc-300">אין אירועים קרובים בלוח</p>
-            <p class="text-xs text-zinc-500 mt-1">לחץ על "+ אירוע חדש" למעלה כדי להוסיף חתונה, שבת חתן או מפגש</p>
+            <p class="text-xs text-zinc-500 mt-1">לחץ על "+ אירוע חדש" כדי להוסיף מפגש או שמחה</p>
           </div>`;
         listContainer.innerHTML = '';
         return;
@@ -439,35 +522,42 @@
       const dateStr = new Date(heroEvent.timestamp).toLocaleString('he-IL', {
         weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit'
       });
+      const calUrl = buildGoogleCalendarUrl(heroEvent);
 
       heroContainer.innerHTML = `
-        <div class="glass-card rounded-[2rem] p-6 relative overflow-hidden border border-amber-500/20">
+        <div class="glass-card rounded-[2rem] p-5 relative overflow-hidden border border-amber-500/20">
           <div class="flex items-center justify-between mb-3">
             <span class="text-[11px] font-bold bg-amber-500/15 text-amber-300 px-3 py-1 rounded-full">${heroEvent.type || 'האירוע הקרוב'}</span>
-            <button type="button" data-share="📅 *${heroEvent.title}* (${heroEvent.location}) - כנסו לאתר החבורה לאשר הגעה!" 
-              class="share-chat-btn text-xs text-zinc-400 hover:text-white bg-white/5 px-3 py-1.5 rounded-xl font-medium transition">
-              שתף לצ'אט ↗
-            </button>
+            <div class="flex items-center gap-1.5">
+              <a href="${calUrl}" target="_blank" title="הוסף ליומן Google" 
+                class="text-xs text-zinc-300 hover:text-white bg-white/5 hover:bg-white/10 px-2.5 py-1.5 rounded-xl font-medium transition">
+                🗓️ יומן
+              </a>
+              <button type="button" data-share="📅 *${heroEvent.title}* (${heroEvent.location}) - כנסו לאתר החבורה לאשר הגעה!" 
+                class="share-chat-btn text-xs text-zinc-300 hover:text-white bg-white/5 hover:bg-white/10 px-2.5 py-1.5 rounded-xl font-medium transition">
+                צ'אט ↗
+              </button>
+            </div>
           </div>
 
-          <h2 class="text-2xl font-black tracking-tight mb-1">${heroEvent.title}</h2>
-          <p class="text-xs text-zinc-400 mb-5">🗓️ ${dateStr} • 📍 ${heroEvent.location}</p>
+          <h2 class="text-xl font-black tracking-tight mb-1">${heroEvent.title}</h2>
+          <p class="text-xs text-zinc-400 mb-4">🗓️ ${dateStr} • 📍 ${heroEvent.location}</p>
 
-          <div class="grid grid-cols-4 gap-2 bg-black/40 border border-white/5 rounded-2xl p-3.5 text-center mb-5">
-            <div><div id="cd-days" class="text-xl font-black text-white">--</div><div class="text-[10px] text-zinc-500">ימים</div></div>
-            <div><div id="cd-hours" class="text-xl font-black text-white">--</div><div class="text-[10px] text-zinc-500">שעות</div></div>
-            <div><div id="cd-mins" class="text-xl font-black text-white">--</div><div class="text-[10px] text-zinc-500">דקות</div></div>
-            <div><div id="cd-secs" class="text-xl font-black text-amber-400">--</div><div class="text-[10px] text-zinc-500">שניות</div></div>
+          <div class="grid grid-cols-4 gap-2 bg-black/40 border border-white/5 rounded-2xl p-3 text-center mb-4">
+            <div><div id="cd-days" class="text-lg font-black text-white">--</div><div class="text-[10px] text-zinc-500">ימים</div></div>
+            <div><div id="cd-hours" class="text-lg font-black text-white">--</div><div class="text-[10px] text-zinc-500">שעות</div></div>
+            <div><div id="cd-mins" class="text-lg font-black text-white">--</div><div class="text-[10px] text-zinc-500">דקות</div></div>
+            <div><div id="cd-secs" class="text-lg font-black text-amber-400">--</div><div class="text-[10px] text-zinc-500">שניות</div></div>
           </div>
 
-          <div class="flex items-center gap-3">
+          <div class="flex items-center gap-2">
             <button type="button" data-id="${heroEvent.id}" data-yes="${isHeroYes}" 
-              class="rsvp-btn flex-1 py-3 rounded-xl text-xs font-extrabold transition ${isHeroYes ? 'bg-emerald-500 text-zinc-950' : 'gold-gradient text-zinc-950'}">
-              ${isHeroYes ? '✓ אישרת הגעה' : 'אשר הגעה לאירוע'}
+              class="rsvp-btn flex-1 py-2.5 rounded-xl text-xs font-extrabold transition ${isHeroYes ? 'bg-emerald-500 text-zinc-950' : 'gold-gradient text-zinc-950'}">
+              ${isHeroYes ? '✓ אישרת הגעה' : 'אשר הגעה'}
             </button>
-            <button type="button" data-id="${heroEvent.id}" class="del-event-btn px-3.5 py-3 rounded-xl bg-white/5 text-zinc-500 hover:text-red-400 text-xs">מחק</button>
+            <button type="button" data-id="${heroEvent.id}" class="del-event-btn px-3 py-2.5 rounded-xl bg-white/5 text-zinc-500 hover:text-red-400 text-xs">מחק</button>
           </div>
-          <p class="text-[11px] text-zinc-400 mt-3">
+          <p class="text-[11px] text-zinc-400 mt-3 leading-relaxed">
             <span class="text-zinc-200 font-semibold">${heroYes.length} מגיעים:</span> ${heroYes.length > 0 ? heroYes.join(', ') : 'תהיה הראשון לאשר'}
           </p>
         </div>
@@ -478,16 +568,17 @@
         const isYes = yes.includes(currentUser.displayName);
         const dStr = new Date(ev.timestamp).toLocaleString('he-IL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
         return `
-          <div class="glass-card rounded-2xl p-4 flex items-center justify-between gap-3">
-            <div>
-              <div class="text-[11px] text-amber-400/90 font-semibold">${ev.type} • ${dStr}</div>
-              <div class="font-bold text-base text-zinc-100 mt-0.5">${ev.title}</div>
-              <div class="text-xs text-zinc-500 mt-0.5">📍 ${ev.location} • ${yes.length} מגיעים</div>
+          <div class="glass-card rounded-2xl p-4 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-[11px] text-amber-400/90 font-semibold truncate">${ev.type} • ${dStr}</div>
+              <div class="font-bold text-sm text-zinc-100 mt-0.5 truncate">${ev.title}</div>
+              <div class="text-[11px] text-zinc-500 mt-0.5 truncate">📍 ${ev.location} • ${yes.length} מגיעים</div>
             </div>
-            <div class="flex items-center gap-2 shrink-0">
+            <div class="flex items-center gap-1.5 shrink-0">
+              <a href="${buildGoogleCalendarUrl(ev)}" target="_blank" class="p-2 rounded-xl bg-white/5 text-zinc-400 hover:text-white text-xs" title="הוסף ליומן">🗓️</a>
               <button type="button" data-id="${ev.id}" data-yes="${isYes}" 
-                class="rsvp-btn px-3.5 py-2 rounded-xl text-xs font-bold transition ${isYes ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'bg-white/10 text-white hover:bg-white/15'}">
-                ${isYes ? '✓ מגיע' : 'מגיע'}
+                class="rsvp-btn px-3 py-2 rounded-xl text-xs font-bold transition ${isYes ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'bg-white/10 text-white hover:bg-white/15'}">
+                ${isYes ? '✓' : 'מגיע'}
               </button>
               <button type="button" data-id="${ev.id}" class="del-event-btn text-zinc-600 hover:text-red-400 text-xs px-1">✕</button>
             </div>
@@ -498,7 +589,7 @@
       bindDynamicEvents();
     }
 
-    // ==================== רינדור זיכרונות ====================
+    // ==================== רינדור זיכרונות + תגובות ====================
     document.querySelectorAll('.era-chip').forEach(btn => {
       btn.addEventListener('click', () => {
         currentEraFilter = btn.dataset.era;
@@ -520,44 +611,69 @@
 
       if (filtered.length === 0) {
         feed.innerHTML = `
-          <div class="glass-card rounded-3xl p-10 text-center">
+          <div class="md:col-span-2 glass-card rounded-3xl p-10 text-center">
             <div class="text-3xl mb-3 opacity-80">🎞️</div>
             <p class="text-sm font-semibold text-zinc-300">עדיין אין זיכרונות בקטגוריה הזו</p>
-            <p class="text-xs text-zinc-500 mt-1">לחץ על כפתור ה- + למטה כדי להעלות תמונה ראשונה</p>
+            <p class="text-xs text-zinc-500 mt-1">לחץ על "+ העלה זיכרון" כדי להוסיף תמונה ראשונה</p>
           </div>`;
         return;
       }
 
       feed.innerHTML = filtered.map(item => {
         const likes = item.likes || [];
+        const comments = item.comments || [];
         const likedByMe = likes.includes(currentUser.uid);
         const isMine = item.authorUid === currentUser.uid;
 
         return `
-          <article class="glass-card rounded-[1.75rem] overflow-hidden animate-fade-up">
-            <div class="p-4 flex items-center justify-between">
-              <div class="flex items-center gap-3">
-                <img src="${item.authorPhoto}" class="w-9 h-9 rounded-full object-cover ring-1 ring-white/10">
-                <div>
-                  <div class="text-sm font-bold text-zinc-100">${item.authorName}</div>
-                  <div class="flex items-center gap-2 text-[11px] text-zinc-500">
-                    <span>${new Date(item.createdAt).toLocaleDateString('he-IL')}</span>
-                    ${item.era ? `<span>•</span><span class="text-amber-400/80">${item.era}</span>` : ''}
+          <article class="glass-card rounded-[1.75rem] overflow-hidden flex flex-col justify-between animate-fade-up">
+            <div>
+              <div class="p-4 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <img src="${item.authorPhoto}" class="w-8 h-8 rounded-full object-cover ring-1 ring-white/10">
+                  <div>
+                    <div class="text-xs font-bold text-zinc-100">${item.authorName}</div>
+                    <div class="flex items-center gap-1.5 text-[10px] text-zinc-500">
+                      <span>${new Date(item.createdAt).toLocaleDateString('he-IL')}</span>
+                      ${item.era ? `<span>•</span><span class="text-amber-400/80">${item.era}</span>` : ''}
+                    </div>
                   </div>
                 </div>
+                ${isMine ? `<button type="button" data-id="${item.id}" class="del-mem-btn text-zinc-600 hover:text-red-400 text-xs px-2 py-1 transition">מחק</button>` : ''}
               </div>
-              ${isMine ? `<button type="button" data-id="${item.id}" class="del-mem-btn text-zinc-600 hover:text-red-400 text-xs px-2 py-1 transition">מחק</button>` : ''}
+
+              ${item.imageData ? `
+                <div data-id="${item.id}" class="lightbox-trigger cursor-zoom-in bg-zinc-950 relative">
+                  <img src="${item.imageData}" class="w-full h-64 object-cover" loading="lazy">
+                </div>
+              ` : ''}
+
+              ${item.caption ? `<p class="px-4 pt-3.5 text-sm text-zinc-200 leading-relaxed">${item.caption}</p>` : ''}
             </div>
 
-            ${item.imageData ? `
-              <div data-id="${item.id}" class="lightbox-trigger cursor-zoom-in bg-zinc-950 relative">
-                <img src="${item.imageData}" class="w-full max-h-[26rem] object-cover" loading="lazy">
-              </div>
-            ` : ''}
-
             <div class="p-4 space-y-3">
-              ${item.caption ? `<p class="text-sm text-zinc-200 leading-relaxed">${item.caption}</p>` : ''}
-              
+              <!-- תגובות קיימות -->
+              ${comments.length > 0 ? `
+                <div class="bg-black/30 rounded-xl p-2.5 space-y-1.5 max-h-28 overflow-y-auto">
+                  ${comments.map(c => `
+                    <div class="text-xs leading-snug">
+                      <span class="font-bold text-zinc-300">${c.author}:</span>
+                      <span class="text-zinc-400">${c.text}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : ''}
+
+              <!-- הוספת תגובה -->
+              <div class="flex gap-1.5">
+                <input type="text" id="comment-input-${item.id}" placeholder="הוסף תגובה..." 
+                  class="flex-1 bg-zinc-900/90 border border-white/10 rounded-xl px-3 py-1.5 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-amber-500">
+                <button type="button" data-id="${item.id}" class="send-comment-btn bg-white/10 hover:bg-white/20 text-white text-xs font-bold px-3 py-1.5 rounded-xl transition">
+                  שלח
+                </button>
+              </div>
+
+              <!-- שורת פעולות -->
               <div class="flex items-center justify-between pt-2 border-t border-white/5">
                 <button type="button" data-id="${item.id}" data-liked="${likedByMe}" 
                   class="like-btn flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-xl transition ${likedByMe ? 'bg-rose-500/15 text-rose-400' : 'bg-white/5 text-zinc-400 hover:text-white'}">
@@ -566,7 +682,7 @@
                 </button>
 
                 <button type="button" data-share="תראו את הזיכרון ש-${item.authorName} העלה לאתר החבורה: ${item.caption || ''}" 
-                  class="share-chat-btn text-xs font-semibold text-zinc-400 hover:text-amber-300 flex items-center gap-1.5 px-3 py-1.5 rounded-xl hover:bg-white/5 transition">
+                  class="share-chat-btn text-xs font-semibold text-zinc-400 hover:text-amber-300 flex items-center gap-1 px-2.5 py-1.5 rounded-xl hover:bg-white/5 transition">
                   <span>שתף בצ'אט</span>
                   <span>↗</span>
                 </button>
@@ -591,9 +707,7 @@
 
       document.querySelectorAll('.del-event-btn').forEach(btn => {
         btn.onclick = async () => {
-          if (confirm("למחוק את האירוע?")) {
-            await deleteDoc(doc(db, "events", btn.dataset.id));
-          }
+          if (confirm("למחוק את האירוע?")) await deleteDoc(doc(db, "events", btn.dataset.id));
         };
       });
 
@@ -606,11 +720,26 @@
         };
       });
 
+      document.querySelectorAll('.send-comment-btn').forEach(btn => {
+        btn.onclick = async () => {
+          const id = btn.dataset.id;
+          const inp = document.getElementById(`comment-input-${id}`);
+          const text = inp.value.trim();
+          if (!text) return;
+          inp.value = "";
+          await updateDoc(doc(db, "memories", id), {
+            comments: arrayUnion({
+              author: currentUser.displayName.split(' ')[0],
+              text,
+              at: Date.now()
+            })
+          });
+        };
+      });
+
       document.querySelectorAll('.del-mem-btn').forEach(btn => {
         btn.onclick = async () => {
-          if (confirm("למחוק את הזיכרון?")) {
-            await deleteDoc(doc(db, "memories", btn.dataset.id));
-          }
+          if (confirm("למחוק את הזיכרון?")) await deleteDoc(doc(db, "memories", btn.dataset.id));
         };
       });
 
@@ -661,6 +790,7 @@
     document.getElementById('memory-file').addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (!file) return;
+      pastedFile = null;
       const reader = new FileReader();
       reader.onload = (ev) => {
         document.getElementById('upload-box').classList.add('hidden');
@@ -674,10 +804,9 @@
     document.getElementById('upload-memory-btn').addEventListener('click', async () => {
       const caption = document.getElementById('memory-caption').value.trim();
       const era = document.getElementById('memory-era').value;
-      const fileInput = document.getElementById('memory-file');
-      const file = fileInput.files[0];
+      const file = pastedFile || document.getElementById('memory-file').files[0];
 
-      if (!caption && !file) return alert("בחר תמונה או כתוב סיפור קצר");
+      if (!caption && !file) return alert("בחר תמונה, הדבק צילום מסך או כתוב סיפור קצר");
 
       const btn = document.getElementById('upload-memory-btn');
       btn.disabled = true;
@@ -693,11 +822,13 @@
           caption,
           imageData,
           likes: [],
+          comments: [],
           createdAt: Date.now()
         });
 
         document.getElementById('memory-caption').value = "";
-        fileInput.value = "";
+        document.getElementById('memory-file').value = "";
+        pastedFile = null;
         document.getElementById('image-preview').classList.add('hidden');
         document.getElementById('upload-box').classList.remove('hidden');
         closeModals();
