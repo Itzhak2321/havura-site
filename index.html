@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#09090b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>החבורה — זיכרונות ואירועים</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -14,7 +16,7 @@
       -webkit-tap-highlight-color: transparent;
     }
     .glass {
-      background: rgba(24, 24, 27, 0.78);
+      background: rgba(24, 24, 27, 0.82);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid rgba(255, 255, 255, 0.08);
@@ -60,11 +62,22 @@
     </div>
   </div>
 
-  <!-- האפליקציה הראשית (רספונסיבית למחשב ולמובייל) -->
+  <!-- האפליקציה הראשית -->
   <div id="app-screen" class="hidden max-w-6xl mx-auto px-4 lg:px-8 pt-5 lg:pt-8">
     
+    <!-- באנר התראה חיה כשיש אירוע ב-48 השעות הקרובות -->
+    <div id="urgent-event-banner" class="hidden mb-5 bg-gradient-to-l from-amber-500/20 via-amber-500/10 to-zinc-900 border border-amber-500/40 rounded-2xl p-3.5 flex items-center justify-between gap-3 animate-fade-up">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="text-lg shrink-0">🔔</span>
+        <p id="urgent-event-text" class="text-xs sm:text-sm font-bold text-amber-200 truncate"></p>
+      </div>
+      <button type="button" id="urgent-event-btn" class="shrink-0 bg-amber-500 text-zinc-950 text-xs font-extrabold px-3 py-1.5 rounded-xl">
+        פרטים
+      </button>
+    </div>
+
     <!-- הדר עליון -->
-    <header class="flex items-center justify-between mb-6 lg:mb-8 pb-4 border-b border-white/5">
+    <header class="flex items-center justify-between mb-6 lg:mb-8 pb-4 border-b border-white/5 gap-2">
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 font-black">✦</div>
         <div>
@@ -74,20 +87,28 @@
       </div>
 
       <!-- כפתורי פעולה מהירים למחשב -->
-      <div class="hidden lg:flex items-center gap-2.5">
-        <button type="button" id="random-mem-desktop" class="bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-zinc-200 text-xs font-bold px-4 py-2.5 rounded-xl transition">
-          🎲 זיכרון אקראי
+      <div class="hidden lg:flex items-center gap-2">
+        <button type="button" id="notif-btn-desktop" class="bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-zinc-200 text-xs font-bold px-3.5 py-2.5 rounded-xl transition">
+          🔔 התראות
         </button>
-        <button type="button" id="desktop-new-mem" class="bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-zinc-200 text-xs font-bold px-4 py-2.5 rounded-xl transition">
-          + העלה זיכרון
+        <button type="button" id="random-mem-desktop" class="bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-zinc-200 text-xs font-bold px-3.5 py-2.5 rounded-xl transition">
+          🎲 אקראי
+        </button>
+        <button type="button" id="desktop-new-mem" class="bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-zinc-200 text-xs font-bold px-3.5 py-2.5 rounded-xl transition">
+          + זיכרון
         </button>
         <button type="button" id="desktop-new-ev" class="gold-gradient text-zinc-950 text-xs font-extrabold px-4 py-2.5 rounded-xl shadow-md shadow-amber-500/15 hover:brightness-110 transition">
-          + אירוע חדש
+          + אירוע
         </button>
       </div>
 
-      <div class="flex items-center gap-3">
-        <span id="user-name-label" class="hidden sm:inline text-xs font-semibold text-zinc-300"></span>
+      <div class="flex items-center gap-2.5">
+        <button type="button" id="notif-btn-mobile" class="lg:hidden bg-zinc-900 border border-white/10 text-zinc-300 p-2 rounded-xl text-xs" title="הפעל התראות">
+          🔔
+        </button>
+        <button type="button" id="admin-btn" class="hidden bg-zinc-900 hover:bg-zinc-800 border border-amber-500/30 text-amber-300 px-3 py-2 rounded-xl text-xs font-bold transition">
+          ⚙️ ניהול
+        </button>
         <img id="user-avatar" src="" class="w-9 h-9 rounded-full object-cover ring-2 ring-white/10" alt="">
         <button type="button" id="logout-btn" class="text-xs text-zinc-500 hover:text-zinc-300 transition">יציאה</button>
       </div>
@@ -103,35 +124,26 @@
       </button>
     </nav>
 
-    <!-- גריד ראשי: במחשב 2 עמודות (ימין: זיכרונות, שמאל: אירועים דביק), במובייל לשוניות -->
+    <!-- גריד ראשי -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
-      <!-- ==================== עמודת זיכרונות (8 מתוך 12 במחשב) ==================== -->
-      <section id="tab-memories" class="lg:col-span-8 space-y-5">
-        <div class="flex items-center justify-between gap-2">
-          <div id="era-filters" class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
-            <button type="button" data-era="all" class="era-chip bg-amber-500/15 text-amber-300 border border-amber-500/30 text-xs font-semibold px-3.5 py-1.5 rounded-full whitespace-nowrap transition">
-              הכל
-            </button>
-            <button type="button" data-era="התקופה הישנה" class="era-chip bg-zinc-900 text-zinc-400 border border-white/5 text-xs font-medium px-3.5 py-1.5 rounded-full whitespace-nowrap transition">
-              ימי הרווקות
-            </button>
-            <button type="button" data-era="חתונות ושמחות" class="era-chip bg-zinc-900 text-zinc-400 border border-white/5 text-xs font-medium px-3.5 py-1.5 rounded-full whitespace-nowrap transition">
-              חתונות ושמחות
-            </button>
-            <button type="button" data-era="טיולים ולילות" class="era-chip bg-zinc-900 text-zinc-400 border border-white/5 text-xs font-medium px-3.5 py-1.5 rounded-full whitespace-nowrap transition">
-              טיולים ולילות
+      <!-- ==================== עמודת זיכרונות ==================== -->
+      <section id="tab-memories" class="lg:col-span-8 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div id="era-filters" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+          <div class="flex gap-2">
+            <input type="text" id="search-memories" placeholder="חיפוש בזיכרונות..." 
+              class="flex-1 sm:w-44 bg-zinc-900 border border-white/10 rounded-xl px-3 py-1.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-amber-500">
+            <button type="button" id="random-mem-mobile" class="lg:hidden shrink-0 bg-zinc-900 border border-white/10 text-zinc-300 text-xs px-3 py-1.5 rounded-xl">
+              🎲
             </button>
           </div>
-          <button type="button" id="random-mem-mobile" class="lg:hidden shrink-0 bg-zinc-900 border border-white/10 text-zinc-300 text-xs px-3 py-1.5 rounded-full">
-            🎲 אקראי
-          </button>
         </div>
 
         <div id="memories-feed" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
       </section>
 
-      <!-- ==================== עמודת אירועים (4 מתוך 12 במחשב - דביק בצד) ==================== -->
+      <!-- ==================== עמודת אירועים ==================== -->
       <section id="tab-events" class="hidden lg:block lg:col-span-4 space-y-4 lg:sticky lg:top-6">
         <div class="flex items-center justify-between px-1">
           <span class="text-xs font-bold text-zinc-300">אירועים קרובים</span>
@@ -152,7 +164,7 @@
     +
   </button>
 
-  <!-- מודל העלאת זיכרון חדש (תומך בגרירה והדבקה Ctrl+V) -->
+  <!-- מודל העלאת זיכרון חדש (תומך בהעלאת מספר תמונות והדבקה Ctrl+V) -->
   <div id="memory-modal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-4">
     <div class="glass-card w-full max-w-md rounded-3xl p-6 space-y-4 animate-fade-up">
       <div class="flex items-center justify-between">
@@ -163,20 +175,16 @@
       <label id="drop-zone" class="block cursor-pointer group">
         <div id="upload-box" class="border border-dashed border-white/15 group-hover:border-amber-500/50 rounded-2xl p-6 text-center bg-white/[0.02] transition">
           <div class="text-2xl mb-1.5">📸</div>
-          <div id="file-label" class="text-xs font-semibold text-zinc-300">בחר תמונה, גרור לכאן או הדבק (Ctrl+V)</div>
-          <div class="text-[11px] text-zinc-500 mt-1">מעולה גם לצילומי מסך מהצ'אט הישן</div>
+          <div id="file-label" class="text-xs font-semibold text-zinc-300">בחר תמונה (או כמה יחד) / הדבק Ctrl+V</div>
+          <div class="text-[11px] text-zinc-500 mt-1">כיווץ אוטומטי חכם — מקום לאלפי תמונות</div>
         </div>
-        <img id="image-preview" class="hidden w-full max-h-60 object-cover rounded-2xl border border-white/10" alt="">
-        <input type="file" id="memory-file" accept="image/*" class="hidden">
+        <div id="preview-grid" class="hidden grid grid-cols-3 gap-2 max-h-48 overflow-y-auto p-1"></div>
+        <input type="file" id="memory-file" accept="image/*" multiple class="hidden">
       </label>
 
       <div>
         <label class="text-[11px] font-semibold text-zinc-400 block mb-1.5">תקופה / קטגוריה</label>
-        <select id="memory-era" class="w-full bg-zinc-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500">
-          <option value="התקופה הישנה">ימי הרווקות (התקופה הישנה)</option>
-          <option value="חתונות ושמחות">חתונות ושמחות</option>
-          <option value="טיולים ולילות">טיולים ולילות</option>
-        </select>
+        <select id="memory-era" class="w-full bg-zinc-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500"></select>
       </div>
 
       <div>
@@ -243,6 +251,55 @@
     </div>
   </div>
 
+  <!-- מודל ניהול (Admin Panel) -->
+  <div id="admin-modal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-4">
+    <div class="glass-card w-full max-w-lg rounded-3xl p-6 space-y-5 max-h-[88vh] overflow-y-auto animate-fade-up">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <div>
+          <h3 class="font-extrabold text-lg text-amber-300">⚙️ ניהול האתר</h3>
+          <p class="text-[11px] text-zinc-400">שליטה בהרשאות כניסה, קטגוריות ותוכן</p>
+        </div>
+        <button type="button" class="close-modal-btn text-zinc-500 hover:text-white text-xl leading-none p-1">✕</button>
+      </div>
+
+      <!-- מצב גישה לאתר -->
+      <div class="bg-zinc-900/80 border border-white/10 rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="text-sm font-bold">הגבלת כניסה לרשימת מיילים</div>
+            <div class="text-[11px] text-zinc-400">כאשר פעיל, רק מיילים ברשימה יוכלו להיכנס</div>
+          </div>
+          <input type="checkbox" id="admin-restrict-toggle" class="w-5 h-5 accent-amber-500 cursor-pointer">
+        </div>
+
+        <div class="flex gap-2">
+          <input type="email" id="admin-new-email" placeholder="הוסף מייל של חבר (example@gmail.com)..." 
+            class="flex-1 bg-zinc-950 border border-white/10 rounded-xl px-3 py-2 text-xs text-white">
+          <button type="button" id="admin-add-email-btn" class="bg-white text-zinc-950 text-xs font-bold px-3.5 py-2 rounded-xl">הוסף</button>
+        </div>
+
+        <div id="admin-emails-list" class="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto"></div>
+      </div>
+
+      <!-- ניהול קטגוריות / תקופות -->
+      <div class="bg-zinc-900/80 border border-white/10 rounded-2xl p-4 space-y-3">
+        <div class="text-sm font-bold">תקופות וקטגוריות בזיכרונות</div>
+        <div class="flex gap-2">
+          <input type="text" id="admin-new-era" placeholder="שם קטגוריה חדשה (למשל: שבתות חתן)..." 
+            class="flex-1 bg-zinc-950 border border-white/10 rounded-xl px-3 py-2 text-xs text-white">
+          <button type="button" id="admin-add-era-btn" class="bg-white text-zinc-950 text-xs font-bold px-3.5 py-2 rounded-xl">הוסף</button>
+        </div>
+        <div id="admin-eras-list" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <!-- סטטיסטיקת אחסון -->
+      <div class="bg-zinc-900/80 border border-white/10 rounded-2xl p-4 flex items-center justify-between text-xs">
+        <span class="text-zinc-400">סה"כ פריטים בארכיון:</span>
+        <span id="admin-stats" class="font-bold text-amber-300"></span>
+      </div>
+    </div>
+  </div>
+
   <!-- Lightbox לצפייה בתמונה במסך מלא -->
   <div id="lightbox" class="hidden fixed inset-0 bg-black/95 z-50 flex flex-col items-center justify-center p-4">
     <img id="lightbox-img" src="" class="max-h-[82vh] max-w-full rounded-2xl object-contain shadow-2xl" alt="">
@@ -253,7 +310,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, doc, collection, onSnapshot, addDoc, updateDoc, deleteDoc, arrayUnion, arrayRemove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, doc, getDoc, setDoc, collection, onSnapshot, addDoc, updateDoc, deleteDoc, arrayUnion, arrayRemove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCkD0q5Z0eFVl6M15PmA8HWfsd2zVZBWbQ",
@@ -265,29 +322,34 @@
       measurementId: "G-6WXLTBT479"
     };
 
-    // הגבלת גישה (אופציונלי): הוסף כאן כתובות ג'ימייל של החבורה כדי לנעול את האתר רק עבורם
-    // אם הרשימה ריקה [], כל מי שיש לו קישור יכול להיכנס
-    const ALLOWED_EMAILS = [];
-
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
     const provider = new GoogleAuthProvider();
 
     let currentUser = null;
+    let isAdmin = false;
+    let siteConfig = {
+      restrictAccess: false,
+      allowedEmails: [],
+      admins: [],
+      eras: ["התקופה הישנה", "חתונות ושמחות", "טיולים ולילות"]
+    };
+
     let currentTab = 'memories';
     let currentEraFilter = 'all';
     let allMemories = [];
     let allEvents = [];
     let heroEventTimestamp = null;
-    let pastedFile = null;
+    let selectedFilesList = [];
+    let notifiedEventIds = new Set();
 
     function getFormattedDateOffset(daysOffset) {
       const d = new Date(Date.now() + daysOffset * 86400000);
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
-    // התחברות ויציאה
+    // ==================== התחברות והגדרות ניהול ====================
     document.getElementById('google-login-btn').addEventListener('click', async () => {
       try {
         await signInWithPopup(auth, provider);
@@ -302,17 +364,33 @@
 
     onAuthStateChanged(auth, async (user) => {
       if (user) {
-        if (ALLOWED_EMAILS.length > 0 && !ALLOWED_EMAILS.includes(user.email)) {
-          alert("הגישה לאתר מוגבלת לחברי הקבוצה בלבד.");
+        const configRef = doc(db, "settings", "siteConfig");
+        const configSnap = await getDoc(configRef);
+        
+        if (!configSnap.exists()) {
+          // המשתמש הראשון שנכנס מוגדר אוטומטית כמנהל
+          siteConfig.admins = [user.email];
+          siteConfig.allowedEmails = [user.email];
+          await setDoc(configRef, siteConfig);
+        } else {
+          siteConfig = { ...siteConfig, ...configSnap.data() };
+        }
+
+        isAdmin = (siteConfig.admins || []).includes(user.email);
+
+        if (siteConfig.restrictAccess && !isAdmin && !(siteConfig.allowedEmails || []).includes(user.email)) {
+          alert("הגישה לאתר סגורה כרגע לחברי הקבוצה המאושרים בלבד.");
           await signOut(auth);
           return;
         }
+
         currentUser = user;
         document.getElementById('login-screen').classList.add('hidden');
         document.getElementById('app-screen').classList.remove('hidden');
         document.getElementById('fab-btn').classList.remove('hidden');
-        document.getElementById('user-name-label').textContent = user.displayName;
+        if (isAdmin) document.getElementById('admin-btn').classList.remove('hidden');
         document.getElementById('user-avatar').src = user.photoURL || 'https://ui-avatars.com/api/?background=27272a&color=fff&name=' + encodeURIComponent(user.displayName);
+        
         listenToData();
       } else {
         document.getElementById('login-screen').classList.remove('hidden');
@@ -322,13 +400,28 @@
     });
 
     function listenToData() {
+      // האזנה להגדרות ניהול וקטגוריות
+      onSnapshot(doc(db, "settings", "siteConfig"), (snap) => {
+        if (snap.exists()) {
+          siteConfig = { ...siteConfig, ...snap.data() };
+          isAdmin = (siteConfig.admins || []).includes(currentUser.email);
+          document.getElementById('admin-btn').classList.toggle('hidden', !isAdmin);
+          renderEraControls();
+          renderAdminPanel();
+          renderMemories();
+        }
+      });
+
+      // האזנה לזיכרונות
       onSnapshot(collection(db, "memories"), (snap) => {
         allMemories = snap.docs
           .map(d => ({ id: d.id, ...d.data() }))
           .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
         renderMemories();
+        renderAdminPanel();
       });
 
+      // האזנה לאירועים + הפעלת התראות
       onSnapshot(collection(db, "events"), (snap) => {
         allEvents = snap.docs
           .map(d => ({ id: d.id, ...d.data() }))
@@ -342,6 +435,137 @@
           badge.classList.add('hidden');
         }
         renderEvents();
+        checkEventAlerts();
+      });
+    }
+
+    // ==================== מערכת התראות אירועים ====================
+    async function requestNotifications() {
+      if (!("Notification" in window)) {
+        alert("הדפדפן שלך לא תומך בהתראות קופצות.");
+        return;
+      }
+      const perm = await Notification.requestPermission();
+      if (perm === "granted") {
+        new Notification("החבורה — ההתראות פעילות! 🔔", {
+          body: "תקבל תזכורת אוטומטית כשמתקרב אירוע או מפגש של החבורה."
+        });
+        checkEventAlerts();
+      } else {
+        alert("יש לאשר התראות בהגדרות הדפדפן כדי לקבל תזכורות.");
+      }
+    }
+
+    document.getElementById('notif-btn-desktop').addEventListener('click', requestNotifications);
+    document.getElementById('notif-btn-mobile').addEventListener('click', requestNotifications);
+
+    function checkEventAlerts() {
+      const now = Date.now();
+      const in48Hours = 48 * 60 * 60 * 1000;
+      const urgent = allEvents.find(e => e.timestamp > now && (e.timestamp - now) <= in48Hours);
+
+      const banner = document.getElementById('urgent-event-banner');
+      if (urgent) {
+        const hoursLeft = Math.max(1, Math.round((urgent.timestamp - now) / (1000 * 60 * 60)));
+        document.getElementById('urgent-event-text').textContent = `בקרוב: ${urgent.title} (${urgent.location}) — בעוד כ-${hoursLeft} שעות!`;
+        banner.classList.remove('hidden');
+
+        if ("Notification" in window && Notification.permission === "granted" && !notifiedEventIds.has(urgent.id)) {
+          notifiedEventIds.add(urgent.id);
+          new Notification(`תזכורת אירוע: ${urgent.title}`, {
+            body: `בעוד כ-${hoursLeft} שעות • מיקום: ${urgent.location}`
+          });
+        }
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    document.getElementById('urgent-event-btn').addEventListener('click', () => {
+      switchTab('events');
+      document.getElementById('tab-events').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // ==================== ניהול (Admin) ====================
+    document.getElementById('admin-btn').addEventListener('click', () => {
+      renderAdminPanel();
+      document.getElementById('admin-modal').classList.remove('hidden');
+    });
+
+    function renderAdminPanel() {
+      const toggle = document.getElementById('admin-restrict-toggle');
+      if (!toggle) return;
+      toggle.checked = !!siteConfig.restrictAccess;
+
+      const emails = siteConfig.allowedEmails || [];
+      document.getElementById('admin-emails-list').innerHTML = emails.map(em => `
+        <span class="inline-flex items-center gap-1.5 bg-zinc-950 border border-white/10 text-zinc-300 text-[11px] px-2.5 py-1 rounded-lg">
+          ${em}
+          ${em !== currentUser?.email ? `<button type="button" data-email="${em}" class="remove-email-btn text-rose-400 font-bold">✕</button>` : '<span class="text-amber-400">(מנהל)</span>'}
+        </span>
+      `).join('');
+
+      const eras = siteConfig.eras || [];
+      document.getElementById('admin-eras-list').innerHTML = eras.map(era => `
+        <span class="inline-flex items-center gap-1.5 bg-zinc-950 border border-white/10 text-zinc-300 text-[11px] px-2.5 py-1 rounded-lg">
+          ${era}
+          <button type="button" data-era="${era}" class="remove-era-btn text-rose-400 font-bold">✕</button>
+        </span>
+      `).join('');
+
+      document.getElementById('admin-stats').textContent = `${allMemories.length} זיכרונות • ${allEvents.length} אירועים`;
+
+      document.querySelectorAll('.remove-email-btn').forEach(btn => {
+        btn.onclick = async () => {
+          await updateDoc(doc(db, "settings", "siteConfig"), { allowedEmails: arrayRemove(btn.dataset.email) });
+        };
+      });
+
+      document.querySelectorAll('.remove-era-btn').forEach(btn => {
+        btn.onclick = async () => {
+          await updateDoc(doc(db, "settings", "siteConfig"), { eras: arrayRemove(btn.dataset.era) });
+        };
+      });
+    }
+
+    document.getElementById('admin-restrict-toggle').addEventListener('change', async (e) => {
+      await updateDoc(doc(db, "settings", "siteConfig"), { restrictAccess: e.target.checked });
+    });
+
+    document.getElementById('admin-add-email-btn').addEventListener('click', async () => {
+      const inp = document.getElementById('admin-new-email');
+      const email = inp.value.trim().toLowerCase();
+      if (!email || !email.includes('@')) return;
+      await updateDoc(doc(db, "settings", "siteConfig"), { allowedEmails: arrayUnion(email) });
+      inp.value = "";
+    });
+
+    document.getElementById('admin-add-era-btn').addEventListener('click', async () => {
+      const inp = document.getElementById('admin-new-era');
+      const era = inp.value.trim();
+      if (!era) return;
+      await updateDoc(doc(db, "settings", "siteConfig"), { eras: arrayUnion(era) });
+      inp.value = "";
+    });
+
+    function renderEraControls() {
+      const eras = siteConfig.eras || ["התקופה הישנה", "חתונות ושמחות", "טיולים ולילות"];
+      const filterContainer = document.getElementById('era-filters');
+      filterContainer.innerHTML = [
+        `<button type="button" data-era="all" class="era-chip ${currentEraFilter === 'all' ? 'bg-amber-500/15 text-amber-300 border-amber-500/30 font-semibold' : 'bg-zinc-900 text-zinc-400 border-white/5 font-medium'} border text-xs px-3.5 py-1.5 rounded-full whitespace-nowrap transition">הכל</button>`,
+        ...eras.map(era => `
+          <button type="button" data-era="${era}" class="era-chip ${currentEraFilter === era ? 'bg-amber-500/15 text-amber-300 border-amber-500/30 font-semibold' : 'bg-zinc-900 text-zinc-400 border-white/5 font-medium'} border text-xs px-3.5 py-1.5 rounded-full whitespace-nowrap transition">${era}</button>
+        `)
+      ].join('');
+
+      document.getElementById('memory-era').innerHTML = eras.map(era => `<option value="${era}">${era}</option>`).join('');
+
+      document.querySelectorAll('.era-chip').forEach(btn => {
+        btn.onclick = () => {
+          currentEraFilter = btn.dataset.era;
+          renderEraControls();
+          renderMemories();
+        };
       });
     }
 
@@ -361,7 +585,10 @@
     }
 
     function openMemoryModal() {
-      pastedFile = null;
+      selectedFilesList = [];
+      document.getElementById('preview-grid').innerHTML = "";
+      document.getElementById('preview-grid').classList.add('hidden');
+      document.getElementById('upload-box').classList.remove('hidden');
       document.getElementById('memory-modal').classList.remove('hidden');
     }
 
@@ -375,6 +602,7 @@
     function closeModals() {
       document.getElementById('memory-modal').classList.add('hidden');
       document.getElementById('event-modal').classList.add('hidden');
+      document.getElementById('admin-modal').classList.add('hidden');
     }
 
     document.getElementById('btn-memories').addEventListener('click', () => switchTab('memories'));
@@ -398,7 +626,8 @@
       this.classList.add('hidden');
     });
 
-    // זיכרון אקראי
+    document.getElementById('search-memories').addEventListener('input', renderMemories);
+
     function showRandomMemory() {
       if (allMemories.length === 0) return alert("עדיין אין זיכרונות בארכיון");
       const rand = allMemories[Math.floor(Math.random() * allMemories.length)];
@@ -412,27 +641,6 @@
     }
     document.getElementById('random-mem-desktop').addEventListener('click', showRandomMemory);
     document.getElementById('random-mem-mobile').addEventListener('click', showRandomMemory);
-
-    // תמיכה בהדבקת תמונה מהמקלדת (Ctrl+V) במחשב
-    window.addEventListener('paste', (e) => {
-      if (document.getElementById('memory-modal').classList.contains('hidden')) return;
-      const items = e.clipboardData?.items;
-      if (!items) return;
-      for (const item of items) {
-        if (item.type.startsWith('image/')) {
-          pastedFile = item.getAsFile();
-          const reader = new FileReader();
-          reader.onload = (ev) => {
-            document.getElementById('upload-box').classList.add('hidden');
-            const img = document.getElementById('image-preview');
-            img.src = ev.target.result;
-            img.classList.remove('hidden');
-          };
-          reader.readAsDataURL(pastedFile);
-          break;
-        }
-      }
-    });
 
     // ==================== שמירת אירוע חדש ====================
     document.getElementById('save-event-btn').addEventListener('click', async () => {
@@ -479,7 +687,6 @@
       }
     });
 
-    // יצירת קישור ל-Google Calendar
     function buildGoogleCalendarUrl(ev) {
       const start = new Date(ev.timestamp);
       const end = new Date(ev.timestamp + 2 * 60 * 60 * 1000);
@@ -505,7 +712,7 @@
           <div class="glass-card rounded-3xl p-8 text-center">
             <div class="text-2xl mb-2 opacity-80">📅</div>
             <p class="text-sm font-semibold text-zinc-300">אין אירועים קרובים בלוח</p>
-            <p class="text-xs text-zinc-500 mt-1">לחץ על "+ אירוע חדש" כדי להוסיף מפגש או שמחה</p>
+            <p class="text-xs text-zinc-500 mt-1">לחץ על "+ אירוע" כדי להוסיף מפגש או שמחה</p>
           </div>`;
         listContainer.innerHTML = '';
         return;
@@ -519,17 +726,17 @@
       heroEventTimestamp = heroEvent.timestamp;
       const heroYes = heroEvent.yes || [];
       const isHeroYes = heroYes.includes(currentUser.displayName);
+      const canDeleteHero = isAdmin || heroEvent.creatorUid === currentUser.uid;
       const dateStr = new Date(heroEvent.timestamp).toLocaleString('he-IL', {
         weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit'
       });
-      const calUrl = buildGoogleCalendarUrl(heroEvent);
 
       heroContainer.innerHTML = `
         <div class="glass-card rounded-[2rem] p-5 relative overflow-hidden border border-amber-500/20">
           <div class="flex items-center justify-between mb-3">
             <span class="text-[11px] font-bold bg-amber-500/15 text-amber-300 px-3 py-1 rounded-full">${heroEvent.type || 'האירוע הקרוב'}</span>
             <div class="flex items-center gap-1.5">
-              <a href="${calUrl}" target="_blank" title="הוסף ליומן Google" 
+              <a href="${buildGoogleCalendarUrl(heroEvent)}" target="_blank" title="הוסף ליומן Google" 
                 class="text-xs text-zinc-300 hover:text-white bg-white/5 hover:bg-white/10 px-2.5 py-1.5 rounded-xl font-medium transition">
                 🗓️ יומן
               </a>
@@ -555,7 +762,7 @@
               class="rsvp-btn flex-1 py-2.5 rounded-xl text-xs font-extrabold transition ${isHeroYes ? 'bg-emerald-500 text-zinc-950' : 'gold-gradient text-zinc-950'}">
               ${isHeroYes ? '✓ אישרת הגעה' : 'אשר הגעה'}
             </button>
-            <button type="button" data-id="${heroEvent.id}" class="del-event-btn px-3 py-2.5 rounded-xl bg-white/5 text-zinc-500 hover:text-red-400 text-xs">מחק</button>
+            ${canDeleteHero ? `<button type="button" data-id="${heroEvent.id}" class="del-event-btn px-3 py-2.5 rounded-xl bg-white/5 text-zinc-500 hover:text-red-400 text-xs">מחק</button>` : ''}
           </div>
           <p class="text-[11px] text-zinc-400 mt-3 leading-relaxed">
             <span class="text-zinc-200 font-semibold">${heroYes.length} מגיעים:</span> ${heroYes.length > 0 ? heroYes.join(', ') : 'תהיה הראשון לאשר'}
@@ -566,6 +773,7 @@
       listContainer.innerHTML = otherEvents.map(ev => {
         const yes = ev.yes || [];
         const isYes = yes.includes(currentUser.displayName);
+        const canDel = isAdmin || ev.creatorUid === currentUser.uid;
         const dStr = new Date(ev.timestamp).toLocaleString('he-IL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
         return `
           <div class="glass-card rounded-2xl p-4 flex items-center justify-between gap-2">
@@ -580,7 +788,7 @@
                 class="rsvp-btn px-3 py-2 rounded-xl text-xs font-bold transition ${isYes ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'bg-white/10 text-white hover:bg-white/15'}">
                 ${isYes ? '✓' : 'מגיע'}
               </button>
-              <button type="button" data-id="${ev.id}" class="del-event-btn text-zinc-600 hover:text-red-400 text-xs px-1">✕</button>
+              ${canDel ? `<button type="button" data-id="${ev.id}" class="del-event-btn text-zinc-600 hover:text-red-400 text-xs px-1">✕</button>` : ''}
             </div>
           </div>
         `;
@@ -589,32 +797,25 @@
       bindDynamicEvents();
     }
 
-    // ==================== רינדור זיכרונות + תגובות ====================
-    document.querySelectorAll('.era-chip').forEach(btn => {
-      btn.addEventListener('click', () => {
-        currentEraFilter = btn.dataset.era;
-        document.querySelectorAll('.era-chip').forEach(b => {
-          const active = b.dataset.era === currentEraFilter;
-          b.className = active
-            ? "era-chip bg-amber-500/15 text-amber-300 border border-amber-500/30 text-xs font-semibold px-3.5 py-1.5 rounded-full whitespace-nowrap transition"
-            : "era-chip bg-zinc-900 text-zinc-400 border border-white/5 text-xs font-medium px-3.5 py-1.5 rounded-full whitespace-nowrap transition";
-        });
-        renderMemories();
-      });
-    });
-
+    // ==================== רינדור זיכרונות + מחיקת תגובות ====================
     function renderMemories() {
       const feed = document.getElementById('memories-feed');
-      const filtered = currentEraFilter === 'all' 
-        ? allMemories 
-        : allMemories.filter(m => m.era === currentEraFilter);
+      const searchQ = document.getElementById('search-memories').value.trim().toLowerCase();
+
+      const filtered = allMemories.filter(m => {
+        const matchEra = currentEraFilter === 'all' || m.era === currentEraFilter;
+        const matchSearch = !searchQ || 
+          (m.caption && m.caption.toLowerCase().includes(searchQ)) || 
+          (m.authorName && m.authorName.toLowerCase().includes(searchQ));
+        return matchEra && matchSearch;
+      });
 
       if (filtered.length === 0) {
         feed.innerHTML = `
           <div class="md:col-span-2 glass-card rounded-3xl p-10 text-center">
             <div class="text-3xl mb-3 opacity-80">🎞️</div>
-            <p class="text-sm font-semibold text-zinc-300">עדיין אין זיכרונות בקטגוריה הזו</p>
-            <p class="text-xs text-zinc-500 mt-1">לחץ על "+ העלה זיכרון" כדי להוסיף תמונה ראשונה</p>
+            <p class="text-sm font-semibold text-zinc-300">לא נמצאו זיכרונות להצגה</p>
+            <p class="text-xs text-zinc-500 mt-1">לחץ על "+ זיכרון" כדי להעלות תמונה חדשה</p>
           </div>`;
         return;
       }
@@ -623,7 +824,7 @@
         const likes = item.likes || [];
         const comments = item.comments || [];
         const likedByMe = likes.includes(currentUser.uid);
-        const isMine = item.authorUid === currentUser.uid;
+        const canDeletePost = isAdmin || item.authorUid === currentUser.uid;
 
         return `
           <article class="glass-card rounded-[1.75rem] overflow-hidden flex flex-col justify-between animate-fade-up">
@@ -639,7 +840,7 @@
                     </div>
                   </div>
                 </div>
-                ${isMine ? `<button type="button" data-id="${item.id}" class="del-mem-btn text-zinc-600 hover:text-red-400 text-xs px-2 py-1 transition">מחק</button>` : ''}
+                ${canDeletePost ? `<button type="button" data-id="${item.id}" class="del-mem-btn text-zinc-600 hover:text-red-400 text-xs px-2 py-1 transition">מחק</button>` : ''}
               </div>
 
               ${item.imageData ? `
@@ -652,15 +853,21 @@
             </div>
 
             <div class="p-4 space-y-3">
-              <!-- תגובות קיימות -->
+              <!-- תגובות עם אפשרות מחיקה -->
               ${comments.length > 0 ? `
-                <div class="bg-black/30 rounded-xl p-2.5 space-y-1.5 max-h-28 overflow-y-auto">
-                  ${comments.map(c => `
-                    <div class="text-xs leading-snug">
-                      <span class="font-bold text-zinc-300">${c.author}:</span>
-                      <span class="text-zinc-400">${c.text}</span>
-                    </div>
-                  `).join('')}
+                <div class="bg-black/30 rounded-xl p-2.5 space-y-1.5 max-h-32 overflow-y-auto">
+                  ${comments.map((c, idx) => {
+                    const canDelComment = isAdmin || c.uid === currentUser.uid;
+                    return `
+                      <div class="flex items-start justify-between gap-2 text-xs leading-snug group">
+                        <div>
+                          <span class="font-bold text-zinc-300">${c.author}:</span>
+                          <span class="text-zinc-400">${c.text}</span>
+                        </div>
+                        ${canDelComment ? `<button type="button" data-mem-id="${item.id}" data-idx="${idx}" class="del-comment-btn text-zinc-600 hover:text-rose-400 text-[11px] shrink-0 px-1" title="מחק תגובה">✕</button>` : ''}
+                      </div>
+                    `;
+                  }).join('')}
                 </div>
               ` : ''}
 
@@ -729,11 +936,23 @@
           inp.value = "";
           await updateDoc(doc(db, "memories", id), {
             comments: arrayUnion({
+              uid: currentUser.uid,
               author: currentUser.displayName.split(' ')[0],
               text,
               at: Date.now()
             })
           });
+        };
+      });
+
+      document.querySelectorAll('.del-comment-btn').forEach(btn => {
+        btn.onclick = async () => {
+          const memId = btn.dataset.memId;
+          const idx = parseInt(btn.dataset.idx, 10);
+          const mem = allMemories.find(m => m.id === memId);
+          if (!mem || !mem.comments) return;
+          const updatedComments = mem.comments.filter((_, i) => i !== idx);
+          await updateDoc(doc(db, "memories", memId), { comments: updatedComments });
         };
       });
 
@@ -762,7 +981,43 @@
       });
     }
 
-    // ==================== העלאת תמונה וזיכרון ====================
+    // ==================== העלאת תמונות (בודדת / מרובה / Ctrl+V) ====================
+    function showFilesPreview(files) {
+      selectedFilesList = Array.from(files);
+      if (selectedFilesList.length === 0) return;
+
+      document.getElementById('upload-box').classList.add('hidden');
+      const grid = document.getElementById('preview-grid');
+      grid.classList.remove('hidden');
+      grid.innerHTML = "";
+
+      selectedFilesList.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = document.createElement('img');
+          img.src = ev.target.result;
+          img.className = "w-full h-24 object-cover rounded-xl border border-white/10";
+          grid.appendChild(img);
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById('memory-file').addEventListener('change', (e) => {
+      showFilesPreview(e.target.files);
+    });
+
+    window.addEventListener('paste', (e) => {
+      if (document.getElementById('memory-modal').classList.contains('hidden')) return;
+      const items = e.clipboardData?.items;
+      if (!items) return;
+      const pasted = [];
+      for (const item of items) {
+        if (item.type.startsWith('image/')) pasted.push(item.getAsFile());
+      }
+      if (pasted.length > 0) showFilesPreview(pasted);
+    });
+
     function compressImage(file) {
       return new Promise((resolve) => {
         const reader = new FileReader();
@@ -770,7 +1025,7 @@
           const img = new Image();
           img.onload = () => {
             const canvas = document.createElement('canvas');
-            const maxDim = 1000;
+            const maxDim = 960;
             let w = img.width, h = img.height;
             if (w > maxDim || h > maxDim) {
               if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
@@ -779,7 +1034,7 @@
             canvas.width = w;
             canvas.height = h;
             canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-            resolve(canvas.toDataURL('image/jpeg', 0.78));
+            resolve(canvas.toDataURL('image/jpeg', 0.75));
           };
           img.src = e.target.result;
         };
@@ -787,50 +1042,52 @@
       });
     }
 
-    document.getElementById('memory-file').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      pastedFile = null;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        document.getElementById('upload-box').classList.add('hidden');
-        const img = document.getElementById('image-preview');
-        img.src = ev.target.result;
-        img.classList.remove('hidden');
-      };
-      reader.readAsDataURL(file);
-    });
-
     document.getElementById('upload-memory-btn').addEventListener('click', async () => {
       const caption = document.getElementById('memory-caption').value.trim();
       const era = document.getElementById('memory-era').value;
-      const file = pastedFile || document.getElementById('memory-file').files[0];
 
-      if (!caption && !file) return alert("בחר תמונה, הדבק צילום מסך או כתוב סיפור קצר");
+      if (!caption && selectedFilesList.length === 0) {
+        return alert("בחר תמונה, הדבק צילום מסך או כתוב סיפור קצר");
+      }
 
       const btn = document.getElementById('upload-memory-btn');
       btn.disabled = true;
-      btn.textContent = "מעלה לארכיון...";
 
       try {
-        const imageData = file ? await compressImage(file) : "";
-        await addDoc(collection(db, "memories"), {
-          authorUid: currentUser.uid,
-          authorName: currentUser.displayName,
-          authorPhoto: currentUser.photoURL,
-          era,
-          caption,
-          imageData,
-          likes: [],
-          comments: [],
-          createdAt: Date.now()
-        });
+        if (selectedFilesList.length === 0) {
+          btn.textContent = "מפרסם...";
+          await addDoc(collection(db, "memories"), {
+            authorUid: currentUser.uid,
+            authorName: currentUser.displayName,
+            authorPhoto: currentUser.photoURL,
+            era,
+            caption,
+            imageData: "",
+            likes: [],
+            comments: [],
+            createdAt: Date.now()
+          });
+        } else {
+          for (let i = 0; i < selectedFilesList.length; i++) {
+            btn.textContent = `מעלה תמונה ${i + 1} מתוך ${selectedFilesList.length}...`;
+            const imageData = await compressImage(selectedFilesList[i]);
+            await addDoc(collection(db, "memories"), {
+              authorUid: currentUser.uid,
+              authorName: currentUser.displayName,
+              authorPhoto: currentUser.photoURL,
+              era,
+              caption: i === 0 ? caption : "",
+              imageData,
+              likes: [],
+              comments: [],
+              createdAt: Date.now() + i
+            });
+          }
+        }
 
         document.getElementById('memory-caption').value = "";
         document.getElementById('memory-file').value = "";
-        pastedFile = null;
-        document.getElementById('image-preview').classList.add('hidden');
-        document.getElementById('upload-box').classList.remove('hidden');
+        selectedFilesList = [];
         closeModals();
       } catch (e) {
         alert("שגיאה בהעלאה: " + e.message);
