@@ -101,8 +101,8 @@
     <div class="absolute top-[40%] left-[-12%] w-[28rem] h-[28rem] rounded-full bg-indigo-500/[0.05] blur-[130px]"></div>
   </div>
 
-  <!-- Toast הודעה צפה נקייה במקום alert -->
-  <div id="toast-banner" class="hidden fixed bottom-24 lg:bottom-8 left-1/2 -translate-x-1/2 z-50 bg-zinc-900/95 border border-amber-400/40 text-amber-100 text-xs font-bold px-4 py-2.5 rounded-full shadow-2xl backdrop-blur-md animate-fade-up"></div>
+  <!-- Toast הודעה צפה נקייה -->
+  <div id="toast-banner" class="hidden fixed bottom-24 lg:bottom-8 left-1/2 -translate-x-1/2 z-50 bg-zinc-900/95 border border-amber-400/40 text-amber-100 text-xs font-bold px-4 py-2.5 rounded-full shadow-2xl backdrop-blur-md animate-fade-up whitespace-nowrap"></div>
 
   <!-- ==================== מסך כניסה ==================== -->
   <div id="login-screen" class="min-h-screen flex items-center justify-center p-6 relative z-10">
@@ -119,7 +119,7 @@
         <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" class="w-5 h-5" alt="Google">
         <span>כניסה לחברי הקבוצה</span>
       </button>
-      <p id="login-error" class="text-rose-400 text-xs mt-4 hidden"></p>
+      <p id="login-error" class="text-rose-400 text-xs mt-4 hidden leading-relaxed"></p>
     </div>
   </div>
 
@@ -167,7 +167,7 @@
         </button>
       </div>
 
-      <!-- פרופיל וניהול (ניהול מופיע אך ורק למנהלים) -->
+      <!-- פרופיל וניהול -->
       <div class="flex items-center gap-2 sm:gap-3">
         <button type="button" id="notif-btn-mobile" class="hidden lg:hidden bg-white/[0.05] border border-white/10 text-zinc-300 w-9 h-9 rounded-xl flex items-center justify-center text-xs" title="הפעל התראות">
           🔔
@@ -252,7 +252,7 @@
   </button>
 
   <!-- ==================== מודל העלאת זיכרון חדש ==================== -->
-  <div id="memory-modal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-end sm:items-center justify-center p-4">
+  <div id="memory-modal" class="modal-backdrop hidden fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-end sm:items-center justify-center p-4">
     <div class="luxury-card w-full max-w-md rounded-[2rem] p-6 space-y-4 animate-fade-up">
       <div class="flex items-center justify-between border-b border-white/[0.07] pb-3">
         <div>
@@ -290,7 +290,7 @@
   </div>
 
   <!-- ==================== מודל יצירת אירוע חדש ==================== -->
-  <div id="event-modal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-end sm:items-center justify-center p-4">
+  <div id="event-modal" class="modal-backdrop hidden fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-end sm:items-center justify-center p-4">
     <div class="luxury-card w-full max-w-md rounded-[2rem] p-6 space-y-4 animate-fade-up">
       <div class="flex items-center justify-between border-b border-white/[0.07] pb-3">
         <div>
@@ -345,7 +345,7 @@
   </div>
 
   <!-- ==================== מודל טרמפים לאירוע ==================== -->
-  <div id="rides-modal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-end sm:items-center justify-center p-4">
+  <div id="rides-modal" class="modal-backdrop hidden fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-end sm:items-center justify-center p-4">
     <div class="luxury-card w-full max-w-md rounded-[2rem] p-6 space-y-4 max-h-[88vh] overflow-y-auto animate-fade-up">
       <div class="flex items-center justify-between border-b border-white/[0.07] pb-3">
         <div>
@@ -384,7 +384,7 @@
   </div>
 
   <!-- ==================== מודל הוספת יום הולדת (לכולם) ==================== -->
-  <div id="bday-modal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-end sm:items-center justify-center p-4">
+  <div id="bday-modal" class="modal-backdrop hidden fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-end sm:items-center justify-center p-4">
     <div class="luxury-card w-full max-w-md rounded-[2rem] p-6 space-y-4 animate-fade-up">
       <div class="flex items-center justify-between border-b border-white/[0.07] pb-3">
         <div>
@@ -426,7 +426,7 @@
   </div>
 
   <!-- ==================== מודל ניהול (למנהלים בלבד) ==================== -->
-  <div id="admin-modal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-end sm:items-center justify-center p-4">
+  <div id="admin-modal" class="modal-backdrop hidden fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-end sm:items-center justify-center p-4">
     <div class="luxury-card w-full max-w-lg rounded-[2rem] p-6 space-y-5 max-h-[88vh] overflow-y-auto animate-fade-up">
       <div class="flex items-center justify-between border-b border-white/[0.07] pb-3">
         <div>
@@ -501,7 +501,7 @@
   <!-- ==================== Firebase SDK & Logic ==================== -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getAuth, signInWithPopup, signInWithRedirect, getRedirectResult, GoogleAuthProvider, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import { getFirestore, doc, getDoc, setDoc, collection, onSnapshot, addDoc, updateDoc, deleteDoc, arrayUnion, arrayRemove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -538,8 +538,19 @@
     let activeRidesEventId = null;
     let activeLightboxItem = null;
     let notifiedEventIds = new Set();
+    let unsubscribers = [];
 
-    // הודעת Toast אלגנטית במקום alert
+    // הגנת HTML מפני תווים מיוחדים (<, >, &)
+    function escapeHtml(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
     function showToast(msg) {
       const el = document.getElementById('toast-banner');
       el.textContent = msg;
@@ -573,18 +584,34 @@
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
-    // ==================== התחברות והגדרות ====================
+    // ==================== התחברות עם Fallback לדפדפן פנימי ====================
+    getRedirectResult(auth).catch(() => {});
+
     document.getElementById('google-login-btn').addEventListener('click', async () => {
+      const errEl = document.getElementById('login-error');
+      errEl.classList.add('hidden');
       try {
         await signInWithPopup(auth, provider);
       } catch (err) {
-        const errEl = document.getElementById('login-error');
-        errEl.textContent = "שגיאה בהתחברות (" + err.code + ")";
-        errEl.classList.remove('hidden');
+        if (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment' || err.code === 'auth/cancelled-popup-request') {
+          try {
+            await signInWithRedirect(auth, provider);
+          } catch (redirErr) {
+            errEl.textContent = "אם פתחת מתוך אפליקציית צ'אט, לחץ על 3 הנקודות למעלה ובחר 'פתח בדפדפן' (Chrome/Safari).";
+            errEl.classList.remove('hidden');
+          }
+        } else {
+          errEl.textContent = "שגיאה בהתחברות (" + err.code + ")";
+          errEl.classList.remove('hidden');
+        }
       }
     });
 
-    document.getElementById('logout-btn').addEventListener('click', () => signOut(auth));
+    document.getElementById('logout-btn').addEventListener('click', () => {
+      unsubscribers.forEach(unsub => unsub());
+      unsubscribers = [];
+      signOut(auth);
+    });
 
     function updateNotificationButtonsVisibility() {
       const supported = ("Notification" in window) && Notification.permission !== "granted";
@@ -618,7 +645,7 @@
         document.getElementById('app-screen').classList.remove('hidden');
         document.getElementById('fab-btn').classList.remove('hidden');
         document.getElementById('admin-btn').classList.toggle('hidden', !isAdmin);
-        document.getElementById('user-avatar').src = user.photoURL || 'https://ui-avatars.com/api/?background=27272a&color=fff&name=' + encodeURIComponent(user.displayName);
+        document.getElementById('user-avatar').src = user.photoURL || 'https://ui-avatars.com/api/?background=27272a&color=fff&name=' + encodeURIComponent(user.displayName || 'חבר');
         updateNotificationButtonsVisibility();
         
         listenToData();
@@ -630,7 +657,10 @@
     });
 
     function listenToData() {
-      onSnapshot(doc(db, "settings", "siteConfig"), (snap) => {
+      unsubscribers.forEach(unsub => unsub());
+      unsubscribers = [];
+
+      const u1 = onSnapshot(doc(db, "settings", "siteConfig"), (snap) => {
         if (snap.exists()) {
           siteConfig = { ...siteConfig, ...snap.data() };
           isAdmin = (siteConfig.admins || []).includes(currentUser.email);
@@ -642,7 +672,7 @@
         }
       });
 
-      onSnapshot(collection(db, "memories"), (snap) => {
+      const u2 = onSnapshot(collection(db, "memories"), (snap) => {
         allMemories = snap.docs
           .map(d => ({ id: d.id, ...d.data() }))
           .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
@@ -650,7 +680,7 @@
         if (isAdmin) renderAdminPanel();
       });
 
-      onSnapshot(collection(db, "events"), (snap) => {
+      const u3 = onSnapshot(collection(db, "events"), (snap) => {
         const cutoff = Date.now() - 24 * 60 * 60 * 1000;
         allEvents = snap.docs
           .map(d => ({ id: d.id, ...d.data() }))
@@ -668,6 +698,8 @@
         if (activeRidesEventId) renderRidesModal();
         checkEventAlerts();
       });
+
+      unsubscribers = [u1, u2, u3];
     }
 
     // ==================== ימי הולדת וימי נישואין ====================
@@ -694,16 +726,18 @@
       listEl.innerHTML = upcoming.map(c => {
         const badgeText = c.daysLeft === 0 ? "היום! 🎉" : c.daysLeft === 1 ? "מחר!" : `בעוד ${c.daysLeft} ימים`;
         const badgeClass = c.daysLeft === 0 ? "bg-amber-400 text-zinc-950 font-extrabold shadow-sm" : "bg-white/[0.06] text-zinc-300";
+        const safeName = escapeHtml(c.name);
+        const safeType = escapeHtml(c.type);
         return `
           <div class="flex items-center justify-between gap-2 bg-white/[0.025] hover:bg-white/[0.05] rounded-2xl p-3 border border-white/[0.06] transition">
             <div class="min-w-0">
-              <div class="text-xs font-bold text-zinc-100 truncate">${c.type} — ${c.name}</div>
+              <div class="text-xs font-bold text-zinc-100 truncate">${safeType} — ${safeName}</div>
               <div class="text-[11px] text-zinc-500 mt-0.5 flex items-center gap-1.5">
                 <span>${c.day}/${c.month}</span>
                 <span class="px-2 py-0.5 rounded-md text-[10px] ${badgeClass}">${badgeText}</span>
               </div>
             </div>
-            <button type="button" data-copy="🎉 מזל טוב ענק ל-${c.name} לרגל ${c.type.replace(/^[^\s]+\s/, '')}!" 
+            <button type="button" data-copy="🎉 מזל טוב ענק ל-${safeName} לרגל ${safeType.replace(/^[^\s]+\s/, '')}!" 
               class="copy-share-btn shrink-0 text-[11px] bg-white/[0.06] hover:bg-amber-500/20 hover:text-amber-300 text-zinc-200 px-3 py-1.5 rounded-xl font-semibold transition">
               העתק ברכה
             </button>
@@ -763,8 +797,8 @@
           <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-4 space-y-2.5">
             <div class="flex items-start justify-between gap-2">
               <div>
-                <div class="text-xs font-extrabold text-white">🚘 הרכב של ${r.driverName}</div>
-                <div class="text-[11px] text-amber-400 mt-0.5">יוצא מ: ${r.origin} ${r.time ? `• שעה ${r.time}` : ''}</div>
+                <div class="text-xs font-extrabold text-white">🚘 הרכב של ${escapeHtml(r.driverName)}</div>
+                <div class="text-[11px] text-amber-400 mt-0.5">יוצא מ: ${escapeHtml(r.origin)} ${r.time ? `• שעה ${escapeHtml(r.time)}` : ''}</div>
               </div>
               <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg ${seatsLeft > 0 ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/20' : 'bg-zinc-800 text-zinc-500'}">
                 ${seatsLeft > 0 ? `${seatsLeft} מקומות פנויים` : 'הרכב מלא'}
@@ -772,7 +806,7 @@
             </div>
 
             <div class="text-[11px] text-zinc-400">
-              נוסעים ברכב: <span class="text-zinc-200 font-medium">${passengers.length > 0 ? passengers.join(', ') : 'עדיין אין'}</span>
+              נוסעים ברכב: <span class="text-zinc-200 font-medium">${passengers.length > 0 ? escapeHtml(passengers.join(', ')) : 'עדיין אין'}</span>
             </div>
 
             <div class="flex items-center justify-between pt-1">
@@ -893,7 +927,6 @@
       if (!toggle) return;
       toggle.checked = !!siteConfig.restrictAccess;
 
-      // חישוב נפח אחסון בשימוש
       const totalBytes = allMemories.reduce((sum, m) => sum + (m.imageData ? m.imageData.length : 0) + (m.caption ? m.caption.length : 0), 0);
       const usedMB = (totalBytes / (1024 * 1024)).toFixed(2);
       const pct = Math.min(100, Math.max(1, Math.round((totalBytes / (1024 * 1024 * 1024)) * 100)));
@@ -903,7 +936,7 @@
       const bdays = siteConfig.celebrations || [];
       document.getElementById('admin-bdays-list').innerHTML = bdays.map((b, idx) => `
         <span class="inline-flex items-center gap-1.5 bg-zinc-950 border border-white/10 text-zinc-300 text-[11px] px-2.5 py-1 rounded-lg">
-          ${b.name} (${b.day}/${b.month})
+          ${escapeHtml(b.name)} (${b.day}/${b.month})
           <button type="button" data-idx="${idx}" class="remove-bday-btn text-rose-400 font-bold">✕</button>
         </span>
       `).join('');
@@ -911,16 +944,16 @@
       const emails = siteConfig.allowedEmails || [];
       document.getElementById('admin-emails-list').innerHTML = emails.map(em => `
         <span class="inline-flex items-center gap-1.5 bg-zinc-950 border border-white/10 text-zinc-300 text-[11px] px-2.5 py-1 rounded-lg">
-          ${em}
-          ${em !== currentUser?.email ? `<button type="button" data-email="${em}" class="remove-email-btn text-rose-400 font-bold">✕</button>` : '<span class="text-amber-400">(מנהל)</span>'}
+          ${escapeHtml(em)}
+          ${em !== currentUser?.email ? `<button type="button" data-email="${escapeHtml(em)}" class="remove-email-btn text-rose-400 font-bold">✕</button>` : '<span class="text-amber-400">(מנהל)</span>'}
         </span>
       `).join('');
 
       const eras = siteConfig.eras || [];
       document.getElementById('admin-eras-list').innerHTML = eras.map(era => `
         <span class="inline-flex items-center gap-1.5 bg-zinc-950 border border-white/10 text-zinc-300 text-[11px] px-2.5 py-1 rounded-lg">
-          ${era}
-          <button type="button" data-era="${era}" class="remove-era-btn text-rose-400 font-bold">✕</button>
+          ${escapeHtml(era)}
+          <button type="button" data-era="${escapeHtml(era)}" class="remove-era-btn text-rose-400 font-bold">✕</button>
         </span>
       `).join('');
 
@@ -972,11 +1005,11 @@
       filterContainer.innerHTML = [
         `<button type="button" data-era="all" class="era-chip ${currentEraFilter === 'all' ? 'bg-amber-400/15 text-amber-300 border-amber-400/40 font-bold shadow-sm' : 'bg-white/[0.04] text-zinc-400 border-white/10 font-medium hover:text-zinc-200'} border text-xs px-4 py-2 rounded-full whitespace-nowrap transition">הכל</button>`,
         ...eras.map(era => `
-          <button type="button" data-era="${era}" class="era-chip ${currentEraFilter === era ? 'bg-amber-400/15 text-amber-300 border-amber-400/40 font-bold shadow-sm' : 'bg-white/[0.04] text-zinc-400 border-white/10 font-medium hover:text-zinc-200'} border text-xs px-4 py-2 rounded-full whitespace-nowrap transition">${era}</button>
+          <button type="button" data-era="${escapeHtml(era)}" class="era-chip ${currentEraFilter === era ? 'bg-amber-400/15 text-amber-300 border-amber-400/40 font-bold shadow-sm' : 'bg-white/[0.04] text-zinc-400 border-white/10 font-medium hover:text-zinc-200'} border text-xs px-4 py-2 rounded-full whitespace-nowrap transition">${escapeHtml(era)}</button>
         `)
       ].join('');
 
-      document.getElementById('memory-era').innerHTML = eras.map(era => `<option value="${era}">${era}</option>`).join('');
+      document.getElementById('memory-era').innerHTML = eras.map(era => `<option value="${escapeHtml(era)}">${escapeHtml(era)}</option>`).join('');
 
       document.querySelectorAll('.era-chip').forEach(btn => {
         btn.onclick = () => {
@@ -1025,6 +1058,20 @@
       document.getElementById('rides-modal').classList.add('hidden');
       document.getElementById('bday-modal').classList.add('hidden');
     }
+
+    // סגירת מודלים בלחיצה על הרקע או מקש Escape
+    document.querySelectorAll('.modal-backdrop').forEach(modal => {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModals();
+      });
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeModals();
+        document.getElementById('lightbox').classList.add('hidden');
+      }
+    });
 
     document.getElementById('btn-memories').addEventListener('click', () => switchTab('memories'));
     document.getElementById('btn-events').addEventListener('click', () => switchTab('events'));
@@ -1173,24 +1220,24 @@
       heroContainer.innerHTML = `
         <div class="hero-vip-card rounded-[2rem] p-6 relative overflow-hidden">
           <div class="flex items-center justify-between mb-4">
-            <span class="text-[11px] font-extrabold bg-amber-400/15 text-amber-300 border border-amber-400/25 px-3 py-1 rounded-full">${heroEvent.type || 'האירוע הקרוב'}</span>
+            <span class="text-[11px] font-extrabold bg-amber-400/15 text-amber-300 border border-amber-400/25 px-3 py-1 rounded-full">${escapeHtml(heroEvent.type || 'האירוע הקרוב')}</span>
             <div class="flex items-center gap-1.5">
               <a href="${buildGoogleCalendarUrl(heroEvent)}" target="_blank" title="הוסף ליומן Google" 
                 class="text-xs text-zinc-200 hover:text-white bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 px-2.5 py-1.5 rounded-xl font-semibold transition">
                 🗓️ יומן
               </a>
-              <button type="button" data-copy="📅 *${heroEvent.title}* (${heroEvent.location}) - כנסו לאתר החבורה לאשר הגעה ולתאם טרמפים!" 
+              <button type="button" data-copy="📅 *${escapeHtml(heroEvent.title)}* (${escapeHtml(heroEvent.location)}) - כנסו לאתר החבורה לאשר הגעה ולתאם טרמפים!" 
                 class="copy-share-btn text-xs text-zinc-200 hover:text-white bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 px-2.5 py-1.5 rounded-xl font-semibold transition">
                 העתק קישור
               </button>
             </div>
           </div>
 
-          <h2 class="font-editorial text-2xl font-black tracking-tight text-white mb-1.5 leading-snug">${heroEvent.title}</h2>
+          <h2 class="font-editorial text-2xl font-black tracking-tight text-white mb-1.5 leading-snug">${escapeHtml(heroEvent.title)}</h2>
           <p class="text-xs text-zinc-300/90 mb-5 flex items-center gap-1.5">
             <span>🗓️ ${dateStr}</span>
             <span class="text-zinc-600">•</span>
-            <span>📍 ${heroEvent.location}</span>
+            <span>📍 ${escapeHtml(heroEvent.location)}</span>
           </p>
 
           <div class="grid grid-cols-4 gap-2 bg-black/50 border border-white/[0.07] rounded-2xl p-3.5 text-center mb-5 shadow-inner tabular-nums">
@@ -1213,7 +1260,7 @@
           </div>
           
           <div class="mt-4 pt-3 border-t border-white/[0.06] text-[11px] text-zinc-400 leading-relaxed">
-            <span class="text-zinc-200 font-bold">${heroYes.length} מגיעים:</span> ${heroYes.length > 0 ? heroYes.join(', ') : 'תהיה הראשון לאשר'}
+            <span class="text-zinc-200 font-bold">${heroYes.length} מגיעים:</span> ${heroYes.length > 0 ? escapeHtml(heroYes.join(', ')) : 'תהיה הראשון לאשר'}
           </div>
         </div>
       `;
@@ -1227,11 +1274,15 @@
         return `
           <div class="luxury-card rounded-2xl p-4 flex items-center justify-between gap-2.5">
             <div class="min-w-0">
-              <div class="text-[11px] text-amber-400 font-bold truncate">${ev.type} • ${dStr}</div>
-              <div class="font-extrabold text-sm text-white mt-0.5 truncate">${ev.title}</div>
-              <div class="text-[11px] text-zinc-400 mt-0.5 truncate">📍 ${ev.location} • ${yes.length} מגיעים</div>
+              <div class="text-[11px] text-amber-400 font-bold truncate">${escapeHtml(ev.type)} • ${dStr}</div>
+              <div class="font-extrabold text-sm text-white mt-0.5 truncate">${escapeHtml(ev.title)}</div>
+              <div class="text-[11px] text-zinc-400 mt-0.5 truncate">📍 ${escapeHtml(ev.location)} • ${yes.length} מגיעים</div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
+              <a href="${buildGoogleCalendarUrl(ev)}" target="_blank" title="הוסף ליומן Google" 
+                class="px-2.5 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-zinc-200 text-xs font-bold transition">
+                🗓️
+              </a>
               <button type="button" data-id="${ev.id}" class="open-rides-btn px-2.5 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-zinc-200 text-xs font-bold transition" title="טרמפים">
                 🚗 ${ridesCnt > 0 ? ridesCnt : ''}
               </button>
@@ -1284,10 +1335,10 @@
                 <div class="flex items-center gap-3">
                   <img src="${item.authorPhoto}" class="w-9 h-9 rounded-full object-cover ring-2 ring-white/10">
                   <div>
-                    <div class="text-xs font-extrabold text-white">${item.authorName}</div>
+                    <div class="text-xs font-extrabold text-white">${escapeHtml(item.authorName)}</div>
                     <div class="flex items-center gap-1.5 text-[11px] text-zinc-500 mt-0.5">
                       <span>${new Date(item.createdAt).toLocaleDateString('he-IL')}</span>
-                      ${item.era ? `<span>•</span><span class="text-amber-400/90 font-medium">${item.era}</span>` : ''}
+                      ${item.era ? `<span>•</span><span class="text-amber-400/90 font-medium">${escapeHtml(item.era)}</span>` : ''}
                     </div>
                   </div>
                 </div>
@@ -1303,7 +1354,7 @@
                 </div>
               ` : ''}
 
-              ${item.caption ? `<p class="px-4 pt-4 text-sm text-zinc-100 leading-relaxed font-normal">${item.caption}</p>` : ''}
+              ${item.caption ? `<p class="px-4 pt-4 text-sm text-zinc-100 leading-relaxed font-normal">${escapeHtml(item.caption)}</p>` : ''}
             </div>
 
             <div class="p-4 space-y-3">
@@ -1314,8 +1365,8 @@
                     return `
                       <div class="flex items-start justify-between gap-2 text-xs leading-snug">
                         <div>
-                          <span class="font-bold text-zinc-200">${c.author}:</span>
-                          <span class="text-zinc-400">${c.text}</span>
+                          <span class="font-bold text-zinc-200">${escapeHtml(c.author)}:</span>
+                          <span class="text-zinc-400">${escapeHtml(c.text)}</span>
                         </div>
                         ${canDelComment ? `<button type="button" data-mem-id="${item.id}" data-idx="${idx}" class="del-comment-btn text-zinc-600 hover:text-rose-400 text-[11px] shrink-0 px-1 transition" title="מחק תגובה">✕</button>` : ''}
                       </div>
@@ -1347,7 +1398,7 @@
                       <span>הורד</span>
                     </button>
                   ` : ''}
-                  <button type="button" data-copy="תראו את הזיכרון ש-${item.authorName} העלה לאתר החבורה: ${item.caption || ''}" 
+                  <button type="button" data-copy="תראו את הזיכרון ש-${escapeHtml(item.authorName)} העלה לאתר החבורה: ${escapeHtml(item.caption || '')}" 
                     class="copy-share-btn text-xs font-semibold text-zinc-400 hover:text-amber-300 flex items-center gap-1 px-2.5 py-1.5 rounded-xl hover:bg-white/[0.06] transition">
                     <span>העתק קישור</span>
                   </button>
@@ -1370,7 +1421,7 @@
       await updateDoc(doc(db, "memories", memId), {
         comments: arrayUnion({
           uid: currentUser.uid,
-          author: currentUser.displayName.split(' ')[0],
+          author: (currentUser.displayName || "חבר").split(' ')[0],
           text,
           at: Date.now()
         })
