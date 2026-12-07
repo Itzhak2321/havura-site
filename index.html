@@ -3,124 +3,226 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#09090b" />
+  <meta name="theme-color" content="#070709" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>החבורה — זיכרונות ואירועים</title>
+  <title>החבורה — הארכיון הפרטי</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@700;900&family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --bg-base: #070709;
+      --gold-primary: #f59e0b;
+      --gold-light: #fcd34d;
+    }
+
     body {
       font-family: 'Heebo', sans-serif;
-      background-color: #09090b;
-      color: #fafafa;
+      background-color: var(--bg-base);
+      color: #f4f4f5;
       -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
     }
-    .glass {
-      background: rgba(24, 24, 27, 0.82);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+
+    .font-editorial {
+      font-family: 'Frank Ruhl Libre', serif;
+    }
+
+    /* טקסטורת רעש עדינה לעומק פרימיום */
+    .noise-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.028;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* זכוכית יוקרתית עם השתקפות עליונה */
+    .glass-nav {
+      background: rgba(14, 14, 18, 0.78);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
       border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.8), inset 0 1px 0 0 rgba(255, 255, 255, 0.09);
     }
-    .glass-card {
-      background: linear-gradient(145deg, rgba(28, 28, 32, 0.94), rgba(18, 18, 21, 0.98));
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.75);
+
+    .luxury-card {
+      background: linear-gradient(165deg, rgba(26, 26, 32, 0.88) 0%, rgba(13, 13, 17, 0.96) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.075);
+      box-shadow:
+        0 24px 48px -18px rgba(0, 0, 0, 0.85),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
     }
-    .gold-gradient {
-      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+
+    @media (hover: hover) {
+      .luxury-card:hover {
+        transform: translateY(-3px);
+        border-color: rgba(245, 158, 11, 0.25);
+        box-shadow:
+          0 30px 60px -18px rgba(0, 0, 0, 0.9),
+          0 0 28px -8px rgba(245, 158, 11, 0.12),
+          inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+      }
     }
+
+    .hero-vip-card {
+      background:
+        radial-gradient(circle at top left, rgba(245, 158, 11, 0.14), transparent 55%),
+        linear-gradient(165deg, rgba(28, 26, 24, 0.95) 0%, rgba(12, 12, 15, 0.98) 100%);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      box-shadow:
+        0 25px 50px -15px rgba(0, 0, 0, 0.9),
+        0 0 35px -10px rgba(245, 158, 11, 0.16),
+        inset 0 1px 0 0 rgba(252, 211, 77, 0.22);
+    }
+
+    .gold-btn {
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%);
+      box-shadow: 0 8px 20px -6px rgba(245, 158, 11, 0.45), inset 0 1px 0 0 rgba(255, 255, 255, 0.35);
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .gold-btn:hover {
+      filter: brightness(1.07);
+      box-shadow: 0 12px 24px -6px rgba(245, 158, 11, 0.55), inset 0 1px 0 0 rgba(255, 255, 255, 0.45);
+    }
+    .gold-btn:active {
+      transform: scale(0.97);
+    }
+
+    .gold-text-shimmer {
+      background: linear-gradient(to left, #fde68a, #f59e0b, #fcd34d);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* גלילה מעוצבת */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.12); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(245, 158, 11, 0.4); }
+
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
-    .animate-fade-up { animation: fadeUp 0.25s ease-out forwards; }
+    .animate-fade-up { animation: fadeUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    @keyframes pulseSlow {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 0.7; transform: scale(1.05); }
+    }
+    .ambient-glow { animation: pulseSlow 8s ease-in-out infinite; }
   </style>
 </head>
-<body class="min-h-screen pb-24 lg:pb-12 selection:bg-amber-500/30 selection:text-amber-200">
+<body class="min-h-screen pb-28 lg:pb-14 selection:bg-amber-500/30 selection:text-amber-200 relative">
 
-  <!-- מסך כניסה -->
-  <div id="login-screen" class="min-h-screen flex items-center justify-center p-6 relative overflow-hidden">
-    <div class="absolute w-96 h-96 bg-amber-500/10 rounded-full blur-3xl -top-10 -right-10 pointer-events-none"></div>
-    <div class="absolute w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl bottom-0 -left-10 pointer-events-none"></div>
+  <div class="noise-overlay"></div>
 
-    <div class="glass-card max-w-sm w-full rounded-[2rem] p-9 text-center relative z-10">
-      <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-amber-500/20 to-amber-300/5 border border-amber-500/20 flex items-center justify-center mx-auto mb-6 text-2xl">
-        ✦
+  <!-- הילות תאורה ברקע -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <div class="ambient-glow absolute -top-32 right-[-10%] w-[32rem] h-[32rem] rounded-full bg-amber-500/[0.07] blur-[120px]"></div>
+    <div class="ambient-glow absolute top-[40%] left-[-12%] w-[28rem] h-[28rem] rounded-full bg-indigo-500/[0.05] blur-[130px]" style="animation-delay: 3s;"></div>
+  </div>
+
+  <!-- ==================== מסך כניסה ==================== -->
+  <div id="login-screen" class="min-h-screen flex items-center justify-center p-6 relative z-10">
+    <div class="hero-vip-card max-w-sm w-full rounded-[2.25rem] p-9 text-center relative overflow-hidden animate-fade-up">
+      <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-400/20 to-amber-600/5 border border-amber-400/30 flex items-center justify-center mx-auto mb-6 shadow-inner">
+        <span class="text-2xl gold-text-shimmer font-black">✦</span>
       </div>
-      <h1 class="text-3xl font-black tracking-tight mb-2">החבורה</h1>
-      <p class="text-zinc-400 text-sm leading-relaxed mb-9">
-        הארכיון הפרטי שלנו. תמונות מפעם, רגעים מהיום, והאירועים שמחברים אותנו.
+      
+      <div class="text-[11px] uppercase tracking-[0.25em] text-amber-400/80 font-bold mb-1.5">PRIVATE ARCHIVE</div>
+      <h1 class="font-editorial text-4xl font-black tracking-tight text-white mb-3">החבורה</h1>
+      <p class="text-zinc-400 text-sm leading-relaxed mb-9 font-light">
+        הבית הדיגיטלי שלנו. רגעים בלתי נשכחים, תמונות מפעם, ותיאום השמחות שבדרך.
       </p>
       
-      <button type="button" id="google-login-btn" class="w-full flex items-center justify-center gap-3 bg-white hover:bg-zinc-100 text-zinc-950 font-bold text-sm py-4 px-6 rounded-2xl shadow-lg shadow-white/5 transition active:scale-[0.98]">
+      <button type="button" id="google-login-btn" class="w-full flex items-center justify-center gap-3 bg-white hover:bg-zinc-100 text-zinc-950 font-bold text-sm py-4 px-6 rounded-2xl shadow-xl shadow-black/40 transition active:scale-[0.98]">
         <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" class="w-5 h-5" alt="Google">
-        <span>כניסה עם Google</span>
+        <span>כניסה לחברי הקבוצה</span>
       </button>
-      <p id="login-error" class="text-red-400 text-xs mt-4 hidden"></p>
+      <p id="login-error" class="text-rose-400 text-xs mt-4 hidden"></p>
     </div>
   </div>
 
-  <!-- האפליקציה הראשית -->
-  <div id="app-screen" class="hidden max-w-6xl mx-auto px-4 lg:px-8 pt-5 lg:pt-8">
+  <!-- ==================== האפליקציה הראשית ==================== -->
+  <div id="app-screen" class="hidden max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 lg:pt-8 relative z-10">
     
     <!-- באנר התראה חיה כשיש אירוע ב-48 השעות הקרובות -->
-    <div id="urgent-event-banner" class="hidden mb-5 bg-gradient-to-l from-amber-500/20 via-amber-500/10 to-zinc-900 border border-amber-500/40 rounded-2xl p-3.5 flex items-center justify-between gap-3 animate-fade-up">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <span class="text-lg shrink-0">🔔</span>
-        <p id="urgent-event-text" class="text-xs sm:text-sm font-bold text-amber-200 truncate"></p>
+    <div id="urgent-event-banner" class="hidden mb-6 bg-gradient-to-l from-amber-500/20 via-amber-500/10 to-zinc-900/90 border border-amber-400/40 rounded-2xl p-3.5 flex items-center justify-between gap-3 shadow-lg shadow-amber-500/5 animate-fade-up">
+      <div class="flex items-center gap-3 min-w-0">
+        <span class="w-8 h-8 rounded-xl bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-sm shrink-0">🔔</span>
+        <p id="urgent-event-text" class="text-xs sm:text-sm font-bold text-amber-100 truncate"></p>
       </div>
-      <button type="button" id="urgent-event-btn" class="shrink-0 bg-amber-500 text-zinc-950 text-xs font-extrabold px-3 py-1.5 rounded-xl">
-        פרטים
+      <button type="button" id="urgent-event-btn" class="shrink-0 gold-btn text-zinc-950 text-xs font-extrabold px-3.5 py-1.5 rounded-xl">
+        לפרטים
       </button>
     </div>
 
-    <!-- הדר עליון -->
-    <header class="flex items-center justify-between mb-6 lg:mb-8 pb-4 border-b border-white/5 gap-2">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 font-black">✦</div>
+    <!-- הדר עליון יוקרתי -->
+    <header class="glass-nav rounded-[1.5rem] px-4 sm:px-6 py-3.5 mb-7 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3.5">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400/20 to-amber-600/5 border border-amber-400/30 flex items-center justify-center shadow-inner">
+          <span class="gold-text-shimmer font-black text-lg">✦</span>
+        </div>
         <div>
-          <h1 class="text-xl lg:text-2xl font-black tracking-tight leading-none">החבורה</h1>
-          <span class="text-[11px] text-zinc-500">זיכרונות, אירועים ושמחות</span>
+          <h1 class="font-editorial text-2xl font-black tracking-tight leading-none text-white">החבורה</h1>
+          <span class="text-[11px] text-zinc-400 font-light tracking-wide">זיכרונות • אירועים • שמחות</span>
         </div>
       </div>
 
       <!-- כפתורי פעולה מהירים למחשב -->
       <div class="hidden lg:flex items-center gap-2">
-        <button type="button" id="notif-btn-desktop" class="bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-zinc-200 text-xs font-bold px-3.5 py-2.5 rounded-xl transition">
-          🔔 התראות
+        <button type="button" id="notif-btn-desktop" class="bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-zinc-200 text-xs font-semibold px-3.5 py-2.5 rounded-xl transition flex items-center gap-1.5">
+          <span>🔔</span>
+          <span>התראות</span>
         </button>
-        <button type="button" id="random-mem-desktop" class="bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-zinc-200 text-xs font-bold px-3.5 py-2.5 rounded-xl transition">
-          🎲 אקראי
+        <button type="button" id="random-mem-desktop" class="bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-zinc-200 text-xs font-semibold px-3.5 py-2.5 rounded-xl transition flex items-center gap-1.5">
+          <span>🎲</span>
+          <span>זיכרון אקראי</span>
         </button>
-        <button type="button" id="desktop-new-mem" class="bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-zinc-200 text-xs font-bold px-3.5 py-2.5 rounded-xl transition">
-          + זיכרון
+        <button type="button" id="desktop-new-mem" class="bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition">
+          + הוסף זיכרון
         </button>
-        <button type="button" id="desktop-new-ev" class="gold-gradient text-zinc-950 text-xs font-extrabold px-4 py-2.5 rounded-xl shadow-md shadow-amber-500/15 hover:brightness-110 transition">
-          + אירוע
+        <button type="button" id="desktop-new-ev" class="gold-btn text-zinc-950 text-xs font-extrabold px-4 py-2.5 rounded-xl">
+          + אירוע חדש
         </button>
       </div>
 
-      <div class="flex items-center gap-2.5">
-        <button type="button" id="notif-btn-mobile" class="lg:hidden bg-zinc-900 border border-white/10 text-zinc-300 p-2 rounded-xl text-xs" title="הפעל התראות">
+      <!-- פרופיל וניהול -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button type="button" id="notif-btn-mobile" class="lg:hidden bg-white/[0.05] border border-white/10 text-zinc-300 w-9 h-9 rounded-xl flex items-center justify-center text-xs" title="הפעל התראות">
           🔔
         </button>
-        <button type="button" id="admin-btn" class="hidden bg-zinc-900 hover:bg-zinc-800 border border-amber-500/30 text-amber-300 px-3 py-2 rounded-xl text-xs font-bold transition">
-          ⚙️ ניהול
+        <button type="button" id="admin-btn" class="hidden bg-amber-500/10 hover:bg-amber-500/20 border border-amber-400/30 text-amber-200 px-3 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1">
+          <span>⚙️</span>
+          <span class="hidden sm:inline">ניהול</span>
         </button>
-        <img id="user-avatar" src="" class="w-9 h-9 rounded-full object-cover ring-2 ring-white/10" alt="">
-        <button type="button" id="logout-btn" class="text-xs text-zinc-500 hover:text-zinc-300 transition">יציאה</button>
+        <div class="flex items-center gap-2 pl-1">
+          <img id="user-avatar" src="" class="w-9 h-9 rounded-full object-cover ring-2 ring-amber-400/30" alt="">
+          <button type="button" id="logout-btn" class="text-xs text-zinc-500 hover:text-zinc-200 transition font-medium">יציאה</button>
+        </div>
       </div>
     </header>
 
-    <!-- ניווט מובייל בלבד -->
-    <nav class="lg:hidden glass p-1.5 rounded-2xl grid grid-cols-2 gap-1.5 mb-6 sticky top-3 z-30">
-      <button type="button" id="btn-memories" class="py-2.5 rounded-xl text-sm font-bold bg-white text-zinc-950 shadow-sm transition">
+    <!-- ניווט מובייל דביק -->
+    <nav class="lg:hidden glass-nav p-1.5 rounded-2xl grid grid-cols-2 gap-1.5 mb-6 sticky top-3 z-30">
+      <button type="button" id="btn-memories" class="py-2.5 rounded-xl text-sm font-extrabold bg-white text-zinc-950 shadow-md transition">
         זיכרונות
       </button>
-      <button type="button" id="btn-events" class="py-2.5 rounded-xl text-sm font-bold text-zinc-400 hover:text-white transition">
-        אירועים <span id="events-badge" class="hidden mr-1 text-[11px] bg-amber-500/20 text-amber-300 px-1.5 py-0.5 rounded-md"></span>
+      <button type="button" id="btn-events" class="py-2.5 rounded-xl text-sm font-bold text-zinc-400 hover:text-white transition flex items-center justify-center gap-1.5">
+        <span>אירועים</span>
+        <span id="events-badge" class="hidden text-[11px] bg-amber-500/20 text-amber-300 border border-amber-400/30 px-1.5 py-0.2 rounded-md font-extrabold"></span>
       </button>
     </nav>
 
@@ -128,45 +230,53 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
       <!-- ==================== עמודת זיכרונות ==================== -->
-      <section id="tab-memories" class="lg:col-span-8 space-y-4">
+      <section id="tab-memories" class="lg:col-span-8 space-y-5">
+        <!-- סרגל סינון וחיפוש -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div id="era-filters" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
           <div class="flex gap-2">
-            <input type="text" id="search-memories" placeholder="חיפוש בזיכרונות..." 
-              class="flex-1 sm:w-44 bg-zinc-900 border border-white/10 rounded-xl px-3 py-1.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-amber-500">
-            <button type="button" id="random-mem-mobile" class="lg:hidden shrink-0 bg-zinc-900 border border-white/10 text-zinc-300 text-xs px-3 py-1.5 rounded-xl">
+            <div class="relative flex-1 sm:w-52">
+              <span class="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-500 text-xs pointer-events-none">🔍</span>
+              <input type="text" id="search-memories" placeholder="חיפוש בסיפורים או שמות..." 
+                class="w-full bg-white/[0.04] border border-white/10 rounded-xl pr-8 pl-3 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-amber-400/60 focus:bg-white/[0.06] transition">
+            </div>
+            <button type="button" id="random-mem-mobile" class="lg:hidden shrink-0 bg-white/[0.05] border border-white/10 text-zinc-200 text-xs px-3.5 py-2 rounded-xl active:scale-95 transition" title="זיכרון אקראי">
               🎲
             </button>
           </div>
         </div>
 
-        <div id="memories-feed" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+        <!-- פיד הזיכרונות -->
+        <div id="memories-feed" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
       </section>
 
       <!-- ==================== עמודת אירועים ושמחות ==================== -->
-      <section id="tab-events" class="hidden lg:block lg:col-span-4 space-y-5 lg:sticky lg:top-6">
-        <div class="flex items-center justify-between px-1">
-          <span class="text-xs font-bold text-zinc-300">אירועים קרובים</span>
-          <button type="button" id="top-new-event-btn" class="lg:hidden gold-gradient text-zinc-950 text-xs font-extrabold px-4 py-2 rounded-xl">
+      <section id="tab-events" class="hidden lg:block lg:col-span-4 space-y-6 lg:sticky lg:top-6">
+        <div class="flex items-center justify-between px-1 lg:hidden">
+          <span class="text-xs font-bold text-zinc-300">לוח האירועים</span>
+          <button type="button" id="top-new-event-btn" class="gold-btn text-zinc-950 text-xs font-extrabold px-4 py-2 rounded-xl">
             + אירוע חדש
           </button>
         </div>
 
+        <!-- כרטיס אירוע מרכזי -->
         <div id="hero-event-container"></div>
+
+        <!-- רשימת אירועים נוספים -->
         <div id="events-list" class="space-y-3"></div>
 
         <!-- וידג'ט ימי הולדת וימי נישואין -->
-        <div id="celebrations-widget" class="glass-card rounded-3xl p-5 space-y-3 border border-white/5">
-          <div class="flex items-center justify-between">
-            <h3 class="text-xs font-extrabold text-zinc-200 flex items-center gap-1.5">
-              <span>🎂</span>
+        <div id="celebrations-widget" class="luxury-card rounded-[1.75rem] p-5 space-y-3.5">
+          <div class="flex items-center justify-between border-b border-white/[0.06] pb-3">
+            <h3 class="text-xs font-extrabold text-zinc-100 flex items-center gap-2 tracking-wide">
+              <span class="text-base">🎂</span>
               <span>ימי הולדת וימי נישואין</span>
             </h3>
-            <button type="button" id="open-add-bday-btn" class="text-[11px] text-amber-400 hover:text-amber-300 font-bold">
+            <button type="button" id="open-add-bday-btn" class="text-[11px] bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-400/20 px-2.5 py-1 rounded-lg font-bold transition">
               + הוסף
             </button>
           </div>
-          <div id="celebrations-list" class="space-y-2"></div>
+          <div id="celebrations-list" class="space-y-2.5"></div>
         </div>
       </section>
 
@@ -174,56 +284,62 @@
   </div>
 
   <!-- כפתור פעולה צף למובייל בלבד -->
-  <button type="button" id="fab-btn" class="hidden lg:hidden fixed bottom-6 left-6 z-40 w-14 h-14 rounded-2xl gold-gradient text-zinc-950 shadow-xl shadow-amber-500/25 flex items-center justify-center text-2xl font-black transition transform active:scale-90">
+  <button type="button" id="fab-btn" class="hidden lg:hidden fixed bottom-6 left-6 z-40 w-14 h-14 rounded-2xl gold-btn text-zinc-950 flex items-center justify-center text-2xl font-black">
     +
   </button>
 
-  <!-- מודל העלאת זיכרון חדש -->
-  <div id="memory-modal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-4">
-    <div class="glass-card w-full max-w-md rounded-3xl p-6 space-y-4 animate-fade-up">
-      <div class="flex items-center justify-between">
-        <h3 class="font-extrabold text-lg">זיכרון חדש</h3>
-        <button type="button" class="close-modal-btn text-zinc-500 hover:text-white text-xl leading-none p-1">✕</button>
+  <!-- ==================== מודל העלאת זיכרון חדש ==================== -->
+  <div id="memory-modal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-end sm:items-center justify-center p-4">
+    <div class="luxury-card w-full max-w-md rounded-[2rem] p-6 space-y-4 animate-fade-up">
+      <div class="flex items-center justify-between border-b border-white/[0.07] pb-3">
+        <div>
+          <h3 class="font-editorial font-black text-xl text-white">תיעוד זיכרון חדש</h3>
+          <p class="text-[11px] text-zinc-400">התמונות נדחסות אוטומטית באיכות גבוהה</p>
+        </div>
+        <button type="button" class="close-modal-btn w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white flex items-center justify-center transition">✕</button>
       </div>
 
       <label id="drop-zone" class="block cursor-pointer group">
-        <div id="upload-box" class="border border-dashed border-white/15 group-hover:border-amber-500/50 rounded-2xl p-6 text-center bg-white/[0.02] transition">
-          <div class="text-2xl mb-1.5">📸</div>
-          <div id="file-label" class="text-xs font-semibold text-zinc-300">בחר תמונה (או כמה יחד) / הדבק Ctrl+V</div>
-          <div class="text-[11px] text-zinc-500 mt-1">כיווץ אוטומטי חכם — מקום לאלפי תמונות</div>
+        <div id="upload-box" class="border border-dashed border-white/15 group-hover:border-amber-400/60 rounded-2xl p-7 text-center bg-white/[0.02] group-hover:bg-amber-500/[0.03] transition">
+          <div class="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-400/20 flex items-center justify-center mx-auto mb-2.5 text-xl">📸</div>
+          <div id="file-label" class="text-xs font-bold text-zinc-200">בחר תמונות מהגלריה או הדבק (Ctrl+V)</div>
+          <div class="text-[11px] text-zinc-500 mt-1">ניתן לבחור מספר תמונות יחד</div>
         </div>
         <div id="preview-grid" class="hidden grid grid-cols-3 gap-2 max-h-48 overflow-y-auto p-1"></div>
         <input type="file" id="memory-file" accept="image/*" multiple class="hidden">
       </label>
 
       <div>
-        <label class="text-[11px] font-semibold text-zinc-400 block mb-1.5">תקופה / קטגוריה</label>
-        <select id="memory-era" class="w-full bg-zinc-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500"></select>
+        <label class="text-[11px] font-bold text-zinc-400 block mb-1.5">תקופה / קטגוריה</label>
+        <select id="memory-era" class="w-full bg-zinc-950 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400"></select>
       </div>
 
       <div>
-        <label class="text-[11px] font-semibold text-zinc-400 block mb-1.5">הסיפור מאחורי הרגע</label>
-        <textarea id="memory-caption" rows="2" placeholder="מתי זה צולם? איזו פאדיחה הייתה שם?" 
-          class="w-full bg-zinc-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-amber-500"></textarea>
+        <label class="text-[11px] font-bold text-zinc-400 block mb-1.5">הסיפור מאחורי הרגע</label>
+        <textarea id="memory-caption" rows="2" placeholder="מתי זה צולם? מי בתמונה? איזו פאדיחה הייתה שם?" 
+          class="w-full bg-zinc-950 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-amber-400"></textarea>
       </div>
 
-      <button type="button" id="upload-memory-btn" class="w-full gold-gradient text-zinc-950 font-extrabold text-sm py-3.5 rounded-xl shadow-lg shadow-amber-500/20 active:scale-[0.98] transition">
-        פרסם בארכיון
+      <button type="button" id="upload-memory-btn" class="w-full gold-btn text-zinc-950 font-extrabold text-sm py-3.5 rounded-xl">
+        פרסם בארכיון החבורה
       </button>
     </div>
   </div>
 
-  <!-- מודל יצירת אירוע חדש -->
-  <div id="event-modal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-4">
-    <div class="glass-card w-full max-w-md rounded-3xl p-6 space-y-4 animate-fade-up">
-      <div class="flex items-center justify-between">
-        <h3 class="font-extrabold text-lg">אירוע חדש לחבורה</h3>
-        <button type="button" class="close-modal-btn text-zinc-500 hover:text-white text-xl leading-none p-1">✕</button>
+  <!-- ==================== מודל יצירת אירוע חדש ==================== -->
+  <div id="event-modal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-end sm:items-center justify-center p-4">
+    <div class="luxury-card w-full max-w-md rounded-[2rem] p-6 space-y-4 animate-fade-up">
+      <div class="flex items-center justify-between border-b border-white/[0.07] pb-3">
+        <div>
+          <h3 class="font-editorial font-black text-xl text-white">אירוע חדש לחבורה</h3>
+          <p class="text-[11px] text-zinc-400">כולם יוכלו לאשר הגעה ולתאם טרמפים</p>
+        </div>
+        <button type="button" class="close-modal-btn w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white flex items-center justify-center transition">✕</button>
       </div>
 
       <div>
-        <label class="text-[11px] font-semibold text-zinc-400 block mb-1">סוג האירוע</label>
-        <select id="ev-type" class="w-full bg-zinc-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white">
+        <label class="text-[11px] font-bold text-zinc-400 block mb-1">סוג האירוע</label>
+        <select id="ev-type" class="w-full bg-zinc-950 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white">
           <option value="💍 חתונה / אירוסין">💍 חתונה / אירוסין</option>
           <option value="🔥 על האש / מפגש">🔥 על האש / מפגש</option>
           <option value="🕍 שבת חתן / שמחה">🕍 שבת חתן / שמחה</option>
@@ -232,69 +348,69 @@
       </div>
 
       <div>
-        <label class="text-[11px] font-semibold text-zinc-400 block mb-1">כותרת האירוע *</label>
+        <label class="text-[11px] font-bold text-zinc-400 block mb-1">כותרת האירוע *</label>
         <input type="text" id="ev-title" placeholder="למשל: על האש בירושלים / חתונה של דוד" 
-          class="w-full bg-zinc-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-amber-500">
+          class="w-full bg-zinc-950 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-amber-400">
       </div>
 
       <div>
-        <label class="text-[11px] font-semibold text-zinc-400 block mb-1.5">מתי זה קורה?</label>
+        <label class="text-[11px] font-bold text-zinc-400 block mb-1.5">תאריך ושעה</label>
         <div class="flex gap-1.5 mb-2">
-          <button type="button" data-days="0" class="quick-date-btn flex-1 bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-[11px] py-1.5 rounded-lg text-zinc-300">היום</button>
-          <button type="button" data-days="1" class="quick-date-btn flex-1 bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-[11px] py-1.5 rounded-lg text-zinc-300">מחר</button>
-          <button type="button" data-days="3" class="quick-date-btn flex-1 bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-[11px] py-1.5 rounded-lg text-zinc-300">עוד 3 ימים</button>
-          <button type="button" data-days="7" class="quick-date-btn flex-1 bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-[11px] py-1.5 rounded-lg text-zinc-300">שבוע הבא</button>
+          <button type="button" data-days="0" class="quick-date-btn flex-1 bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-[11px] py-1.5 rounded-lg text-zinc-300 transition">היום</button>
+          <button type="button" data-days="1" class="quick-date-btn flex-1 bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-[11px] py-1.5 rounded-lg text-zinc-300 transition">מחר</button>
+          <button type="button" data-days="3" class="quick-date-btn flex-1 bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-[11px] py-1.5 rounded-lg text-zinc-300 transition">עוד 3 ימים</button>
+          <button type="button" data-days="7" class="quick-date-btn flex-1 bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-[11px] py-1.5 rounded-lg text-zinc-300 transition">שבוע הבא</button>
         </div>
         <div class="grid grid-cols-2 gap-3">
-          <input type="date" id="ev-date" class="w-full bg-zinc-900 border border-white/10 rounded-xl px-3 py-2.5 text-xs text-white">
-          <input type="time" id="ev-time" value="21:00" class="w-full bg-zinc-900 border border-white/10 rounded-xl px-3 py-2.5 text-xs text-white">
+          <input type="date" id="ev-date" class="w-full bg-zinc-950 border border-white/10 rounded-xl px-3 py-2.5 text-xs text-white">
+          <input type="time" id="ev-time" value="21:00" class="w-full bg-zinc-950 border border-white/10 rounded-xl px-3 py-2.5 text-xs text-white">
         </div>
       </div>
 
       <div>
-        <label class="text-[11px] font-semibold text-zinc-400 block mb-1">מיקום / אולם</label>
+        <label class="text-[11px] font-bold text-zinc-400 block mb-1">מיקום / אולם</label>
         <input type="text" id="ev-location" placeholder="למשל: אולמי נסיה / ירושלים" 
-          class="w-full bg-zinc-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-amber-500">
+          class="w-full bg-zinc-950 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-amber-400">
       </div>
 
       <p id="event-modal-msg" class="text-xs text-rose-400 hidden"></p>
 
-      <button type="button" id="save-event-btn" class="w-full gold-gradient text-zinc-950 font-extrabold text-sm py-3.5 rounded-xl shadow-lg shadow-amber-500/20 active:scale-[0.98] transition">
+      <button type="button" id="save-event-btn" class="w-full gold-btn text-zinc-950 font-extrabold text-sm py-3.5 rounded-xl">
         הוסף ללוח האירועים
       </button>
     </div>
   </div>
 
-  <!-- מודל טרמפים לאירוע -->
-  <div id="rides-modal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-4">
-    <div class="glass-card w-full max-w-md rounded-3xl p-6 space-y-4 max-h-[88vh] overflow-y-auto animate-fade-up">
-      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+  <!-- ==================== מודל טרמפים לאירוע ==================== -->
+  <div id="rides-modal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-end sm:items-center justify-center p-4">
+    <div class="luxury-card w-full max-w-md rounded-[2rem] p-6 space-y-4 max-h-[88vh] overflow-y-auto animate-fade-up">
+      <div class="flex items-center justify-between border-b border-white/[0.07] pb-3">
         <div>
-          <h3 class="font-extrabold text-lg">🚗 טרמפים לאירוע</h3>
-          <p id="rides-event-subtitle" class="text-xs text-amber-400 font-medium"></p>
+          <h3 class="font-editorial font-black text-xl text-white">🚗 טרמפים לאירוע</h3>
+          <p id="rides-event-subtitle" class="text-xs text-amber-400 font-medium mt-0.5"></p>
         </div>
-        <button type="button" class="close-modal-btn text-zinc-500 hover:text-white text-xl leading-none p-1">✕</button>
+        <button type="button" class="close-modal-btn w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white flex items-center justify-center transition">✕</button>
       </div>
 
-      <div class="bg-zinc-900/90 border border-white/10 rounded-2xl p-3.5 space-y-2.5">
-        <div class="text-xs font-bold text-zinc-200">מגיע עם רכב? הצע טרמפ לחבר'ה:</div>
+      <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-4 space-y-2.5">
+        <div class="text-xs font-bold text-zinc-200">מגיע עם רכב? הצע מקום לחבר'ה:</div>
         <div class="grid grid-cols-3 gap-2">
           <input type="text" id="ride-origin" placeholder="מאיפה? (למשל ירושלים)" 
             class="col-span-2 bg-zinc-950 border border-white/10 rounded-xl px-3 py-2 text-xs text-white placeholder-zinc-500">
           <input type="text" id="ride-time" placeholder="שעה (19:30)" 
             class="bg-zinc-950 border border-white/10 rounded-xl px-3 py-2 text-xs text-white placeholder-zinc-500">
         </div>
-        <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center justify-between gap-2 pt-1">
           <div class="flex items-center gap-2 text-xs text-zinc-400">
             <span>מקומות פנויים:</span>
-            <select id="ride-seats" class="bg-zinc-950 border border-white/10 rounded-lg px-2 py-1 text-white">
+            <select id="ride-seats" class="bg-zinc-950 border border-white/10 rounded-lg px-2.5 py-1 text-white">
               <option value="1">1</option>
               <option value="2">2</option>
               <option value="3" selected>3</option>
               <option value="4">4</option>
             </select>
           </div>
-          <button type="button" id="add-ride-btn" class="gold-gradient text-zinc-950 text-xs font-extrabold px-4 py-2 rounded-xl">
+          <button type="button" id="add-ride-btn" class="gold-btn text-zinc-950 text-xs font-extrabold px-4 py-2 rounded-xl">
             + פרסם רכב
           </button>
         </div>
@@ -304,19 +420,19 @@
     </div>
   </div>
 
-  <!-- מודל ניהול + הוספת ימי הולדת/נישואין -->
-  <div id="admin-modal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-4">
-    <div class="glass-card w-full max-w-lg rounded-3xl p-6 space-y-5 max-h-[88vh] overflow-y-auto animate-fade-up">
-      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+  <!-- ==================== מודל ניהול + ימי הולדת ==================== -->
+  <div id="admin-modal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-end sm:items-center justify-center p-4">
+    <div class="luxury-card w-full max-w-lg rounded-[2rem] p-6 space-y-5 max-h-[88vh] overflow-y-auto animate-fade-up">
+      <div class="flex items-center justify-between border-b border-white/[0.07] pb-3">
         <div>
-          <h3 class="font-extrabold text-lg text-amber-300">⚙️ ניהול והגדרות</h3>
-          <p class="text-[11px] text-zinc-400">הרשאות, ימי הולדת, קטגוריות ותוכן</p>
+          <h3 class="font-editorial font-black text-xl gold-text-shimmer">ניהול והגדרות</h3>
+          <p class="text-[11px] text-zinc-400">ימי הולדת, הרשאות גישה וקטגוריות</p>
         </div>
-        <button type="button" class="close-modal-btn text-zinc-500 hover:text-white text-xl leading-none p-1">✕</button>
+        <button type="button" class="close-modal-btn w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white flex items-center justify-center transition">✕</button>
       </div>
 
-      <div class="bg-zinc-900/80 border border-white/10 rounded-2xl p-4 space-y-3">
-        <div class="text-sm font-bold">🎂 הוספת יום הולדת / יום נישואין</div>
+      <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-4 space-y-3">
+        <div class="text-sm font-bold text-zinc-100">🎂 הוספת יום הולדת / יום נישואין</div>
         <div class="grid grid-cols-2 gap-2">
           <select id="bday-type" class="bg-zinc-950 border border-white/10 rounded-xl px-3 py-2 text-xs text-white">
             <option value="🎂 יום הולדת">🎂 יום הולדת</option>
@@ -341,16 +457,16 @@
             <option value="11">נובמבר (11)</option>
             <option value="12">דצמבר (12)</option>
           </select>
-          <button type="button" id="add-bday-btn" class="gold-gradient text-zinc-950 text-xs font-extrabold px-4 py-2 rounded-xl">הוסף</button>
+          <button type="button" id="add-bday-btn" class="gold-btn text-zinc-950 text-xs font-extrabold px-4 py-2 rounded-xl">הוסף</button>
         </div>
         <div id="admin-bdays-list" class="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto"></div>
       </div>
 
       <div id="admin-only-controls" class="space-y-4">
-        <div class="bg-zinc-900/80 border border-white/10 rounded-2xl p-4 space-y-3">
+        <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-4 space-y-3">
           <div class="flex items-center justify-between">
             <div>
-              <div class="text-sm font-bold">הגבלת כניסה לרשימת מיילים</div>
+              <div class="text-sm font-bold text-zinc-100">הגבלת כניסה לרשימת מיילים</div>
               <div class="text-[11px] text-zinc-400">כאשר פעיל, רק מיילים ברשימה יוכלו להיכנס</div>
             </div>
             <input type="checkbox" id="admin-restrict-toggle" class="w-5 h-5 accent-amber-500 cursor-pointer">
@@ -365,8 +481,8 @@
           <div id="admin-emails-list" class="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto"></div>
         </div>
 
-        <div class="bg-zinc-900/80 border border-white/10 rounded-2xl p-4 space-y-3">
-          <div class="text-sm font-bold">תקופות וקטגוריות בזיכרונות</div>
+        <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-4 space-y-3">
+          <div class="text-sm font-bold text-zinc-100">תקופות וקטגוריות בזיכרונות</div>
           <div class="flex gap-2">
             <input type="text" id="admin-new-era" placeholder="שם קטגוריה חדשה..." 
               class="flex-1 bg-zinc-950 border border-white/10 rounded-xl px-3 py-2 text-xs text-white">
@@ -378,18 +494,20 @@
     </div>
   </div>
 
-  <!-- Lightbox לצפייה בתמונה במסך מלא + כפתור הורדה -->
-  <div id="lightbox" class="hidden fixed inset-0 bg-black/95 z-50 flex flex-col items-center justify-center p-4">
-    <button type="button" id="close-lightbox-btn" class="absolute top-5 left-5 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white text-lg flex items-center justify-center transition">✕</button>
-    <img id="lightbox-img" src="" class="max-h-[75vh] max-w-full rounded-2xl object-contain shadow-2xl" alt="">
-    <p id="lightbox-caption" class="text-zinc-300 text-sm mt-3 text-center max-w-md"></p>
-    <button type="button" id="lightbox-download-btn" class="mt-4 gold-gradient text-zinc-950 font-extrabold text-xs px-5 py-2.5 rounded-xl shadow-lg shadow-amber-500/20 flex items-center gap-2 active:scale-95 transition">
-      <span>⬇️</span>
-      <span>הורד תמונה למכשיר</span>
-    </button>
+  <!-- ==================== Lightbox לצפייה במסך מלא + הורדה ==================== -->
+  <div id="lightbox" class="hidden fixed inset-0 bg-black/95 backdrop-blur-xl z-50 flex flex-col items-center justify-center p-4">
+    <div class="absolute top-5 left-5 right-5 flex items-center justify-between max-w-4xl mx-auto">
+      <button type="button" id="close-lightbox-btn" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white text-lg flex items-center justify-center transition">✕</button>
+      <button type="button" id="lightbox-download-btn" class="gold-btn text-zinc-950 font-extrabold text-xs px-4 py-2.5 rounded-xl flex items-center gap-2">
+        <span>⬇️</span>
+        <span>שמור תמונה</span>
+      </button>
+    </div>
+    <img id="lightbox-img" src="" class="max-h-[75vh] max-w-full rounded-2xl object-contain shadow-2xl border border-white/10" alt="">
+    <p id="lightbox-caption" class="text-zinc-200 text-sm mt-4 text-center max-w-lg leading-relaxed"></p>
   </div>
 
-  <!-- Firebase SDK -->
+  <!-- ==================== Firebase SDK & Logic ==================== -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -430,7 +548,6 @@
     let activeLightboxItem = null;
     let notifiedEventIds = new Set();
 
-    // פונקציית הורדת תמונה למכשיר
     function downloadMemoryImage(item) {
       if (!item || !item.imageData) return;
       const link = document.createElement('a');
@@ -560,7 +677,7 @@
         .sort((a, b) => a.daysLeft - b.daysLeft);
 
       if (items.length === 0) {
-        listEl.innerHTML = `<p class="text-xs text-zinc-500">עדיין לא הוזנו תאריכים. לחץ על "+ הוסף" למעלה.</p>`;
+        listEl.innerHTML = `<p class="text-xs text-zinc-500 py-1">עדיין לא הוזנו תאריכים. לחץ על "+ הוסף" למעלה.</p>`;
         return;
       }
 
@@ -568,16 +685,19 @@
       listEl.innerHTML = upcoming.map(c => {
         const badgeText = c.daysLeft === 0 ? "היום! 🎉" : c.daysLeft === 1 ? "מחר!" : `בעוד ${c.daysLeft} ימים`;
         const badgeClass = c.daysLeft === 0 
-          ? "bg-amber-500 text-zinc-950 font-extrabold" 
-          : "bg-white/5 text-zinc-400";
+          ? "bg-amber-400 text-zinc-950 font-extrabold shadow-sm" 
+          : "bg-white/[0.06] text-zinc-300";
         return `
-          <div class="flex items-center justify-between gap-2 bg-black/30 rounded-xl p-2.5 border border-white/5">
+          <div class="flex items-center justify-between gap-2 bg-white/[0.025] hover:bg-white/[0.05] rounded-2xl p-3 border border-white/[0.06] transition">
             <div class="min-w-0">
-              <div class="text-xs font-bold text-zinc-200 truncate">${c.type} — ${c.name}</div>
-              <div class="text-[10px] text-zinc-500">${c.day}/${c.month} • <span class="px-1.5 py-0.5 rounded ${badgeClass}">${badgeText}</span></div>
+              <div class="text-xs font-bold text-zinc-100 truncate">${c.type} — ${c.name}</div>
+              <div class="text-[11px] text-zinc-500 mt-0.5 flex items-center gap-1.5">
+                <span>${c.day}/${c.month}</span>
+                <span class="px-2 py-0.5 rounded-md text-[10px] ${badgeClass}">${badgeText}</span>
+              </div>
             </div>
             <button type="button" data-share="🎉 מזל טוב ענק ל-${c.name} לרגל ${c.type.replace(/^[^\s]+\s/, '')}!" 
-              class="share-chat-btn shrink-0 text-[11px] bg-white/5 hover:bg-amber-500/20 hover:text-amber-300 text-zinc-300 px-2.5 py-1.5 rounded-lg font-medium transition">
+              class="share-chat-btn shrink-0 text-[11px] bg-white/[0.06] hover:bg-amber-500/20 hover:text-amber-300 text-zinc-200 px-3 py-1.5 rounded-xl font-semibold transition">
               ברך ↗
             </button>
           </div>
@@ -632,32 +752,32 @@
         const amIDriver = r.driverUid === currentUser.uid;
 
         return `
-          <div class="bg-zinc-900/90 border border-white/10 rounded-2xl p-3.5 space-y-2">
+          <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-4 space-y-2.5">
             <div class="flex items-start justify-between gap-2">
               <div>
-                <div class="text-xs font-extrabold text-zinc-100">🚘 הרכב של ${r.driverName}</div>
-                <div class="text-[11px] text-amber-400">יוצא מ: ${r.origin} ${r.time ? `• שעה ${r.time}` : ''}</div>
+                <div class="text-xs font-extrabold text-white">🚘 הרכב של ${r.driverName}</div>
+                <div class="text-[11px] text-amber-400 mt-0.5">יוצא מ: ${r.origin} ${r.time ? `• שעה ${r.time}` : ''}</div>
               </div>
-              <span class="text-[11px] font-bold px-2 py-1 rounded-lg ${seatsLeft > 0 ? 'bg-emerald-500/15 text-emerald-300' : 'bg-zinc-800 text-zinc-500'}">
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg ${seatsLeft > 0 ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/20' : 'bg-zinc-800 text-zinc-500'}">
                 ${seatsLeft > 0 ? `${seatsLeft} מקומות פנויים` : 'הרכב מלא'}
               </span>
             </div>
 
             <div class="text-[11px] text-zinc-400">
-              נוסעים ברכב: <span class="text-zinc-200">${passengers.length > 0 ? passengers.join(', ') : 'עדיין אין'}</span>
+              נוסעים ברכב: <span class="text-zinc-200 font-medium">${passengers.length > 0 ? passengers.join(', ') : 'עדיין אין'}</span>
             </div>
 
             <div class="flex items-center justify-between pt-1">
               ${!amIDriver ? `
                 <button type="button" data-idx="${idx}" data-joined="${amIPassenger}" 
                   ${(!amIPassenger && seatsLeft === 0) ? 'disabled' : ''}
-                  class="join-ride-btn text-xs font-bold px-3.5 py-1.5 rounded-xl transition ${amIPassenger ? 'bg-rose-500/20 text-rose-300' : seatsLeft > 0 ? 'bg-white text-zinc-950' : 'bg-zinc-800 text-zinc-600 cursor-not-allowed'}">
+                  class="join-ride-btn text-xs font-bold px-3.5 py-1.5 rounded-xl transition ${amIPassenger ? 'bg-rose-500/20 text-rose-300 border border-rose-500/20' : seatsLeft > 0 ? 'bg-white text-zinc-950' : 'bg-zinc-800 text-zinc-600 cursor-not-allowed'}">
                   ${amIPassenger ? 'בטל מקום' : seatsLeft > 0 ? '+ תפוס מקום' : 'מלא'}
                 </button>
-              ` : `<span class="text-[10px] text-zinc-500">אתה הנהג</span>`}
+              ` : `<span class="text-[10px] text-amber-400/70 font-semibold">אתה הנהג</span>`}
 
               ${(amIDriver || isAdmin) ? `
-                <button type="button" data-idx="${idx}" class="del-ride-btn text-[11px] text-zinc-500 hover:text-rose-400">מחק רכב</button>
+                <button type="button" data-idx="${idx}" class="del-ride-btn text-[11px] text-zinc-500 hover:text-rose-400 transition">מחק רכב</button>
               ` : ''}
             </div>
           </div>
@@ -831,9 +951,9 @@
       const eras = siteConfig.eras || ["התקופה הישנה", "חתונות ושמחות", "טיולים ולילות"];
       const filterContainer = document.getElementById('era-filters');
       filterContainer.innerHTML = [
-        `<button type="button" data-era="all" class="era-chip ${currentEraFilter === 'all' ? 'bg-amber-500/15 text-amber-300 border-amber-500/30 font-semibold' : 'bg-zinc-900 text-zinc-400 border-white/5 font-medium'} border text-xs px-3.5 py-1.5 rounded-full whitespace-nowrap transition">הכל</button>`,
+        `<button type="button" data-era="all" class="era-chip ${currentEraFilter === 'all' ? 'bg-amber-400/15 text-amber-300 border-amber-400/40 font-bold shadow-sm' : 'bg-white/[0.04] text-zinc-400 border-white/10 font-medium hover:text-zinc-200'} border text-xs px-4 py-2 rounded-full whitespace-nowrap transition">הכל</button>`,
         ...eras.map(era => `
-          <button type="button" data-era="${era}" class="era-chip ${currentEraFilter === era ? 'bg-amber-500/15 text-amber-300 border-amber-500/30 font-semibold' : 'bg-zinc-900 text-zinc-400 border-white/5 font-medium'} border text-xs px-3.5 py-1.5 rounded-full whitespace-nowrap transition">${era}</button>
+          <button type="button" data-era="${era}" class="era-chip ${currentEraFilter === era ? 'bg-amber-400/15 text-amber-300 border-amber-400/40 font-bold shadow-sm' : 'bg-white/[0.04] text-zinc-400 border-white/10 font-medium hover:text-zinc-200'} border text-xs px-4 py-2 rounded-full whitespace-nowrap transition">${era}</button>
         `)
       ].join('');
 
@@ -855,12 +975,12 @@
       document.getElementById('tab-events').classList.toggle('hidden', tab !== 'events');
       
       document.getElementById('btn-memories').className = tab === 'memories'
-        ? "py-2.5 rounded-xl text-sm font-bold bg-white text-zinc-950 shadow-sm transition"
+        ? "py-2.5 rounded-xl text-sm font-extrabold bg-white text-zinc-950 shadow-md transition"
         : "py-2.5 rounded-xl text-sm font-bold text-zinc-400 hover:text-white transition";
       
       document.getElementById('btn-events').className = tab === 'events'
-        ? "py-2.5 rounded-xl text-sm font-bold bg-white text-zinc-950 shadow-sm transition"
-        : "py-2.5 rounded-xl text-sm font-bold text-zinc-400 hover:text-white transition";
+        ? "py-2.5 rounded-xl text-sm font-extrabold bg-white text-zinc-950 shadow-md transition flex items-center justify-center gap-1.5"
+        : "py-2.5 rounded-xl text-sm font-bold text-zinc-400 hover:text-white transition flex items-center justify-center gap-1.5";
     }
 
     function openMemoryModal() {
@@ -903,7 +1023,6 @@
       });
     });
 
-    // Lightbox & כפתור הורדה מתוך Lightbox
     function openLightboxWithItem(item) {
       if (!item || !item.imageData) return;
       activeLightboxItem = item;
@@ -1001,7 +1120,7 @@
       return `https://calendar.google.com/calendar/render?${params.toString()}`;
     }
 
-    // ==================== רינדור אירועים ====================
+    // ==================== רינדור אירועים (עיצוב VIP) ====================
     function renderEvents() {
       const heroContainer = document.getElementById('hero-event-container');
       const listContainer = document.getElementById('events-list');
@@ -1009,10 +1128,10 @@
       if (allEvents.length === 0) {
         heroEventTimestamp = null;
         heroContainer.innerHTML = `
-          <div class="glass-card rounded-3xl p-8 text-center">
-            <div class="text-2xl mb-2 opacity-80">📅</div>
-            <p class="text-sm font-semibold text-zinc-300">אין אירועים קרובים בלוח</p>
-            <p class="text-xs text-zinc-500 mt-1">לחץ על "+ אירוע" כדי להוסיף מפגש או שמחה</p>
+          <div class="luxury-card rounded-[1.75rem] p-8 text-center">
+            <div class="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-400/20 flex items-center justify-center mx-auto mb-3 text-xl">📅</div>
+            <p class="text-sm font-bold text-zinc-200">אין אירועים קרובים בלוח</p>
+            <p class="text-xs text-zinc-500 mt-1">לחץ על "+ אירוע חדש" כדי לקבוע מפגש או שמחה</p>
           </div>`;
         listContainer.innerHTML = '';
         return;
@@ -1033,45 +1152,50 @@
       });
 
       heroContainer.innerHTML = `
-        <div class="glass-card rounded-[2rem] p-5 relative overflow-hidden border border-amber-500/20">
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-[11px] font-bold bg-amber-500/15 text-amber-300 px-3 py-1 rounded-full">${heroEvent.type || 'האירוע הקרוב'}</span>
+        <div class="hero-vip-card rounded-[2rem] p-6 relative overflow-hidden">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-[11px] font-extrabold bg-amber-400/15 text-amber-300 border border-amber-400/25 px-3 py-1 rounded-full">${heroEvent.type || 'האירוע הקרוב'}</span>
             <div class="flex items-center gap-1.5">
               <a href="${buildGoogleCalendarUrl(heroEvent)}" target="_blank" title="הוסף ליומן Google" 
-                class="text-xs text-zinc-300 hover:text-white bg-white/5 hover:bg-white/10 px-2.5 py-1.5 rounded-xl font-medium transition">
+                class="text-xs text-zinc-200 hover:text-white bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 px-2.5 py-1.5 rounded-xl font-semibold transition">
                 🗓️ יומן
               </a>
               <button type="button" data-share="📅 *${heroEvent.title}* (${heroEvent.location}) - כנסו לאתר החבורה לאשר הגעה ולתאם טרמפים!" 
-                class="share-chat-btn text-xs text-zinc-300 hover:text-white bg-white/5 hover:bg-white/10 px-2.5 py-1.5 rounded-xl font-medium transition">
+                class="share-chat-btn text-xs text-zinc-200 hover:text-white bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 px-2.5 py-1.5 rounded-xl font-semibold transition">
                 צ'אט ↗
               </button>
             </div>
           </div>
 
-          <h2 class="text-xl font-black tracking-tight mb-1">${heroEvent.title}</h2>
-          <p class="text-xs text-zinc-400 mb-4">🗓️ ${dateStr} • 📍 ${heroEvent.location}</p>
+          <h2 class="font-editorial text-2xl font-black tracking-tight text-white mb-1.5 leading-snug">${heroEvent.title}</h2>
+          <p class="text-xs text-zinc-300/90 mb-5 flex items-center gap-1.5">
+            <span>🗓️ ${dateStr}</span>
+            <span class="text-zinc-600">•</span>
+            <span>📍 ${heroEvent.location}</span>
+          </p>
 
-          <div class="grid grid-cols-4 gap-2 bg-black/40 border border-white/5 rounded-2xl p-3 text-center mb-4">
-            <div><div id="cd-days" class="text-lg font-black text-white">--</div><div class="text-[10px] text-zinc-500">ימים</div></div>
-            <div><div id="cd-hours" class="text-lg font-black text-white">--</div><div class="text-[10px] text-zinc-500">שעות</div></div>
-            <div><div id="cd-mins" class="text-lg font-black text-white">--</div><div class="text-[10px] text-zinc-500">דקות</div></div>
-            <div><div id="cd-secs" class="text-lg font-black text-amber-400">--</div><div class="text-[10px] text-zinc-500">שניות</div></div>
+          <div class="grid grid-cols-4 gap-2 bg-black/50 border border-white/[0.07] rounded-2xl p-3.5 text-center mb-5 shadow-inner tabular-nums">
+            <div><div id="cd-days" class="text-xl font-black text-white">--</div><div class="text-[10px] text-zinc-500 mt-0.5">ימים</div></div>
+            <div><div id="cd-hours" class="text-xl font-black text-white">--</div><div class="text-[10px] text-zinc-500 mt-0.5">שעות</div></div>
+            <div><div id="cd-mins" class="text-xl font-black text-white">--</div><div class="text-[10px] text-zinc-500 mt-0.5">דקות</div></div>
+            <div><div id="cd-secs" class="text-xl font-black gold-text-shimmer">--</div><div class="text-[10px] text-zinc-500 mt-0.5">שניות</div></div>
           </div>
 
           <div class="flex items-center gap-2">
             <button type="button" data-id="${heroEvent.id}" data-yes="${isHeroYes}" 
-              class="rsvp-btn flex-1 py-2.5 rounded-xl text-xs font-extrabold transition ${isHeroYes ? 'bg-emerald-500 text-zinc-950' : 'gold-gradient text-zinc-950'}">
+              class="rsvp-btn flex-1 py-3 rounded-xl text-xs font-extrabold transition ${isHeroYes ? 'bg-emerald-500 text-zinc-950 shadow-lg shadow-emerald-500/20' : 'gold-btn text-zinc-950'}">
               ${isHeroYes ? '✓ אישרת הגעה' : 'אשר הגעה'}
             </button>
             <button type="button" data-id="${heroEvent.id}" 
-              class="open-rides-btn px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-bold transition">
+              class="open-rides-btn px-3.5 py-3 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/10 text-white text-xs font-bold transition">
               🚗 טרמפים ${heroRidesCount > 0 ? `(${heroRidesCount})` : ''}
             </button>
-            ${canDeleteHero ? `<button type="button" data-id="${heroEvent.id}" class="del-event-btn px-2.5 py-2.5 rounded-xl bg-white/5 text-zinc-500 hover:text-red-400 text-xs">✕</button>` : ''}
+            ${canDeleteHero ? `<button type="button" data-id="${heroEvent.id}" class="del-event-btn px-3 py-3 rounded-xl bg-white/[0.04] text-zinc-500 hover:text-rose-400 text-xs transition">✕</button>` : ''}
           </div>
-          <p class="text-[11px] text-zinc-400 mt-3 leading-relaxed">
-            <span class="text-zinc-200 font-semibold">${heroYes.length} מגיעים:</span> ${heroYes.length > 0 ? heroYes.join(', ') : 'תהיה הראשון לאשר'}
-          </p>
+          
+          <div class="mt-4 pt-3 border-t border-white/[0.06] text-[11px] text-zinc-400 leading-relaxed">
+            <span class="text-zinc-200 font-bold">${heroYes.length} מגיעים:</span> ${heroYes.length > 0 ? heroYes.join(', ') : 'תהיה הראשון לאשר'}
+          </div>
         </div>
       `;
 
@@ -1082,21 +1206,21 @@
         const canDel = isAdmin || ev.creatorUid === currentUser.uid;
         const dStr = new Date(ev.timestamp).toLocaleString('he-IL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
         return `
-          <div class="glass-card rounded-2xl p-4 flex items-center justify-between gap-2">
+          <div class="luxury-card rounded-2xl p-4 flex items-center justify-between gap-2.5">
             <div class="min-w-0">
-              <div class="text-[11px] text-amber-400/90 font-semibold truncate">${ev.type} • ${dStr}</div>
-              <div class="font-bold text-sm text-zinc-100 mt-0.5 truncate">${ev.title}</div>
-              <div class="text-[11px] text-zinc-500 mt-0.5 truncate">📍 ${ev.location} • ${yes.length} מגיעים</div>
+              <div class="text-[11px] text-amber-400 font-bold truncate">${ev.type} • ${dStr}</div>
+              <div class="font-extrabold text-sm text-white mt-0.5 truncate">${ev.title}</div>
+              <div class="text-[11px] text-zinc-400 mt-0.5 truncate">📍 ${ev.location} • ${yes.length} מגיעים</div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <button type="button" data-id="${ev.id}" class="open-rides-btn px-2.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-200 text-xs font-bold" title="טרמפים">
+              <button type="button" data-id="${ev.id}" class="open-rides-btn px-2.5 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-zinc-200 text-xs font-bold transition" title="טרמפים">
                 🚗 ${ridesCnt > 0 ? ridesCnt : ''}
               </button>
               <button type="button" data-id="${ev.id}" data-yes="${isYes}" 
-                class="rsvp-btn px-3 py-2 rounded-xl text-xs font-bold transition ${isYes ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'bg-white/10 text-white hover:bg-white/15'}">
+                class="rsvp-btn px-3 py-2 rounded-xl text-xs font-extrabold transition ${isYes ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'bg-white/10 text-white hover:bg-white/15'}">
                 ${isYes ? '✓' : 'מגיע'}
               </button>
-              ${canDel ? `<button type="button" data-id="${ev.id}" class="del-event-btn text-zinc-600 hover:text-red-400 text-xs px-1">✕</button>` : ''}
+              ${canDel ? `<button type="button" data-id="${ev.id}" class="del-event-btn text-zinc-600 hover:text-rose-400 text-xs px-1 transition">✕</button>` : ''}
             </div>
           </div>
         `;
@@ -1105,7 +1229,7 @@
       bindDynamicEvents();
     }
 
-    // ==================== רינדור זיכרונות + כפתור הורדה ====================
+    // ==================== רינדור זיכרונות (Editorial Cards) ====================
     function renderMemories() {
       const feed = document.getElementById('memories-feed');
       const searchQ = document.getElementById('search-memories').value.trim().toLowerCase();
@@ -1120,10 +1244,10 @@
 
       if (filtered.length === 0) {
         feed.innerHTML = `
-          <div class="md:col-span-2 glass-card rounded-3xl p-10 text-center">
-            <div class="text-3xl mb-3 opacity-80">🎞️</div>
-            <p class="text-sm font-semibold text-zinc-300">לא נמצאו זיכרונות להצגה</p>
-            <p class="text-xs text-zinc-500 mt-1">לחץ על "+ זיכרון" כדי להעלות תמונה חדשה</p>
+          <div class="md:col-span-2 luxury-card rounded-[2rem] p-12 text-center">
+            <div class="w-14 h-14 rounded-2xl bg-amber-500/10 border border-amber-400/20 flex items-center justify-center mx-auto mb-3 text-2xl">🎞️</div>
+            <p class="text-base font-bold text-zinc-200">לא נמצאו זיכרונות להצגה</p>
+            <p class="text-xs text-zinc-500 mt-1">לחץ על "+ הוסף זיכרון" כדי להעלות תמונה או סיפור</p>
           </div>`;
         return;
       }
@@ -1135,60 +1259,69 @@
         const canDeletePost = isAdmin || item.authorUid === currentUser.uid;
 
         return `
-          <article class="glass-card rounded-[1.75rem] overflow-hidden flex flex-col justify-between animate-fade-up">
+          <article class="luxury-card rounded-[1.85rem] overflow-hidden flex flex-col justify-between animate-fade-up">
             <div>
+              <!-- כותרת פוסט -->
               <div class="p-4 flex items-center justify-between">
-                <div class="flex items-center gap-2.5">
-                  <img src="${item.authorPhoto}" class="w-8 h-8 rounded-full object-cover ring-1 ring-white/10">
+                <div class="flex items-center gap-3">
+                  <img src="${item.authorPhoto}" class="w-9 h-9 rounded-full object-cover ring-2 ring-white/10">
                   <div>
-                    <div class="text-xs font-bold text-zinc-100">${item.authorName}</div>
-                    <div class="flex items-center gap-1.5 text-[10px] text-zinc-500">
+                    <div class="text-xs font-extrabold text-white">${item.authorName}</div>
+                    <div class="flex items-center gap-1.5 text-[11px] text-zinc-500 mt-0.5">
                       <span>${new Date(item.createdAt).toLocaleDateString('he-IL')}</span>
-                      ${item.era ? `<span>•</span><span class="text-amber-400/80">${item.era}</span>` : ''}
+                      ${item.era ? `<span>•</span><span class="text-amber-400/90 font-medium">${item.era}</span>` : ''}
                     </div>
                   </div>
                 </div>
-                ${canDeletePost ? `<button type="button" data-id="${item.id}" class="del-mem-btn text-zinc-600 hover:text-red-400 text-xs px-2 py-1 transition">מחק</button>` : ''}
+                ${canDeletePost ? `<button type="button" data-id="${item.id}" class="del-mem-btn text-zinc-600 hover:text-rose-400 text-xs px-2 py-1 rounded-lg hover:bg-white/5 transition">מחק</button>` : ''}
               </div>
 
+              <!-- תמונה עם אפקט זום עדין -->
               ${item.imageData ? `
-                <div data-id="${item.id}" class="lightbox-trigger cursor-zoom-in bg-zinc-950 relative">
-                  <img src="${item.imageData}" class="w-full h-64 object-cover" loading="lazy">
+                <div data-id="${item.id}" class="lightbox-trigger cursor-zoom-in bg-zinc-950 relative overflow-hidden group">
+                  <img src="${item.imageData}" class="w-full h-64 object-cover transition duration-500 group-hover:scale-[1.03]" loading="lazy">
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end justify-end p-3">
+                    <span class="bg-black/60 backdrop-blur-md text-white text-[10px] font-bold px-2.5 py-1 rounded-lg border border-white/15">הגדל תמונה ⤢</span>
+                  </div>
                 </div>
               ` : ''}
 
-              ${item.caption ? `<p class="px-4 pt-3.5 text-sm text-zinc-200 leading-relaxed">${item.caption}</p>` : ''}
+              <!-- סיפור / כיתוב -->
+              ${item.caption ? `<p class="px-4 pt-4 text-sm text-zinc-100 leading-relaxed font-normal">${item.caption}</p>` : ''}
             </div>
 
             <div class="p-4 space-y-3">
+              <!-- תגובות -->
               ${comments.length > 0 ? `
-                <div class="bg-black/30 rounded-xl p-2.5 space-y-1.5 max-h-32 overflow-y-auto">
+                <div class="bg-black/35 border border-white/[0.05] rounded-2xl p-3 space-y-1.5 max-h-32 overflow-y-auto">
                   ${comments.map((c, idx) => {
                     const canDelComment = isAdmin || c.uid === currentUser.uid;
                     return `
-                      <div class="flex items-start justify-between gap-2 text-xs leading-snug group">
+                      <div class="flex items-start justify-between gap-2 text-xs leading-snug">
                         <div>
-                          <span class="font-bold text-zinc-300">${c.author}:</span>
+                          <span class="font-bold text-zinc-200">${c.author}:</span>
                           <span class="text-zinc-400">${c.text}</span>
                         </div>
-                        ${canDelComment ? `<button type="button" data-mem-id="${item.id}" data-idx="${idx}" class="del-comment-btn text-zinc-600 hover:text-rose-400 text-[11px] shrink-0 px-1" title="מחק תגובה">✕</button>` : ''}
+                        ${canDelComment ? `<button type="button" data-mem-id="${item.id}" data-idx="${idx}" class="del-comment-btn text-zinc-600 hover:text-rose-400 text-[11px] shrink-0 px-1 transition" title="מחק תגובה">✕</button>` : ''}
                       </div>
                     `;
                   }).join('')}
                 </div>
               ` : ''}
 
+              <!-- הוספת תגובה -->
               <div class="flex gap-1.5">
-                <input type="text" id="comment-input-${item.id}" placeholder="הוסף תגובה..." 
-                  class="flex-1 bg-zinc-900/90 border border-white/10 rounded-xl px-3 py-1.5 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-amber-500">
-                <button type="button" data-id="${item.id}" class="send-comment-btn bg-white/10 hover:bg-white/20 text-white text-xs font-bold px-3 py-1.5 rounded-xl transition">
+                <input type="text" id="comment-input-${item.id}" placeholder="כתוב תגובה..." 
+                  class="flex-1 bg-white/[0.04] border border-white/10 rounded-xl px-3 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-amber-400/60 transition">
+                <button type="button" data-id="${item.id}" class="send-comment-btn bg-white/[0.08] hover:bg-white/[0.15] text-white text-xs font-bold px-3.5 py-2 rounded-xl transition">
                   שלח
                 </button>
               </div>
 
-              <div class="flex items-center justify-between pt-2 border-t border-white/5">
+              <!-- שורת פעולות תחתונה -->
+              <div class="flex items-center justify-between pt-2.5 border-t border-white/[0.06]">
                 <button type="button" data-id="${item.id}" data-liked="${likedByMe}" 
-                  class="like-btn flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-xl transition ${likedByMe ? 'bg-rose-500/15 text-rose-400' : 'bg-white/5 text-zinc-400 hover:text-white'}">
+                  class="like-btn flex items-center gap-1.5 text-xs font-extrabold px-3.5 py-1.5 rounded-xl transition ${likedByMe ? 'bg-rose-500/15 text-rose-400 border border-rose-500/25' : 'bg-white/[0.04] text-zinc-400 hover:text-white border border-transparent'}">
                   <span>${likedByMe ? '❤️' : '🤍'}</span>
                   <span>${likes.length > 0 ? likes.length : 'אהבתי'}</span>
                 </button>
@@ -1196,13 +1329,13 @@
                 <div class="flex items-center gap-1">
                   ${item.imageData ? `
                     <button type="button" data-id="${item.id}" 
-                      class="download-mem-btn text-xs font-semibold text-zinc-400 hover:text-white flex items-center gap-1 px-2.5 py-1.5 rounded-xl hover:bg-white/5 transition" title="הורד תמונה">
+                      class="download-mem-btn text-xs font-semibold text-zinc-400 hover:text-white flex items-center gap-1 px-2.5 py-1.5 rounded-xl hover:bg-white/[0.06] transition" title="הורד תמונה">
                       <span>⬇️</span>
                       <span>הורד</span>
                     </button>
                   ` : ''}
                   <button type="button" data-share="תראו את הזיכרון ש-${item.authorName} העלה לאתר החבורה: ${item.caption || ''}" 
-                    class="share-chat-btn text-xs font-semibold text-zinc-400 hover:text-amber-300 flex items-center gap-1 px-2.5 py-1.5 rounded-xl hover:bg-white/5 transition">
+                    class="share-chat-btn text-xs font-semibold text-zinc-400 hover:text-amber-300 flex items-center gap-1 px-2.5 py-1.5 rounded-xl hover:bg-white/[0.06] transition">
                     <span>צ'אט</span>
                     <span>↗</span>
                   </button>
@@ -1415,7 +1548,7 @@
         alert("שגיאה בהעלאה: " + e.message);
       } finally {
         btn.disabled = false;
-        btn.textContent = "פרסם בארכיון";
+        btn.textContent = "פרסם בארכיון החבורה";
       }
     });
 
